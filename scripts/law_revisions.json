@@ -1,5 +1,5 @@
 {
- "checked": "2026-10-22",
+ "checked": "2026-11-25",
  "note": "e-Gov 法令 API v2 の law_revision_id（改正があると変わる）と、docs が使う条アンカー（XML 階層から算出し照合済みの値）。",
  "laws": {
   "409M50000400052": {
@@ -115,7 +115,8 @@
     "docs/guidelines/panel-wiring.md",
     "docs/guidelines/protective-relay-test.md",
     "docs/guidelines/seigyoban-tekkyo-guideline.md",
-    "docs/guidelines/work-permit.md"
+    "docs/guidelines/work-permit.md",
+    "docs/guidelines/working-memory.md"
    ],
    "anchors": [
     "Mp-Pa_1-Ch_2_4-At_24_11",
@@ -276,8 +277,8 @@
   },
   "325CO0000000338": {
    "title": "建築基準法施行令",
-   "revision_id": "325CO0000000338_20251201_507CO0000000377",
-   "amendment_enforcement_date": "2025-12-01",
+   "revision_id": "325CO0000000338_20261101_508CO0000000284",
+   "amendment_enforcement_date": "2026-11-01",
    "pages": [
     "docs/02-teiatsu/lighting.md",
     "docs/guidelines/seigyoban-tekkyo-guideline.md"
@@ -327,6 +328,8 @@
     "docs/08-energy/energy-law.md"
    ],
    "anchors": [
+    "Mp-At_35",
+    "Mp-At_36",
     "Mp-At_4"
    ]
   },

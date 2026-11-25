@@ -1098,8 +1098,11 @@ FORBIDDEN = [
     # 20260803-factory-path-zangai: 2026-08-03 の docs/guidelines/trouble-first-response.md
     # 根拠節整備で発見。自工場固有の内容を private repo へ退避した際（feedback-rules R2）の
     # 残骸で、本 repo に factory/ ディレクトリは存在しない。存在しないパスへ誘導しない（R4）。
+    # 2026-11-25: 外部 URL のパス（例 enecho.meti.go.jp/.../enterprise/factory/support-tools/）を誤検出したため、
+    # 判定の前に http(s) の URL だけを取り除く。URL の外の `factory/` は従来どおり検出する。
     ("20260803-factory-path-zangai",
-     re.compile(r"^(?=.*factory/)(?!.*(?:ありません|存在しません|残骸|是正|誤り|かつて))"),
+     lambda line: bool(re.search(r"^(?=.*factory/)(?!.*(?:ありません|存在しません|残骸|是正|誤り|かつて))",
+                                 re.sub(r"https?://[^\s)>\]]+", "", line))),
      "本 repo に存在しない `factory/` パスを参照しない（07-site の private repo 退避時の残骸。"
      "記録台帳の様式は事業場ごとに異なるためパスを書かない。feedback-rules R2・R4）",
      "記録先：`factory/trouble-log.md` または所定のトラブル記録台帳"),
@@ -1815,6 +1818,12 @@ FORBIDDEN = [
      _emc_filter_inv_output,
      "EMC フィルタ・ラジオノイズフィルタはインバータの入力側に接続する（三菱電機オプションカタログ L-06049-L）。出力側は零相リアクトル形のラインノイズフィルタ・出力リアクトル",
      "- [ ] インバータ出力側に**ラインフィルタ・EMC フィルタ**が設置されているか"),
+    # 20261125-esims: 省エネ法の定期報告の提出方法を旧システム ESIMS と書かない。資源エネルギー庁の省エネポータル
+    # （2026-11-25 閲覧）は「原則EEGSをご利用いただく」。esims.eccj.or.jp は 2026-11-25 時点で名前解決できない。
+    # 2026-11-25 の総点検（外部リンク走査）で docs/08-energy/energy-law.md に発見。
+    ("20261125-esims", re.compile(r"ESIMS|esims\.eccj", re.IGNORECASE),
+     "省エネ法の定期報告書等は原則 EEGS（省エネ法・温対法・フロン法電子報告システム）で提出する（資源エネルギー庁 省エネポータル）",
+     "| 提出方法 | 省エネ法電子報告システム（ESIMS）経由 |"),
 ]
 
 # 追加正対照（回帰 fixture）: 過去に表記揺れで検出をすり抜けた実例。
@@ -1937,6 +1946,12 @@ EXTRA_POSITIVE = [
 # 巻き込みやすいため、実際に docs に書いた説明文の代表例をここに登録して守る。
 # (id, その ID が検出してはならないサンプル)
 NEGATIVE_FIXTURES = [
+    # 2026-11-25: 外部 URL のパスに含まれる factory/ は 20260803-factory-path-zangai に当たらない。
+    ("20260803-factory-path-zangai",
+     "- 資源エネルギー庁 省エネポータル「[定期報告書、中長期計画書の作成とベンチマーク制度](https://www.enecho.meti.go.jp/category/saving_and_new/saving/enterprise/factory/support-tools/)」"),
+    # 2026-11-25: EEGS を書いた是正後の行は 20261125-esims に当たらない。
+    ("20261125-esims",
+     "| 提出方法 | 原則 **EEGS**（省エネ法・温対法・フロン法電子報告システム）で作成・提出 |"),
     # 2026-08-06 第56弾・第57弾の是正文（実際に docs に書いた行）。
     ("20260806-sink-source-label-cross",
      "- PLC側は「**ソース型入力（＋COM）**」と接続する"
@@ -2598,6 +2613,9 @@ NEGATIVE_FIXTURES = [
 # canary: これらの正典値が消えていたら FAIL（黙った削除の検知）。
 # (repo ルートからの相対パス, 必ず存在すべき文字列, 説明)
 CANARIES = [
+    # 2026-11-25: 省エネ法の定期報告の提出方法と期限（省エネポータル・施行規則第36条第1項）。
+    ("docs/08-energy/energy-law.md", "| 提出方法 | 原則 **EEGS**（省エネ法・温対法・フロン法電子報告システム）で作成・提出 |", "定期報告の提出方法（原則 EEGS）"),
+    ("docs/08-energy/energy-law.md", "| 提出期限 | 毎年度**7月末日**まで（施行規則第36条第1項） |", "定期報告の提出期限と根拠条文"),
     # 2026-11-19: CISPR 11 グループ1 AC 電源ポートの許容値（総務省 一部答申 令和7年12月8日 別紙1 表2・表4）。
     ("docs/02-teiatsu/noise-filter.md", "| 0.15〜0.50 | 79／66 dBμV |", "CISPR 11 クラス A（20 kVA 以下）0.15〜0.50 MHz の許容値"),
     ("docs/02-teiatsu/noise-filter.md", "| 5〜30 | 73／60 dBμV | 60／50 dBμV |", "CISPR 11 5〜30 MHz の許容値（クラス A／B）"),
