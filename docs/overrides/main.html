@@ -54,11 +54,16 @@
 
 {% block content %}
 {# last_verified バッジ: 鮮度判定は javascripts/verified-badge.js が閲覧時の実日付で行う #}
+{# 再検証の間隔は scripts/check_last_verified.py が正（既定 730 日・11-genai は 180 日）。値を変えるときは両方直す #}
 {% if page.meta and page.meta.last_verified and not page.is_homepage %}
-  <div class="last-verified-badge" data-last-verified="{{ page.meta.last_verified | string }}" style="margin-bottom:1rem;"></div>
+  <div class="last-verified-badge" data-last-verified="{{ page.meta.last_verified | string }}" data-interval-days="{{ 180 if page.file.src_uri.startswith('11-genai/') else 730 }}"></div>
 {% endif %}
-{% if page.meta and page.meta.audience %}
-  <div class="ei-audience-badges" style="margin-bottom:1.2rem;display:flex;gap:6px;flex-wrap:wrap;">
+{# トップページは索引なので対象者バッジとタグを出さない（見出しまでの距離を詰める） #}
+{% if page and page.is_homepage %}
+  <style>.md-typeset .md-tags:not([hidden]) { display: none; }</style>
+{% endif %}
+{% if page.meta and page.meta.audience and not page.is_homepage %}
+  <div class="ei-audience-badges">
     {% for a in page.meta.audience %}
       {% if a == "電気担当" %}
         <span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:4px;font-size:0.75rem;font-weight:700;background:#cfe2ff;color:#084298;border:1px solid #9ec5fe;">⚡ 電気担当</span>

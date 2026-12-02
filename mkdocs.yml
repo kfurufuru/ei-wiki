@@ -1,8 +1,9 @@
 site_name: "電気計装 実務Wiki"
 site_description: "電気計装エンジニアのフィールドリファレンス — 困ったらここを見る"
 site_url: "https://kfurufuru.github.io/ei-wiki/"
-repo_url: "https://github.com/kfurufuru/ei-wiki"
-repo_name: "ei-wiki"
+# repo_url / repo_name は置かない。Material が全ページで GitHub API（releases/latest）を叩き、
+# リリースの無い本リポジトリでは毎回 404 がコンソールに出るため（2026-12-02 実測）。
+# リポジトリへの導線はフッターの extra.social に残してある。
 # copyright 表記は公開アカウント名で統一（実名ローマ字は PR #9 の漢字姓プレース
 # ホルダ化と同方針で非公開化。check_public_leak.py の FORBIDDEN が再混入を検査）
 copyright: "&copy; 2026 kfurufuru — 社内実務参照用"
@@ -39,8 +40,6 @@ theme:
     - content.tabs.link
     - content.tooltips
     - toc.follow
-  icon:
-    repo: fontawesome/brands/github
 
 validation:
   nav:

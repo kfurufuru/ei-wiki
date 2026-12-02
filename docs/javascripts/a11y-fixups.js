@@ -53,6 +53,60 @@
     });
   }
 
+  // 4. theme-color（スマホのアドレスバー色）の補修。
+  //    Material はヘッダの computed background-color から数字を拾って 16 進にするが、
+  //    ui-polish.css がヘッダ色を color-mix() で作るため computed が
+  //    "color(srgb 0 0.36 0.34)" になり、"#00008dca0051e5b" という無効値が入る
+  //    （2026-12-02 実測）。canvas で sRGB 8bit に解決して入れ直す。
+  function toHex(color) {
+    try {
+      var c = document.createElement('canvas');
+      c.width = c.height = 1;
+      var ctx = c.getContext('2d', { willReadFrequently: true });
+      ctx.fillStyle = '#000';
+      ctx.fillStyle = color;
+      ctx.fillRect(0, 0, 1, 1);
+      var d = ctx.getImageData(0, 0, 1, 1).data;
+      return '#' + [d[0], d[1], d[2]].map(function (n) {
+        return (n < 16 ? '0' : '') + n.toString(16);
+      }).join('');
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function fixThemeColor() {
+    var header = document.querySelector('.md-header');
+    if (!header) { return; }
+    var hex = toHex(getComputedStyle(header).backgroundColor);
+    if (!hex) { return; }
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+      if (m.getAttribute('content') !== hex) { m.setAttribute('content', hex); }
+    });
+  }
+
+  function watchThemeColor() {
+    fixThemeColor();
+    if (typeof MutationObserver === 'undefined') { return; }
+    // Material が後から書き戻す（配色切替・ページ遷移）たびに直す。
+    // 値が同じなら setAttribute しないので監視は自分の書き込みで回り続けない。
+    new MutationObserver(fixThemeColor).observe(document.head, {
+      subtree: true, childList: true, attributes: true, attributeFilter: ['content']
+    });
+    if (document.body) {
+      new MutationObserver(fixThemeColor).observe(document.body, {
+        attributes: true,
+        attributeFilter: ['data-md-color-scheme', 'data-md-color-primary']
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', watchThemeColor);
+  } else {
+    watchThemeColor();
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', fix);
   } else {
