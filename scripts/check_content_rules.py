@@ -144,6 +144,28 @@ def _emc_filter_inv_output(line: str) -> bool:
                 and _EMC_VERB.search(t) and not _EMC_NEG.search(t))
 
 
+# 20260803-factory-path-zangai 用。外部 URL（http(s):// または www. で始まる）だけを取り除く。
+# URL に使う文字は ASCII の一部に限り、日本語・全角記号・カンマ・括弧・| ・バッククォートで URL を打ち切る
+# （打ち切った先に `factory/` があれば検出する＝迷ったら検出する側）。
+# 本 repo を指す URL（kfurufuru/ei-wiki・kfurufuru.github.io/ei-wiki）は取り除かない。
+# 存在しない factory/ を URL の形で書いた残骸を検出するため。
+_EXT_URL = re.compile(r"(?:https?://|www\.)[A-Za-z0-9\-._~/?#@!$&*+=%:]+")
+
+
+def _strip_external_urls(line: str) -> str:
+    return _EXT_URL.sub(lambda m: m.group(0) if "ei-wiki" in m.group(0) else "", line)
+
+
+# 20261125-esims 用。NFKC 正規化（全角 ＥＳＩＭＳ を拾う）のうえ、旧システムの名前を大文字で照合する
+# （eSIM の複数形 eSIMs を誤検出しない）。旧システムの正式名「省エネ法電子報告システム」も拾う
+# （現行 EEGS の正式名は「省エネ法・温対法・フロン法電子報告システム」で、この語を含まない）。
+_ESIMS = re.compile(r"E-?SIMS|(?i:esims\.eccj)|省エネ法電子報告システム")
+
+
+def _esims(line: str) -> bool:
+    return bool(_ESIMS.search(unicodedata.normalize("NFKC", line)))
+
+
 FORBIDDEN = [
     ("20260710-dshu-setchi-10ohm", _both(r"D\s*種", r"(?<![0-9])10(?![0-9])\s*" + _OHM),
      "D種接地は100Ω以下（10Ωは誤り）", "D種接地は10Ω以下"),
@@ -1100,9 +1122,11 @@ FORBIDDEN = [
     # 残骸で、本 repo に factory/ ディレクトリは存在しない。存在しないパスへ誘導しない（R4）。
     # 2026-11-25: 外部 URL のパス（例 enecho.meti.go.jp/.../enterprise/factory/support-tools/）を誤検出したため、
     # 判定の前に http(s) の URL だけを取り除く。URL の外の `factory/` は従来どおり検出する。
+    # 2026-12-02 の敵対監査で、URL の終わりを「空白か ) > ]」で切ると、日本語の読点・全角括弧・表の | ・カンマで
+    # 続く `factory/` まで URL として消すこと（素通り4件）を再現したため、_strip_external_urls に置き換えた。
     ("20260803-factory-path-zangai",
      lambda line: bool(re.search(r"^(?=.*factory/)(?!.*(?:ありません|存在しません|残骸|是正|誤り|かつて))",
-                                 re.sub(r"https?://[^\s)>\]]+", "", line))),
+                                 _strip_external_urls(line))),
      "本 repo に存在しない `factory/` パスを参照しない（07-site の private repo 退避時の残骸。"
      "記録台帳の様式は事業場ごとに異なるためパスを書かない。feedback-rules R2・R4）",
      "記録先：`factory/trouble-log.md` または所定のトラブル記録台帳"),
@@ -1821,7 +1845,7 @@ FORBIDDEN = [
     # 20261125-esims: 省エネ法の定期報告の提出方法を旧システム ESIMS と書かない。資源エネルギー庁の省エネポータル
     # （2026-11-25 閲覧）は「原則EEGSをご利用いただく」。esims.eccj.or.jp は 2026-11-25 時点で名前解決できない。
     # 2026-11-25 の総点検（外部リンク走査）で docs/08-energy/energy-law.md に発見。
-    ("20261125-esims", re.compile(r"ESIMS|esims\.eccj", re.IGNORECASE),
+    ("20261125-esims", _esims,
      "省エネ法の定期報告書等は原則 EEGS（省エネ法・温対法・フロン法電子報告システム）で提出する（資源エネルギー庁 省エネポータル）",
      "| 提出方法 | 省エネ法電子報告システム（ESIMS）経由 |"),
 ]
@@ -1830,6 +1854,19 @@ FORBIDDEN = [
 # self-test が (id, sample) ごとに「その ID で確かに検出できる」ことを証明する。
 # FORBIDDEN の 4 つ組（sample 1件/パターン）を壊さず、拡張の生存証明を上乗せする。
 EXTRA_POSITIVE = [
+    # 2026-12-02 敵対監査: URL の直後に日本語の読点・全角括弧・| ・カンマで続く factory/ の素通り、
+    # 本 repo を指す URL の形の残骸。
+    ("20260803-factory-path-zangai", "参考 https://example.com/a、記録先はfactory/trouble-log.md"),
+    ("20260803-factory-path-zangai", "（https://example.com）`factory/trouble-log.md`に記録する"),
+    ("20260803-factory-path-zangai", "|https://example.com|factory/trouble-log.md|"),
+    ("20260803-factory-path-zangai", "https://example.com,factory/trouble-log.md に記録"),
+    ("20260803-factory-path-zangai",
+     "記録先：[trouble-log](https://github.com/kfurufuru/ei-wiki/blob/main/factory/trouble-log.md)"),
+    # 2026-12-02 敵対監査: 全角・ハイフン入り・名前を落とした書き方・URL だけ。
+    ("20261125-esims", "| 提出方法 | 省エネ法電子報告システム（ＥＳＩＭＳ）経由 |"),
+    ("20261125-esims", "| 提出方法 | 省エネ法電子報告システム経由 |"),
+    ("20261125-esims", "定期報告は E-SIMS 経由で提出する"),
+    ("20261125-esims", "- https://esims.eccj.or.jp/"),
     # 通貨記号表記（`月$20`）が `月額N|Nドル` 限定のパターンをすり抜けていた実例
     # （2026-08-06 に docs/11-genai/chatgpt.md で発見・第54弾）。
     ("20260803-genai-gakuhi-kotei", "ChatGPT の有料版（Plus/月$20）で使える"),
@@ -1946,6 +1983,10 @@ EXTRA_POSITIVE = [
 # 巻き込みやすいため、実際に docs に書いた説明文の代表例をここに登録して守る。
 # (id, その ID が検出してはならないサンプル)
 NEGATIVE_FIXTURES = [
+    # 2026-12-02 敵対監査: scheme なしの外部 URL、eSIM の複数形。
+    ("20260803-factory-path-zangai",
+     "www.enecho.meti.go.jp/category/saving_and_new/saving/enterprise/factory/support-tools/"),
+    ("20261125-esims", "IoT ゲートウェイは eSIMs に対応する機種が増えています"),
     # 2026-11-25: 外部 URL のパスに含まれる factory/ は 20260803-factory-path-zangai に当たらない。
     ("20260803-factory-path-zangai",
      "- 資源エネルギー庁 省エネポータル「[定期報告書、中長期計画書の作成とベンチマーク制度](https://www.enecho.meti.go.jp/category/saving_and_new/saving/enterprise/factory/support-tools/)」"),
