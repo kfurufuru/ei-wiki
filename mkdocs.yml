@@ -46,6 +46,8 @@ validation:
   nav:
     omitted_files: warn
   links:
+    # 2026-11-25: ページ内アンカー（#見出し）の切れも --strict で止める。導入時点で切れは 0 件（陽性対照で検出を確認）
+    anchors: warn
     not_found: warn
     absolute_links: warn
     unrecognized_links: warn

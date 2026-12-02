@@ -110,7 +110,7 @@ Copilot が反応しない・的外れな答えを返すときは、まず次の
 
 ### 高度な分析
 
-Copilot が Python in Excel でコードを書き、相関・予測・外れ値検出を行う機能があります。Python を書けなくても、結果とコードの両方が残るので、何をしたかを後から追えます（利用可否はライセンスと更新状態によります）。
+Copilot に質問すると、裏で Python による分析を行って直接答えを返します。答えに付くコードは展開して確認できますが、この段階ではブックは変更されません。さらに **高度な分析モード（advanced analysis mode）** に入ると、新しいシートが開き、そこで Python のコードが実行されます。公式ページは、コードを修正して更新可能な Python セルとして挿入できるとしています。Python を書けなくても使えます（利用可否はライセンスと更新状態によります）。
 
 ---
 
@@ -156,13 +156,18 @@ Copilot の答えを一度は自分で検算します。特に集計値です。
 
 ### 一次照合済み（Microsoft 公式サポートページ・2026-09-17 閲覧）
 
-- **COPILOT 関数の提供終了**: [COPILOT Function](https://support.microsoft.com/en-us/office/copilot-function-5849821b-755d-4030-a38b-9e20be0cbf62) に「Starting September 14, 2026, the COPILOT function is no longer available in Microsoft Excel.」と明記。代替として Copilot の作業ウィンドウで同じ作業（要約・分類・生成）ができるとしている
-- **自動保存の要否**: [Format data for Copilot in Excel](https://support.microsoft.com/en-us/topic/format-data-for-copilot-in-excel-1604c8eb-57f1-4db1-8363-d53336228c65) に「Copilot in Excel runs in workbooks with autosave enabled or disabled」とある。§1 の「以前は必須条件」はこれを受けた記述
+- **COPILOT 関数の提供終了**: [COPILOT Function](https://support.microsoft.com/en-us/excel/functions/copilot-function) に「Starting September 14, 2026, the COPILOT function is no longer available in Microsoft Excel.」と明記。代替として Copilot の作業ウィンドウで同じ作業（要約・分類・生成）ができるとしている
+- **自動保存の要否**: [Copilot in Excel tips](https://support.microsoft.com/en-us/excel/copilot/copilot-in-excel-tips)（旧 URL `format-data-for-copilot-in-excel-…` からの転送先）に「Copilot in Excel runs in workbooks with autosave enabled or disabled」とある。第 1 節の「以前は必須条件」はこれを受けた記述
+
+### 再照合（2026-11-25）
+
+- 上の 2 件は公式ページの URL が変わっていました（旧 URL は新 URL へ転送されます）。新 URL で引用文が今もそのまま載っていることを確認し、リンクを差し替えました
+- **高度な分析**: 以前リンクしていた公式ページ（Get advanced data analysis using Copilot in Excel）は「This article has been retired」へ転送され、廃止されていました。後継の [Get direct answers to your data analysis questions](https://support.microsoft.com/en-us/excel/get-direct-answers-to-your-data-analysis-questions) で照合しました。同ページは「Copilot does not modify your workbook.」とし、高度な分析モードについて「This opens a new sheet and runs Python code for deeper, customizable analysis.」としています。第 3 節の「高度な分析」をこの区別（直接の答えではブックは変わらない／高度な分析モードでは新しいシートが開いて Python が実行される）。同ページは高度な分析モードの用途に「Modify and insert underlying Python code as a refreshable Python cell」を挙げていますに合わせて書き直しました
 
 ### 原本未照合（honest-hold）
 
 - 「データはテーブルにする」「結合セル・空行を避ける」は実務慣行です。公式ページに逐語で確認できた要件ではありません
-- 高度な分析（Python in Excel を使う分析）は [公式ページ](https://support.microsoft.com/en-gb/office/get-advanced-data-analysis-using-copilot-in-excel-app-skills-364e4ae9-9343-4d56-952a-5f62b0f70db6) が存在することまで確認しました。操作手順は逐語照合していません。利用可否はライセンスと更新チャネルによります
+- 高度な分析の画面上の操作手順（ボタンの位置・名称）は逐語照合していません。利用可否はライセンスと更新チャネルによります
 - VBA マクロを生成できるかは公式に確認できていません
 - 各画面の名称・操作手順は改定が速いため、実際の操作は使用中のバージョンの画面と公式ヘルプに従ってください
 - ライセンス体系・料金は本ページでは扱いません
