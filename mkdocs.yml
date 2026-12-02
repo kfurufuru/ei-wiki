@@ -233,6 +233,8 @@ nav:
       - 電圧降下計算: 04-sekkei/voltage-drop.md
       - 図面体系: 04-sekkei/drawing-system.md
       - 規格・法規: 04-sekkei/standards.md
+      - 電計設計標準書の作り方: 04-sekkei/design-standard.md
+      - 設計標準書 17章 ケーブル・配線路: 04-sekkei/design-standard-cable.md
       - メーカー選定: 04-sekkei/vendor-selection.md
       - 改造・更新設計の注意点: 04-sekkei/renovation-design.md
     - 保全:
