@@ -234,7 +234,14 @@ nav:
       - 図面体系: 04-sekkei/drawing-system.md
       - 規格・法規: 04-sekkei/standards.md
       - 電計設計標準書の作り方: 04-sekkei/design-standard.md
+      - 設計標準書 1〜4章 共通編: 04-sekkei/design-standard-common.md
+      - 設計標準書 5〜6章 受変電・保護協調: 04-sekkei/design-standard-power.md
+      - 設計標準書 7〜9章 盤・電動機・照明: 04-sekkei/design-standard-equipment.md
+      - 設計標準書 10〜11章 計器選定・調節弁: 04-sekkei/design-standard-instrument.md
+      - 設計標準書 12〜14章 制御システム・安全計装・計装盤: 04-sekkei/design-standard-control.md
+      - 設計標準書 15〜16章 防爆・接地・雷保護: 04-sekkei/design-standard-exproof-earthing.md
       - 設計標準書 17章 ケーブル・配線路: 04-sekkei/design-standard-cable.md
+      - 設計標準書 18〜20章 OT セキュリティ・設計の進め方・費用: 04-sekkei/design-standard-ot-operation.md
       - メーカー選定: 04-sekkei/vendor-selection.md
       - 改造・更新設計の注意点: 04-sekkei/renovation-design.md
     - 保全:
