@@ -122,6 +122,9 @@ markdown_extensions:
       permalink: true
   - abbr
   - pymdownx.mark
+  - pymdownx.tasklist:
+      custom_checkbox: true
+      clickable_checkbox: true
   - pymdownx.snippets:
       # base_path の既定はリポジトリのルート。旧記述 includes/abbreviations.md は存在しないパスで、
       # 2026-10-05 まで全ページでツールチップが無効だった。check_paths で読めないときはビルドを止める
