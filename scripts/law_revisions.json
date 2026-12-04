@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-25",
+ "checked": "2026-12-04",
  "note": "e-Gov 法令 API v2 の law_revision_id（改正があると変わる）と、docs が使う条アンカー（XML 階層から算出し照合済みの値）。",
  "laws": {
   "409M50000400052": {
@@ -38,8 +38,8 @@
   },
   "339AC0000000170": {
    "title": "電気事業法",
-   "revision_id": "339AC0000000170_20260803_508AC0000000068",
-   "amendment_enforcement_date": "2026-08-03",
+   "revision_id": "339AC0000000170_20261202_508AC0000000068",
+   "amendment_enforcement_date": "2026-12-02",
    "pages": [
     "docs/01-koatsu/juhenden.md",
     "docs/03-keiso/koji-kanryo.md",
