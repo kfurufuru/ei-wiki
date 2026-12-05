@@ -103,7 +103,7 @@ DCS の構成・冗長化・変更管理の基礎は [DCS](../03-keiso/dcs.md)�
 | 既設設備の改造 | ― | 計器を替えずに使える | 計器の更新と合わせるのが前提 |
 | 計器の診断情報 | HART を上位へ取り込むかどうかで決まる | HART を通す機種なら取れる（機種による） | 通信そのものがデジタルなので取れる（上位システムの対応による） |
 
-Ethernet-APL の仕様は、[Ethernet-APL の FAQ](https://www.ethernet-apl.org/faq/) と [技術の紹介ページ](https://www.ethernet-apl.org/technology/) に次のとおり書かれています。
+Ethernet-APL の仕様は、[Ethernet-APL の FAQ](https://www.ethernet-apl.org/faq/) と [トップページ](https://www.ethernet-apl.org/) に次のとおり書かれています。
 
 - 伝送速度は 10 Mbit/s です。
 - ケーブル長は最大 1000 m です（技術の紹介ページの表記）。フィールドスイッチから計器までの支線は最大 200 m です。
