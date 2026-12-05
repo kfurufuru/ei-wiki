@@ -21,6 +21,9 @@ jobs:
       # （core.hooksPath は clone ごとの設定で、未設定の環境があるため）
       - run: python scripts/check_nav_targets.py --self-test
       - run: python scripts/check_nav_targets.py
+      # 設計標準書の節番号の参照・条の参照・章の題の一致（自己検査で検出器の生存を先に確かめる）
+      - run: python scripts/check_design_standard_xref.py --self-test
+      - run: python scripts/check_design_standard_xref.py
       - run: pip install -r requirements.txt
       - run: mkdocs build --strict
       # 漏えい検査: 先に --self-test（正対照）で検出器の生存を証明してから
