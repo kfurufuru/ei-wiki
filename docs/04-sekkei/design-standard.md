@@ -133,7 +133,7 @@ last_verified: 2026-12-03
 | 技術 | 何か | 標準書への取り込み方 | 段階 |
 |------|------|------|------|
 | [Ethernet-APL](https://www.ethernet-apl.org/faq/) | 2線式・ループ給電のイーサネット（10 Mbit/s）。幹線は最大 1000 m、支線は最大 200 m。防爆は 2-WISE（IEC TS 60079-47） | 幹線・支線長、ケーブル種別、フィールドスイッチの配置を書く | 採否を比較 |
-| [NAMUR Open Architecture](https://www.namur.net/en/focus-topics/namur-open-architecture.html) | 既存の制御系に影響を与えず、第2の経路で監視・最適化用データを取り出す構想（NE 175〜178） | 制御系と監視・保全系のデータ経路を分ける構成を入れる | 採否を比較 |
+| [NAMUR Open Architecture](https://www.namur.net/en/work-areas-and-project-groups/focus-topics/namur-open-architecture.html) | 既存の制御系に影響を与えず、第2の経路で監視・最適化用データを取り出す構想（NE 175〜178） | 制御系と監視・保全系のデータ経路を分ける構成を入れる | 採否を比較 |
 | [MTP](https://www.profibus.com/technologies/mtp) | パッケージ機器の機能をメーカー非依存で記述する仕組み（VDI/VDE/NAMUR 2658） | パッケージ機器の購入仕様に対応要否の基準を書く | 採否を比較 |
 | [O-PAS](https://www.opengroup.org/The-Open-Group-Open-Process-Automation-Forum-Announces-New-Certification-Program-in-the-OPAS-Standard) | 制御システムのオープン化規格。認証プログラムは2024年10月発表 | 標準には入れず、更新計画の検討時に参照する | 動向注視 |
 | 無線計装 | WirelessHART（[IEC 62591:2016](https://webstore.iec.ch/en/publication/24433)）と [ISA100 Wireless](https://isa100wci.org/) | 用途を監視中心に限る方針、電池寿命、アンテナ選定を書く | 用途限定で採用 |
