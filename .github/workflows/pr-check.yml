@@ -24,6 +24,9 @@ jobs:
       # 設計標準書の節番号の参照・条の参照・章の題の一致（自己検査で検出器の生存を先に確かめる）
       - run: python scripts/check_design_standard_xref.py --self-test
       - run: python scripts/check_design_standard_xref.py
+      # 決定シート（工場で【要記入】を埋める表）の取り出し漏れ検査。本文の書き方が変わって
+      # 取り出しが外れたら RED にする（xlsx は作らない）
+      - run: python scripts/gen_decision_sheet.py --check
       - run: pip install -r requirements.txt
       - run: mkdocs build --strict
       # 漏えい検査: 先に --self-test（正対照）で検出器の生存を証明してから
