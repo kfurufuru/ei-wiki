@@ -5,3 +5,6 @@ __pycache__/
 venv/
 .DS_Store
 .claude/settings.local.json
+
+# 決定シート（社内の値を書き込む xlsx）は repo に入れない
+*.xlsx
