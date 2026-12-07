@@ -161,5 +161,6 @@ last_verified: 2026-09-18
 ## 関連ページ
 
 - [低圧配電](distribution.md) — 分岐回路の構成と保護
+- [電線の色と極性](wire-color-polarity.md) — コンセントの W 極（接地側）とスイッチを黒側に入れる理由
 - [分岐回路の施設](../04-sekkei/branch-circuit-sizing.md) — 電線サイズと過電流遮断器の選定
 - [低圧カテゴリ](index.md) — より広い低圧知識へ

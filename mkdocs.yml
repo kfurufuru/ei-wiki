@@ -200,6 +200,7 @@ nav:
     - 接地（低圧）: 02-teiatsu/grounding-lv.md
     - 絶縁監視（常時監視）: 02-teiatsu/insulation-monitoring.md
     - 照明・コンセント: 02-teiatsu/lighting.md
+    - 電線の色と極性: 02-teiatsu/wire-color-polarity.md
   - 計装:
     - 03-keiso/index.md
     - 計装基礎: 03-keiso/basics.md
