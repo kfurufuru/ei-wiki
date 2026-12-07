@@ -142,5 +142,6 @@ last_verified: 2026-09-18
 
 ## 関連ページ
 
+- [電線の色と極性](wire-color-polarity.md) — 白（接地側電線）と緑（接地線）の違い・白が対地ほぼ 0 V になる理由
 - [グランドと接地](../03-keiso/grounding-gnd.md) — FG/SG/AGND/DGND/PGND の定義と種類の整理
 - [接地抵抗測定手順](../guidelines/grounding-inspection.md) — D 種接地など接地抵抗を現場で測定する手順・3極法/2極法の使い分け
