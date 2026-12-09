@@ -158,3 +158,4 @@ Step 3: コンセント
 - [負荷計算](load-calc.md) — 分岐に振り分ける前の需要電流の算定
 - [低圧配電](../02-teiatsu/distribution.md) — 分電盤構成・MCCB の AF/AT・保護協調・ELCB 感度
 - [盤設計](panel-design.md) — 分岐回路構成を反映する盤設計
+- [電線の色と極性](../02-teiatsu/wire-color-polarity.md) — 接地側電線（白）と電圧側（黒）の区別・点滅器を電圧側に入れる理由
