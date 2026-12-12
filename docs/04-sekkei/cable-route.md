@@ -196,7 +196,8 @@ last_verified: 2026-08-03
 
 | 項目 | 正典 |
 |---|---|
-| ケーブルトレイの充填率（施工上限）・支持間隔・曲げ半径 | [ケーブルトレイ施工要領](../guidelines/cable-tray.md) |
+| ケーブルトレイの充填率（施工上限）・支持間隔・固定間隔 | [ケーブルトレイ施工要領](../guidelines/cable-tray.md) |
+| ケーブルの曲げ半径の数値・延線中の張力と側圧 | [ケーブル延線要領](../guidelines/cable-pulling.md) |
 | 盤内配線ダクトの充填率 | [盤設計](panel-design.md) |
 | 危険箇所区分・防爆構造の選定 | [防爆](../03-keiso/explosion-proof.md) |
 | ケーブルの許容電流・導体抵抗 | [低圧ケーブル](../02-teiatsu/lv-cable.md) |
