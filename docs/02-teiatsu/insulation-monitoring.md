@@ -98,6 +98,29 @@ Ior 方式（抵抗分検出方式）は、対地電圧の位相を基準に漏�
 | 注意（第1段） | 平常値からの上昇傾向を早期に検知 | トレンド確認・点検計画への反映 |
 | 警報（第2段） | 明確な劣化・無視できない上昇を通知 | 停止時の精密測定・原因調査 |
 
+<figure>
+<svg viewBox="0 0 330 320" width="330" height="320" role="img"
+     aria-labelledby="fig-ior-2stage-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="fig-ior-2stage-title">Iorのトレンドと2段のしきい値を示す時間のグラフ。平常値（ベースライン）を基準に、その2〜3倍を注意、さらに上の水準を警報とする。Iorが上がり始めて注意を超えたらトレンド確認と点検計画への反映、警報を超えたら停止時の精密測定と原因調査を行う。具体的なmA値は回路ごとの実測とメーカーの推奨で決める。</title>
+  <line x1="40" y1="30" x2="40" y2="220" style="stroke: var(--md-default-fg-color--light)" stroke-width="1.5"/>
+  <line x1="40" y1="220" x2="315" y2="220" style="stroke: var(--md-default-fg-color--light)" stroke-width="1.5"/>
+  <rect x="40" y="85.0" width="275" height="45.0" style="fill: var(--ei-fig-warn)" fill-opacity="0.18"/>
+  <line x1="40" y1="175.0" x2="315" y2="175.0" style="stroke: var(--md-default-fg-color--light)" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <line x1="40" y1="62.5" x2="315" y2="62.5" style="stroke: var(--ei-fig-danger)" stroke-width="1.5" stroke-dasharray="6 3"/>
+  <polyline points="40.0,175.0 67.0,172.8 94.0,176.3 121.0,174.1 148.0,170.5 175.0,161.5 202.0,143.5 229.0,116.5 256.0,85.0 283.0,58.0 310.0,44.5" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="2.5"/>
+  <text x="46" y="193.0" style="fill: var(--md-default-fg-color--light)" font-size="12">平常値（ベースライン）</text>
+  <text x="46" y="111.5" style="fill: var(--ei-fig-warn)" font-size="12" font-weight="bold">注意：平常値の 2〜3 倍</text>
+  <text x="46" y="56.5" style="fill: var(--ei-fig-danger)" font-size="12" font-weight="bold">警報：さらに上の水準</text>
+  <text x="10" y="24" style="fill: var(--md-default-fg-color)" font-size="12">Ior</text>
+  <text x="178" y="238" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle">時間（トレンド）</text>
+  <text x="10" y="264" style="fill: var(--ei-fig-warn)" font-size="12">注意を超えた → トレンド確認・点検計画へ</text>
+  <text x="10" y="284" style="fill: var(--ei-fig-danger)" font-size="12">警報を超えた → 停止時の精密測定・原因調査</text>
+  <text x="10" y="308" style="fill: var(--md-default-fg-color--light)" font-size="12">mA の値は回路ごとの実測とメーカー推奨で決める</text>
+</svg>
+<figcaption>Ior の2段警報（値は回路ごとのベースラインから決める）</figcaption>
+</figure>
+
+
 2 段にすることで、「すぐ対応すべき劣化」と「監視を強める段階」を分けて運用できます。
 
 !!! note "具体的なしきい値は回路条件に依存する"

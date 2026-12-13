@@ -74,6 +74,33 @@ MCCB の銘板・型式に出てくる「AF」「AT」は選定・更新の基�
     電線保護になりません（電動機回路は始動電流を考慮した特例があります）。
     「負荷が増えたから AT を上げる」ときは、必ず幹線・分岐電線のサイズも合わせて確認します。
 
+<figure>
+<svg viewBox="0 0 330 250" width="330" height="250" role="img"
+     aria-labelledby="fig-at-range-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="fig-at-range-title">MCCBの定格電流ATを選ぶ範囲を示す電流の数直線。負荷電流以上、電線の許容電流以下の間でATを選ぶ。電線の許容電流より大きいATを選ぶと、過負荷のときにMCCBが動く前に電線が過熱する。電動機回路には特例がある。</title>
+  <line x1="20" y1="70" x2="318" y2="70" style="stroke: var(--md-default-fg-color--light)" stroke-width="1.5"/>
+  <polygon points="318.0,70.0 310.8,73.5 310.8,66.5" style="fill: var(--md-default-fg-color--light)"/>
+  <text x="318" y="92" style="fill: var(--md-default-fg-color--light)" font-size="12" text-anchor="end">電流 →</text>
+  <rect x="80" y="58" width="150" height="24" style="fill: var(--md-default-fg-color)" fill-opacity="0.15"/>
+  <line x1="80" y1="50" x2="80" y2="90" style="stroke: var(--md-default-fg-color)" stroke-width="2.5"/>
+  <text x="80" y="40" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle" font-weight="bold">負荷電流</text>
+  <line x1="230" y1="50" x2="230" y2="90" style="stroke: var(--md-default-fg-color)" stroke-width="2.5"/>
+  <text x="230" y="40" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle" font-weight="bold">電線の許容電流</text>
+  <text x="155" y="104" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle">AT はこの間で選ぶ</text>
+  <line x1="20" y1="160" x2="318" y2="160" style="stroke: var(--md-default-fg-color--light)" stroke-width="1.5"/>
+  <polygon points="318.0,160.0 310.8,163.5 310.8,156.5" style="fill: var(--md-default-fg-color--light)"/>
+  <line x1="80" y1="148" x2="80" y2="172" style="stroke: var(--md-default-fg-color)" stroke-width="2"/>
+  <line x1="230" y1="148" x2="230" y2="172" style="stroke: var(--md-default-fg-color)" stroke-width="2"/>
+  <circle cx="275" cy="160" r="6" style="fill: var(--ei-fig-danger)"/>
+  <text x="275" y="142" style="fill: var(--ei-fig-danger)" font-size="12" text-anchor="middle">AT が大きすぎる</text>
+  <text x="10" y="198" style="fill: var(--ei-fig-danger)" font-size="12">許容電流を超える AT → MCCB が動く前に</text>
+  <text x="10" y="214" style="fill: var(--ei-fig-danger)" font-size="12">電線が過熱する（電線を守れない）</text>
+  <text x="10" y="236" style="fill: var(--md-default-fg-color--light)" font-size="12">電動機回路は始動電流を考慮した特例がある</text>
+</svg>
+<figcaption>AT は「負荷電流以上・電線の許容電流以下」で選ぶ</figcaption>
+</figure>
+
+
 !!! info "電験学習者向け"
     電験三種の法規では AF/AT という用語ではなく「**過電流遮断器の定格電流と電線の許容電流の関係**」
     （電技解釈 第148条・第149条）として出題されます。実務の AT 選定はこの規定の運用そのものです。

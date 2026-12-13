@@ -142,6 +142,43 @@ C: P からさらに 10m 程度離した補助電流極（E から 20〜30m）
 
 地絡事故発生時、接地極周辺に電位勾配が生じる（ステップ電圧）。足の位置によって電位差が生じ感電する危険がある。
 
+<figure>
+<svg viewBox="0 0 330 346" width="330" height="346" role="img"
+     aria-labelledby="fig-step-voltage-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="fig-step-voltage-title">接地極から離れるほど地表の電位が下がる様子のグラフ。横軸は接地極からの距離、縦軸は地表の電位。電位は接地極の近くで急に下がり、遠くでは緩やかになる。同じ歩幅1mでも、接地極の近く（0.5〜1.5m）に立つとステップ電圧が大きく、遠く（5〜6m）では小さい。2mの線は実務目安で、その外が安全という境界ではない。半球状の接地極で電位が距離に反比例する理想モデルで描いた。</title>
+  <line x1="40" y1="40" x2="40" y2="250" style="stroke: var(--md-default-fg-color--light)" stroke-width="1.5"/>
+  <line x1="40" y1="250" x2="320" y2="250" style="stroke: var(--md-default-fg-color--light)" stroke-width="1.5"/>
+  <polyline points="40.0,60.0 52.5,60.0 55.0,91.7 57.5,114.3 60.0,131.2 65.0,155.0 71.2,174.0 77.5,186.7 90.0,202.5 102.5,212.0 115.0,218.3 140.0,226.2 165.0,231.0 190.0,234.2 215.0,236.4 240.0,238.1 265.0,239.4 290.0,240.5 315.0,241.4" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="2.5"/>
+  <line x1="52.5" y1="60.0" x2="52.5" y2="250" style="stroke: var(--md-default-fg-color--light)" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="77.5" y1="186.66666666666669" x2="77.5" y2="250" style="stroke: var(--md-default-fg-color--light)" stroke-width="1" stroke-dasharray="3 3"/>
+  <circle cx="52.5" cy="250" r="4" style="fill: var(--ei-fig-danger)"/>
+  <circle cx="77.5" cy="250" r="4" style="fill: var(--ei-fig-danger)"/>
+  <line x1="85.5" y1="60.0" x2="85.5" y2="186.66666666666669" style="stroke: var(--ei-fig-danger)" stroke-width="2.5"/>
+  <line x1="52.5" y1="60.0" x2="85.5" y2="60.0" style="stroke: var(--ei-fig-danger)" stroke-width="1" stroke-dasharray="2 2"/>
+  <line x1="165" y1="231.0" x2="165" y2="250" style="stroke: var(--md-default-fg-color--light)" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="190" y1="234.16666666666666" x2="190" y2="250" style="stroke: var(--md-default-fg-color--light)" stroke-width="1" stroke-dasharray="3 3"/>
+  <circle cx="165" cy="250" r="4" style="fill: var(--md-default-fg-color)"/>
+  <circle cx="190" cy="250" r="4" style="fill: var(--md-default-fg-color)"/>
+  <line x1="198" y1="231.0" x2="198" y2="234.16666666666666" style="stroke: var(--md-default-fg-color)" stroke-width="2.5"/>
+  <line x1="165" y1="231.0" x2="198" y2="231.0" style="stroke: var(--md-default-fg-color)" stroke-width="1" stroke-dasharray="2 2"/>
+  <text x="91.5" y="126.5" style="fill: var(--ei-fig-danger)" font-size="12">ステップ電圧</text>
+  <text x="91.5" y="142.5" style="fill: var(--ei-fig-danger)" font-size="12">近い：大きい</text>
+  <text x="204" y="223.0" style="fill: var(--md-default-fg-color)" font-size="12">遠い：小さい</text>
+  <line x1="90" y1="40" x2="90" y2="250" style="stroke: var(--ei-fig-warn)" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="94" y="64" style="fill: var(--ei-fig-warn)" font-size="12">2 m（実務目安）</text>
+  <text x="46" y="36" style="fill: var(--md-default-fg-color)" font-size="12">地表の電位</text>
+  <text x="40" y="268" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle">接地極</text>
+  <text x="90" y="268" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle">2 m</text>
+  <text x="290" y="268" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle">10 m</text>
+  <text x="180" y="286" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle">接地極からの距離</text>
+  <text x="10" y="308" style="fill: var(--md-default-fg-color--light)" font-size="12">半球状の接地極の理想モデル（電位 ∝ 1/距離）。</text>
+  <text x="10" y="324" style="fill: var(--md-default-fg-color--light)" font-size="12">2 m は法令の裏付けのない実務目安（下の根拠）。</text>
+  <text x="10" y="340" style="fill: var(--ei-fig-warn)" font-size="12">その外が安全という境界ではない</text>
+</svg>
+<figcaption>同じ歩幅でも、接地極に近いほどステップ電圧が大きい</figcaption>
+</figure>
+
+
 ### 対策
 
 - 接地極の周囲に等電位メッシュを施工する（大型変電所）

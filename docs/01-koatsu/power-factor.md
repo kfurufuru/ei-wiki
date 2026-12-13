@@ -69,6 +69,34 @@ tan φ₂ = tan(arccos 0.95) = 0.3287
 Qc = 500 × (0.8819 - 0.3287) = 500 × 0.5532 = 276.6 kvar ≒ 280 kvar
 ```
 
+<figure>
+<svg viewBox="0 0 330 356" width="330" height="356" role="img"
+     aria-labelledby="fig-pf-triangle-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="fig-pf-triangle-title">力率改善の電力三角形を計算例の数値で描いた図。有効電力P＝500kWは変えない。改善前は力率0.75で無効電力Q1が約441kvar、改善後は力率0.95でQ2が約164kvar。その差がコンデンサ容量Qc約277kvar。皮相電力は約667kVAから約526kVAに縮み、力率角はφ1からφ2へ小さくなる。</title>
+  <line x1="40" y1="280" x2="260.0" y2="280" style="stroke: var(--md-default-fg-color)" stroke-width="2.5"/>
+  <line x1="260.0" y1="280" x2="260.0" y2="85.97823718859667" style="stroke: var(--md-default-fg-color--light)" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="40" y1="280" x2="260.0" y2="85.97823718859667" style="stroke: var(--md-default-fg-color--light)" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="260.0" y1="280" x2="260.0" y2="207.68949686065008" style="stroke: var(--md-default-fg-color)" stroke-width="2.5"/>
+  <line x1="40" y1="280" x2="260.0" y2="207.68949686065008" style="stroke: var(--md-default-fg-color)" stroke-width="2.5"/>
+  <line x1="260.0" y1="207.68949686065008" x2="260.0" y2="85.97823718859667" style="stroke: var(--ei-fig-danger)" stroke-width="5"/>
+  <text x="130" y="300" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle">P = 500 kW（変えない）</text>
+  <text x="268.0" y="247.84474843032504" style="fill: var(--md-default-fg-color)" font-size="12">Q₂ ≒ 164</text>
+  <text x="268.0" y="142.83386702462337" style="fill: var(--ei-fig-danger)" font-size="12" font-weight="bold">Qc ≒ 277</text>
+  <text x="268.0" y="158.83386702462337" style="fill: var(--ei-fig-danger)" font-size="12">kvar</text>
+  <text x="268.0" y="89.97823718859667" style="fill: var(--md-default-fg-color--light)" font-size="12">Q₁ ≒ 441</text>
+  <text x="0" y="0" transform="translate(107.3,212.7) rotate(-41.4)" style="fill: var(--md-default-fg-color--light)" font-size="12">S₁ ≒ 667 kVA</text>
+  <text x="0" y="0" transform="translate(133.1,243.1) rotate(-18.2)" style="fill: var(--md-default-fg-color)" font-size="12">S₂ ≒ 526 kVA</text>
+  <path d="M 90,280 A 50,50 0 0 0 77.5,246.9" style="stroke: var(--md-default-fg-color--light); fill: none" stroke-width="1.2"/>
+  <path d="M 74,280 A 34,34 0 0 0 72.3,269.4" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="1.2"/>
+  <text x="90.22947341949745" y="255.0" style="fill: var(--md-default-fg-color--light)" font-size="12">φ₁</text>
+  <text x="101.53786140176197" y="274.44410070888085" style="fill: var(--md-default-fg-color)" font-size="12">φ₂</text>
+  <text x="10" y="326" style="fill: var(--md-default-fg-color)" font-size="12">cos φ₁ = 0.75 → cos φ₂ = 0.95（角が小さくなる）</text>
+  <text x="10" y="346" style="fill: var(--md-default-fg-color--light)" font-size="12">単位: kW・kvar・kVA。Qc の 277 を 280 に丸めて選ぶ</text>
+</svg>
+<figcaption>力率改善の電力三角形（計算例の数値で描いた）</figcaption>
+</figure>
+
+
 ---
 
 ## 高調波とコンデンサ損傷リスク
