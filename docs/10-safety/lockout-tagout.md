@@ -83,6 +83,53 @@ LOTO はエネルギー源を物理的に遮断・施錠し、タグで他者に
 | 1人の錠だけ → その人が先に終わって施錠解除 | 残りの作業者が作業中に通電される |
 | 全員が個人錠 → 全員が解錠するまで設備は動かない | 最後の1人が解錠するまで安全が保証される |
 
+<figure>
+<svg viewBox="0 0 330 368" width="330" height="368" role="img"
+     aria-labelledby="fig-loto-hasp-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="fig-loto-hasp-title">遮断器のハンドルをOFF（遮断）の位置にして、ロックアウトハスプを掛け、作業者A・B・Cがそれぞれ個人錠を掛けた模式図。ハスプには操作禁止のタグも付ける。全員が自分の個人錠を外すまで、ハスプは外れず、ハンドルは投入できない。個人錠を必須とするのは社内基準・LOTO実務で、労働安全衛生規則第339条第1項第一号は施錠・表示・監視人のいずれかを求めている。</title>
+  <rect x="95.0" y="14.0" width="140.0" height="120.0" rx="4" style="stroke: var(--md-default-fg-color); fill: var(--md-default-fg-color)" fill-opacity="0.05" stroke-width="2"/>
+  <text x="165" y="34" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle" font-weight="bold">遮断器</text>
+  <rect x="150.0" y="46.0" width="30.0" height="60.0" rx="3" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="1.5"/>
+  <text x="196" y="58" style="fill: var(--md-default-fg-color--light)" font-size="11">ON</text>
+  <text x="196" y="104" style="fill: var(--md-default-fg-color)" font-size="11" font-weight="bold">OFF</text>
+  <rect x="155.0" y="84.0" width="20.0" height="34.0" rx="3" style="stroke: var(--md-default-fg-color); fill: var(--md-default-fg-color)" fill-opacity="0.35" stroke-width="1.5"/>
+  <text x="144" y="100" style="fill: var(--md-default-fg-color--light)" font-size="11" text-anchor="end">ハンドル</text>
+  <line x1="145" y1="97" x2="154" y2="100" style="stroke: var(--md-default-fg-color--light)" stroke-width="1"/>
+  <circle cx="165" cy="128" r="5" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="2"/>
+  <line x1="165" y1="133" x2="165" y2="160" style="stroke: var(--md-default-fg-color)" stroke-width="3"/>
+  <rect x="60.0" y="160.0" width="210.0" height="26.0" rx="6" style="stroke: var(--md-default-fg-color); fill: var(--md-default-fg-color)" fill-opacity="0.12" stroke-width="2"/>
+  <text x="46" y="156" style="fill: var(--md-default-fg-color--light)" font-size="11">ロックアウトハスプ</text>
+  <circle cx="95" cy="173" r="6" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="1.5"/>
+  <path d="M 87,206 L 87,180 A 8,8 0 0 1 103,180 L 103,206" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="2.5"/>
+  <rect x="79.0" y="204.0" width="32.0" height="30.0" rx="4" style="stroke: var(--md-default-fg-color); fill: var(--md-default-fg-color)" fill-opacity="0.25" stroke-width="2"/>
+  <text x="95" y="224" style="fill: var(--md-default-fg-color)" font-size="13" text-anchor="middle" font-weight="bold">A</text>
+  <text x="95" y="252" style="fill: var(--md-default-fg-color)" font-size="11" text-anchor="middle">作業者A</text>
+  <text x="95" y="270" style="fill: var(--md-default-fg-color--light)" font-size="11" text-anchor="middle">の個人錠</text>
+  <circle cx="165" cy="173" r="6" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="1.5"/>
+  <path d="M 157,206 L 157,180 A 8,8 0 0 1 173,180 L 173,206" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="2.5"/>
+  <rect x="149.0" y="204.0" width="32.0" height="30.0" rx="4" style="stroke: var(--md-default-fg-color); fill: var(--md-default-fg-color)" fill-opacity="0.25" stroke-width="2"/>
+  <text x="165" y="224" style="fill: var(--md-default-fg-color)" font-size="13" text-anchor="middle" font-weight="bold">B</text>
+  <text x="165" y="252" style="fill: var(--md-default-fg-color)" font-size="11" text-anchor="middle">作業者B</text>
+  <text x="165" y="270" style="fill: var(--md-default-fg-color--light)" font-size="11" text-anchor="middle">の個人錠</text>
+  <circle cx="235" cy="173" r="6" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="1.5"/>
+  <path d="M 227,206 L 227,180 A 8,8 0 0 1 243,180 L 243,206" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="2.5"/>
+  <rect x="219.0" y="204.0" width="32.0" height="30.0" rx="4" style="stroke: var(--md-default-fg-color); fill: var(--md-default-fg-color)" fill-opacity="0.25" stroke-width="2"/>
+  <text x="235" y="224" style="fill: var(--md-default-fg-color)" font-size="13" text-anchor="middle" font-weight="bold">C</text>
+  <text x="235" y="252" style="fill: var(--md-default-fg-color)" font-size="11" text-anchor="middle">作業者C</text>
+  <text x="235" y="270" style="fill: var(--md-default-fg-color--light)" font-size="11" text-anchor="middle">の個人錠</text>
+  <line x1="270" y1="173" x2="290" y2="173" style="stroke: var(--md-default-fg-color--light)" stroke-width="1.2"/>
+  <rect x="282.0" y="160.0" width="40.0" height="70.0" rx="3" style="stroke: var(--ei-fig-warn); fill: var(--ei-fig-warn)" fill-opacity="0.12" stroke-width="1.5"/>
+  <text x="302" y="180" style="fill: var(--ei-fig-warn)" font-size="11" text-anchor="middle" font-weight="bold">操作</text>
+  <text x="302" y="198" style="fill: var(--ei-fig-warn)" font-size="11" text-anchor="middle" font-weight="bold">禁止</text>
+  <text x="302" y="218" style="fill: var(--md-default-fg-color--light)" font-size="10" text-anchor="middle">タグ</text>
+  <text x="10" y="296" style="fill: var(--md-default-fg-color)" font-size="12">全員が自分の錠を外すまで、ハンドルは OFF のまま</text>
+  <text x="10" y="314" style="fill: var(--md-default-fg-color)" font-size="12">＝ 遮断器を投入できない</text>
+  <text x="10" y="338" style="fill: var(--md-default-fg-color--light)" font-size="11">1人1錠は社内基準・LOTO 実務（法令は施錠・表示・</text>
+  <text x="10" y="356" style="fill: var(--md-default-fg-color--light)" font-size="11">監視人のいずれか：安衛則339条1項1号）</text>
+</svg>
+<figcaption>1人1錠：最後の1人が外すまで投入できない</figcaption>
+</figure>
+
 !!! tip "LOTOステーション"
     複数人作業では「LOTOステーション」（ロックアウトボックス）を使う。
     遮断器のキーをボックスに入れ鍵を掛け、各自が個人錠をボックスに追加掛けする方式。

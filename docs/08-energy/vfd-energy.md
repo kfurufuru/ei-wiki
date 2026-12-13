@@ -191,6 +191,51 @@ N₂ : 変更後の回転数
 VFD制御: ポンプ（低電力で適切な回転数） → 必要流量
 ```
 
+<figure>
+<svg viewBox="0 0 330 410" width="330" height="410" role="img"
+     aria-labelledby="fig-vfd-operating-point-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="fig-vfd-operating-point-title">流量と揚程の平面で、弁制御とインバータ制御の運転点を比べる図。横軸は流量、縦軸は揚程で、どちらも定格点を100%とした割合。定格回転のポンプ曲線と、実揚程（25%）を含む管路の抵抗曲線が定格点で交わる。必要流量60%に絞るとき、弁制御では弁で抵抗曲線を急にし、運転点は定格回転のポンプ曲線上のA（揚程約132%）に移る。インバータ制御では回転数を約68%に下げてポンプ曲線を下げ、元の抵抗曲線上のB（揚程約52%）で運転する。AとBの揚程差が弁で捨てる圧損で、同じ流量なら揚程が低いBのほうが水動力（流量×揚程に比例）が小さい。実揚程はどちらでも残る。</title>
+  <line x1="50" y1="36" x2="50" y2="250" style="stroke: var(--md-default-fg-color--light)" stroke-width="1.5"/>
+  <line x1="50" y1="250" x2="310" y2="250" style="stroke: var(--md-default-fg-color--light)" stroke-width="1.5"/>
+  <text x="50" y="24" style="fill: var(--md-default-fg-color--light)" font-size="11">揚程 H（定格 = 100%）</text>
+  <text x="306" y="288" style="fill: var(--md-default-fg-color--light)" font-size="11" text-anchor="end">流量 Q（%）</text>
+  <line x1="175.0" y1="250" x2="175.0" y2="255" style="stroke: var(--md-default-fg-color--light)" stroke-width="1"/>
+  <text x="175.0" y="268" style="fill: var(--md-default-fg-color--light)" font-size="11" text-anchor="middle">50</text>
+  <line x1="300.0" y1="250" x2="300.0" y2="255" style="stroke: var(--md-default-fg-color--light)" stroke-width="1"/>
+  <text x="300.0" y="268" style="fill: var(--md-default-fg-color--light)" font-size="11" text-anchor="middle">100</text>
+  <line x1="45" y1="185.0" x2="50" y2="185.0" style="stroke: var(--md-default-fg-color--light)" stroke-width="1"/>
+  <text x="42" y="189.0" style="fill: var(--md-default-fg-color--light)" font-size="11" text-anchor="end">50</text>
+  <line x1="45" y1="120.0" x2="50" y2="120.0" style="stroke: var(--md-default-fg-color--light)" stroke-width="1"/>
+  <text x="42" y="124.0" style="fill: var(--md-default-fg-color--light)" font-size="11" text-anchor="end">100</text>
+  <line x1="50" y1="217.5" x2="300" y2="217.5" style="stroke: var(--md-default-fg-color--light)" stroke-width="1" stroke-dasharray="2 3"/>
+  <text x="56" y="231.5" style="fill: var(--md-default-fg-color--light)" font-size="10">実揚程</text>
+  <polyline points="50.0,55.0 60.0,55.1 70.0,55.4 80.0,55.9 90.0,56.7 100.0,57.6 110.0,58.7 120.0,60.1 130.0,61.7 140.0,63.4 150.0,65.4 160.0,67.6 170.0,70.0 180.0,72.6 190.0,75.4 200.0,78.4 210.0,81.6 220.0,85.1 230.0,88.7 240.0,92.5 250.0,96.6 260.0,100.9 270.0,105.3 280.0,110.0 290.0,114.9 300.0,120.0" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="2.5"/>
+  <polyline points="50.0,159.0 60.0,159.1 70.0,159.4 80.0,159.9 90.0,160.7 100.0,161.6 110.0,162.7 120.0,164.1 130.0,165.7 140.0,167.4 150.0,169.4 160.0,171.6 170.0,174.0 180.0,176.6 190.0,179.4 200.0,182.4 210.0,185.6 220.0,189.1 230.0,192.7 240.0,196.5 250.0,200.6 260.0,204.9 270.0,209.3 280.0,214.0 290.0,218.9 300.0,224.0" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="2" stroke-dasharray="6 4"/>
+  <polyline points="50.0,217.5 60.0,217.3 70.0,216.9 80.0,216.1 90.0,215.0 100.0,213.6 110.0,211.9 120.0,209.9 130.0,207.5 140.0,204.9 150.0,201.9 160.0,198.6 170.0,195.0 180.0,191.1 190.0,186.9 200.0,182.4 210.0,177.6 220.0,172.4 230.0,167.0 240.0,161.2 250.0,155.1 260.0,148.7 270.0,142.0 280.0,135.0 290.0,127.6 300.0,120.0" style="stroke: var(--md-default-fg-color--light); fill: none" stroke-width="2" stroke-dasharray="9 3 2 3"/>
+  <polyline points="50.0,217.5 58.1,217.1 66.2,215.9 74.3,213.8 82.4,211.0 90.5,207.3 98.6,202.9 106.7,197.6 114.9,191.5 123.0,184.6 131.1,176.9 139.2,168.3 147.3,159.0 155.4,148.8 163.5,137.9 171.6,126.1 179.7,113.5 187.8,100.1 195.9,85.9 204.0,70.8 212.1,55.0" style="stroke: var(--ei-fig-warn); fill: none" stroke-width="2"/>
+  <line x1="200.0" y1="78.4" x2="200.0" y2="250" style="stroke: var(--md-default-fg-color--light)" stroke-width="1" stroke-dasharray="3 3"/>
+  <circle cx="200.0" cy="78.4" r="5" style="fill: var(--ei-fig-danger)"/>
+  <circle cx="200.0" cy="182.4" r="5" style="fill: var(--md-default-fg-color)"/>
+  <circle cx="300.0" cy="120.0" r="4" style="fill: var(--md-default-fg-color)"/>
+  <text x="300.0" y="142.0" style="fill: var(--md-default-fg-color--light)" font-size="10" text-anchor="middle">定格点</text>
+  <text x="208.0" y="72.4" style="fill: var(--ei-fig-danger)" font-size="13" font-weight="bold">A</text>
+  <text x="192.0" y="172.39999999999998" style="fill: var(--md-default-fg-color)" font-size="13" text-anchor="end" font-weight="bold">B</text>
+  <text x="204.0" y="288" style="fill: var(--md-default-fg-color--light)" font-size="11" text-anchor="middle">必要流量</text>
+  <line x1="10" y1="304" x2="32" y2="304" style="stroke: var(--md-default-fg-color)" stroke-width="2.5"/>
+  <text x="38" y="308" style="fill: var(--md-default-fg-color)" font-size="11">ポンプ（定格回転）</text>
+  <line x1="170" y1="304" x2="192" y2="304" style="stroke: var(--md-default-fg-color)" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="198" y="308" style="fill: var(--md-default-fg-color)" font-size="11">ポンプ（回転数↓）</text>
+  <line x1="10" y1="322" x2="32" y2="322" style="stroke: var(--ei-fig-warn)" stroke-width="2"/>
+  <text x="38" y="326" style="fill: var(--md-default-fg-color)" font-size="11">抵抗曲線（弁で絞る）</text>
+  <line x1="170" y1="322" x2="192" y2="322" style="stroke: var(--md-default-fg-color--light)" stroke-width="2" stroke-dasharray="9 3 2 3"/>
+  <text x="198" y="326" style="fill: var(--md-default-fg-color)" font-size="11">抵抗曲線（元の管路）</text>
+  <text x="10" y="348" style="fill: var(--md-default-fg-color)" font-size="11">A＝弁制御の運転点　B＝インバータの運転点</text>
+  <text x="10" y="372" style="fill: var(--ei-fig-danger)" font-size="12">A と B の揚程差 ＝ 弁で捨てる圧損</text>
+  <text x="10" y="394" style="fill: var(--md-default-fg-color--light)" font-size="11">実揚程の分はインバータでも減らない</text>
+</svg>
+<figcaption>同じ流量でも、弁制御 A は揚程を弁で捨てる</figcaption>
+</figure>
+
 ### 効果が大きい設備の特徴
 
 - **長時間連続稼働**（年間4,000h以上）

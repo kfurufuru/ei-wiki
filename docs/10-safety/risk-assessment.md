@@ -101,6 +101,36 @@ audience:
    例：絶縁手袋・顔面シールド（アーク対応）
 ```
 
+<figure>
+<svg viewBox="0 0 330 400" width="330" height="400" role="img"
+     aria-labelledby="fig-risk-hierarchy-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="fig-risk-hierarchy-title">リスク低減対策の優先順位を上から順に並べた逆三角形の図。①除去、②代替、③工学的対策、④管理的対策、⑤保護具（PPE）の順に検討する。上ほど危険源そのものに効き、人の注意に頼らない。下ほど人の行動に依存する。①と②は、厚生労働省の指針が最優先とする「作業の廃止・変更等、設計や計画の段階から危険性を除去・低減する措置」にあたる。</title>
+  <polygon points="26.0,34.0 326.0,34.0 312.0,84.0 40.0,84.0" style="stroke: var(--md-default-fg-color); fill: var(--md-default-fg-color)" fill-opacity="0.160" stroke-width="1.2"/>
+  <text x="176" y="54" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle" font-weight="bold">① 除去</text>
+  <text x="176" y="72" style="fill: var(--md-default-fg-color--light)" font-size="11" text-anchor="middle">使わない動力回路を廃棄撤去</text>
+  <polygon points="40.0,88.0 312.0,88.0 298.0,138.0 54.0,138.0" style="stroke: var(--md-default-fg-color); fill: var(--md-default-fg-color)" fill-opacity="0.135" stroke-width="1.2"/>
+  <text x="176" y="108" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle" font-weight="bold">② 代替</text>
+  <text x="176" y="126" style="fill: var(--md-default-fg-color--light)" font-size="11" text-anchor="middle">高圧を低圧に降圧して対応</text>
+  <polygon points="54.0,142.0 298.0,142.0 284.0,192.0 68.0,192.0" style="stroke: var(--md-default-fg-color); fill: var(--md-default-fg-color)" fill-opacity="0.110" stroke-width="1.2"/>
+  <text x="176" y="162" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle" font-weight="bold">③ 工学的対策</text>
+  <text x="176" y="180" style="fill: var(--md-default-fg-color--light)" font-size="11" text-anchor="middle">インターロックを設置</text>
+  <polygon points="68.0,196.0 284.0,196.0 270.0,246.0 82.0,246.0" style="stroke: var(--md-default-fg-color); fill: var(--md-default-fg-color)" fill-opacity="0.085" stroke-width="1.2"/>
+  <text x="176" y="216" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle" font-weight="bold">④ 管理的対策</text>
+  <text x="176" y="234" style="fill: var(--md-default-fg-color--light)" font-size="11" text-anchor="middle">LOTO 手順・PTW 制度</text>
+  <polygon points="82.0,250.0 270.0,250.0 256.0,300.0 96.0,300.0" style="stroke: var(--md-default-fg-color); fill: var(--md-default-fg-color)" fill-opacity="0.060" stroke-width="1.2"/>
+  <text x="176" y="270" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle" font-weight="bold">⑤ 保護具（PPE）</text>
+  <text x="176" y="288" style="fill: var(--md-default-fg-color--light)" font-size="11" text-anchor="middle">絶縁手袋・顔面シールド</text>
+  <line x1="14" y1="270" x2="14" y2="40" style="stroke: var(--md-default-fg-color--light)" stroke-width="1.5"/>
+  <polygon points="14.0,40.0 17.5,47.2 10.5,47.2" style="fill: var(--md-default-fg-color--light)"/>
+  <text x="22" y="28" style="fill: var(--md-default-fg-color)" font-size="11" font-weight="bold">効果 大</text>
+  <text x="10" y="318" style="fill: var(--md-default-fg-color)" font-size="11">↑ 上ほど人の注意に頼らない</text>
+  <text x="10" y="338" style="fill: var(--md-default-fg-color--light)" font-size="11">↓ 下ほど人の行動に依存する</text>
+  <text x="10" y="362" style="fill: var(--md-default-fg-color)" font-size="11">①② は指針の最優先の措置にあたる</text>
+  <text x="10" y="382" style="fill: var(--md-default-fg-color--light)" font-size="11">（作業の廃止・変更等、設計・計画段階から除去・低減）</text>
+</svg>
+<figcaption>上の対策から検討する。保護具だけで済ませない</figcaption>
+</figure>
+
 ### ステップ4：残留リスクの確認
 
 対策実施後に残るリスクが許容可能かを再評価。許容できない場合は再度ステップ3へ。
