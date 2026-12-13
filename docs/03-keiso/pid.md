@@ -53,6 +53,46 @@ P は現在の偏差に反応、I は過去の積み上がりを解消、D は�
 5. Ziegler-Nichols 式でパラメータ計算
 ```
 
+<figure>
+<svg viewBox="0 0 330 418" width="330" height="418" role="img"
+     aria-labelledby="fig-step-response-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="fig-step-response-title">ステップ応答法で読み取る3つの量を示すグラフ。下段は操作量MVを手動でステップ状に変えたところ。上段は測定値PVの応答で、MVを変えてからPVが動き始めるまでがむだ時間L。むだ時間Lの終わり（PVが動き始めた時点）を起点に、最終変化量の63.2%に達するまでが時定数T。PVの最終変化量をMVの変化量で割った値がプロセスゲイン。一次遅れとむだ時間の式で描いた。</title>
+  <line x1="40" y1="40" x2="40" y2="215" style="stroke: var(--md-default-fg-color--light)" stroke-width="1.5"/>
+  <line x1="40" y1="215" x2="318" y2="215" style="stroke: var(--md-default-fg-color--light)" stroke-width="1.5"/>
+  <line x1="40" y1="200" x2="318" y2="200" style="stroke: var(--md-default-fg-color--light)" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="40" y1="70" x2="318" y2="70" style="stroke: var(--md-default-fg-color--light)" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="40" y1="117.8243273522875" x2="160" y2="117.8243273522875" style="stroke: var(--ei-fig-warn)" stroke-width="1" stroke-dasharray="3 3"/>
+  <polyline points="40.0,200.0 43.0,200.0 46.0,200.0 49.0,200.0 52.0,200.0 55.0,200.0 58.0,200.0 61.0,200.0 64.0,200.0 67.0,200.0 70.0,200.0 73.0,200.0 76.0,200.0 79.0,200.0 82.0,200.0 85.0,200.0 88.0,200.0 91.0,200.0 94.0,200.0 97.0,200.0 100.0,200.0 103.0,200.0 105.0,200.0 106.0,197.7 109.0,190.9 112.0,184.5 115.0,178.4 118.0,172.6 121.0,167.2 124.0,162.0 127.0,157.1 130.0,152.5 133.0,148.1 136.0,144.0 139.0,140.1 142.0,136.3 145.0,132.8 148.0,129.5 151.0,126.3 154.0,123.3 157.0,120.5 160.0,117.8 163.0,115.3 166.0,112.9 169.0,110.6 172.0,108.4 175.0,106.4 178.0,104.5 181.0,102.6 184.0,100.9 187.0,99.3 190.0,97.7 193.0,96.2 196.0,94.9 199.0,93.5 202.0,92.3 205.0,91.1 208.0,90.0 211.0,88.9 214.0,87.9 217.0,87.0 220.0,86.1 223.0,85.2 226.0,84.4 229.0,83.6 232.0,82.9 235.0,82.2 238.0,81.6 241.0,81.0 244.0,80.4 247.0,79.8 250.0,79.3 253.0,78.8 256.0,78.3 259.0,77.9 262.0,77.5 265.0,77.1 268.0,76.7 271.0,76.4 274.0,76.0 277.0,75.7 280.0,75.4 283.0,75.1 286.0,74.8 289.0,74.6 292.0,74.3 295.0,74.1 298.0,73.9 301.0,73.7 304.0,73.5 307.0,73.3 310.0,73.1 313.0,73.0" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="2.5"/>
+  <line x1="60" y1="30" x2="60" y2="300" style="stroke: var(--md-default-fg-color--light)" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="105" y1="30" x2="105" y2="300" style="stroke: var(--md-default-fg-color--light)" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="160" y1="117.8243273522875" x2="160" y2="300" style="stroke: var(--md-default-fg-color--light)" stroke-width="1" stroke-dasharray="4 3"/>
+  <circle cx="160" cy="117.8" r="4" style="fill: var(--ei-fig-warn)"/>
+  <text x="152" y="109.8243273522875" style="fill: var(--ei-fig-warn)" font-size="12" text-anchor="end" font-weight="bold">63.2%</text>
+  <text x="10" y="24" style="fill: var(--md-default-fg-color)" font-size="12">PV（測定値）</text>
+  <text x="300" y="64" style="fill: var(--md-default-fg-color--light)" font-size="12" text-anchor="end">最終値</text>
+  <text x="300" y="194" style="fill: var(--md-default-fg-color--light)" font-size="12" text-anchor="end">初期値</text>
+  <line x1="296" y1="70" x2="296" y2="200" style="stroke: var(--md-default-fg-color)" stroke-width="1.5"/>
+  <line x1="291" y1="70" x2="301" y2="70" style="stroke: var(--md-default-fg-color)" stroke-width="1.5"/>
+  <line x1="291" y1="200" x2="301" y2="200" style="stroke: var(--md-default-fg-color)" stroke-width="1.5"/>
+  <text x="290" y="132" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="end">ΔPV</text>
+  <polyline points="40.0,262.0 60.0,262.0 60.0,238.0 318.0,238.0" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="2"/>
+  <text x="10" y="254" style="fill: var(--md-default-fg-color)" font-size="12">MV</text>
+  <text x="168" y="232" style="fill: var(--md-default-fg-color)" font-size="11">MV をステップ（ΔMV）</text>
+  <line x1="60" y1="316" x2="105" y2="316" style="stroke: var(--md-default-fg-color)" stroke-width="1.5"/>
+  <line x1="60" y1="311" x2="60" y2="321" style="stroke: var(--md-default-fg-color)" stroke-width="1.5"/>
+  <line x1="105" y1="311" x2="105" y2="321" style="stroke: var(--md-default-fg-color)" stroke-width="1.5"/>
+  <text x="82.5" y="336" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle" font-weight="bold">L</text>
+  <line x1="105" y1="316" x2="160" y2="316" style="stroke: var(--ei-fig-warn)" stroke-width="1.5"/>
+  <line x1="160" y1="311" x2="160" y2="321" style="stroke: var(--ei-fig-warn)" stroke-width="1.5"/>
+  <text x="132.5" y="336" style="fill: var(--ei-fig-warn)" font-size="12" text-anchor="middle" font-weight="bold">T</text>
+  <text x="10" y="360" style="fill: var(--md-default-fg-color)" font-size="12">L：MV を変えてから PV が動き始めるまで</text>
+  <text x="10" y="376" style="fill: var(--ei-fig-warn)" font-size="12">T：L の終わりから最終変化量の 63.2% まで</text>
+  <text x="10" y="392" style="fill: var(--md-default-fg-color)" font-size="12">ゲイン ＝ ΔPV ÷ ΔMV（どちらもレンジの % で）</text>
+  <text x="10" y="408" style="fill: var(--md-default-fg-color--light)" font-size="12">T を MV ステップから測ると L だけ長くなる</text>
+</svg>
+<figcaption>ステップ応答から L・T・ゲインを読む</figcaption>
+</figure>
+
 ### Ziegler-Nichols ステップ応答法（参考値）
 
 | 制御 | Kp | Ti | Td |

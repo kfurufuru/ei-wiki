@@ -103,6 +103,51 @@ DCS/変換器の中で差圧から流量への**開平演算**（√計算）が
 
     このため**差圧式の実用ターンダウンは 3:1 程度**とされ、それ以上の範囲を 1 台でまかなう用途には向きません。広いレンジが要るなら、レンジの違う 2 台を切り替えるか、電磁・コリオリなど**流量に比例した出力**の方式を検討してください。上の比較表の「精度」も、この点を踏まえて読んでください。
 
+<figure>
+<svg viewBox="0 0 330 360" width="330" height="360" role="img"
+     aria-labelledby="fig-dp-flow-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="fig-dp-flow-title">差圧式流量計で、流量と差圧の関係を示すグラフ。横軸は流量（フルスケールに対する割合）、縦軸は差圧（同じく割合）。差圧は流量の2乗に比例するため、流量50%で差圧25%、流量30%で差圧9%、流量10%で差圧1%しかない。差圧発信器の誤差はフルスケールに対する値なので、低流量ほど同じ差圧誤差が大きな流量誤差になる。差圧誤差±0.1%FSは、流量10%で指示値の約±5%の流量誤差になる。</title>
+  <line x1="50" y1="30" x2="50" y2="260" style="stroke: var(--md-default-fg-color--light)" stroke-width="1.5"/>
+  <line x1="50" y1="260" x2="315" y2="260" style="stroke: var(--md-default-fg-color--light)" stroke-width="1.5"/>
+  <line x1="115.0" y1="260" x2="115.0" y2="265" style="stroke: var(--md-default-fg-color--light)" stroke-width="1"/>
+  <text x="115.0" y="278" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle">25</text>
+  <line x1="45" y1="205.0" x2="50" y2="205.0" style="stroke: var(--md-default-fg-color--light)" stroke-width="1"/>
+  <text x="42" y="209.0" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="end">25</text>
+  <line x1="180.0" y1="260" x2="180.0" y2="265" style="stroke: var(--md-default-fg-color--light)" stroke-width="1"/>
+  <text x="180.0" y="278" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle">50</text>
+  <line x1="45" y1="150.0" x2="50" y2="150.0" style="stroke: var(--md-default-fg-color--light)" stroke-width="1"/>
+  <text x="42" y="154.0" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="end">50</text>
+  <line x1="245.0" y1="260" x2="245.0" y2="265" style="stroke: var(--md-default-fg-color--light)" stroke-width="1"/>
+  <text x="245.0" y="278" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle">75</text>
+  <line x1="45" y1="95.0" x2="50" y2="95.0" style="stroke: var(--md-default-fg-color--light)" stroke-width="1"/>
+  <text x="42" y="99.0" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="end">75</text>
+  <line x1="310.0" y1="260" x2="310.0" y2="265" style="stroke: var(--md-default-fg-color--light)" stroke-width="1"/>
+  <text x="310.0" y="278" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle">100</text>
+  <line x1="45" y1="39.99999999999997" x2="50" y2="39.99999999999997" style="stroke: var(--md-default-fg-color--light)" stroke-width="1"/>
+  <text x="42" y="43.99999999999997" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="end">100</text>
+  <polyline points="50.0,260.0 63.0,259.4 76.0,257.8 89.0,255.1 102.0,251.2 115.0,246.2 128.0,240.2 141.0,233.1 154.0,224.8 167.0,215.4 180.0,205.0 193.0,193.4 206.0,180.8 219.0,167.1 232.0,152.2 245.0,136.2 258.0,119.2 271.0,101.0 284.0,81.8 297.0,61.4 310.0,40.0" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="2.5"/>
+  <line x1="180.0" y1="205.0" x2="180.0" y2="260" style="stroke: var(--md-default-fg-color--light)" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="50" y1="205.0" x2="180.0" y2="205.0" style="stroke: var(--md-default-fg-color--light)" stroke-width="1" stroke-dasharray="3 3"/>
+  <circle cx="180.0" cy="205.0" r="4" style="fill: var(--md-default-fg-color)"/>
+  <line x1="128.0" y1="240.2" x2="128.0" y2="260" style="stroke: var(--md-default-fg-color--light)" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="50" y1="240.2" x2="128.0" y2="240.2" style="stroke: var(--md-default-fg-color--light)" stroke-width="1" stroke-dasharray="3 3"/>
+  <circle cx="128.0" cy="240.2" r="4" style="fill: var(--md-default-fg-color)"/>
+  <line x1="76.0" y1="257.8" x2="76.0" y2="260" style="stroke: var(--md-default-fg-color--light)" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="50" y1="257.8" x2="76.0" y2="257.8" style="stroke: var(--md-default-fg-color--light)" stroke-width="1" stroke-dasharray="3 3"/>
+  <circle cx="76.0" cy="257.8" r="4" style="fill: var(--ei-fig-danger)"/>
+  <text x="176.0" y="197.0" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="end">50% → 25%</text>
+  <text x="136.0" y="254.2" style="fill: var(--md-default-fg-color)" font-size="12">30% → 9%</text>
+  <text x="60" y="150" style="fill: var(--ei-fig-danger)" font-size="12" font-weight="bold">10% → 1%</text>
+  <line x1="80" y1="156" x2="76.0" y2="251.8" style="stroke: var(--ei-fig-danger)" stroke-width="1"/>
+  <text x="56" y="46" style="fill: var(--md-default-fg-color)" font-size="12">差圧 ΔP ∝ Q²</text>
+  <text x="10" y="24" style="fill: var(--md-default-fg-color)" font-size="12">差圧（%FS）</text>
+  <text x="182" y="296" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle">流量 Q（%FS）</text>
+  <text x="10" y="324" style="fill: var(--ei-fig-danger)" font-size="12">差圧誤差 ±0.1%FS は、流量 10% のとき</text>
+  <text x="10" y="340" style="fill: var(--ei-fig-danger)" font-size="12">指示値の約 ±5% の流量誤差になる</text>
+</svg>
+<figcaption>差圧は流量の2乗。低流量では差圧がごく小さい</figcaption>
+</figure>
+
 ### 直管長要件
 
 | 上流の配管条件 | 上流直管長 | 下流直管長 |
