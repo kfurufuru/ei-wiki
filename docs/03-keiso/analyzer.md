@@ -28,6 +28,44 @@ pH計はガラス電極（測定極）と比較電極（参照極）の電位差
 計測電位差（mV）→ pH値に換算（Nernst式：59.16 mV/pH（25℃時））
 ```
 
+<figure>
+<svg viewBox="0 0 330 376" width="330" height="376" role="img"
+     aria-labelledby="fig-ph-electrode-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="fig-ph-electrode-title">pH計の電極の断面の模式図。ガラス電極（測定極）と比較電極（参照極）を測定液に浸し、両電極の電位差をmVで測る。ガラス電極の先端のガラス薄膜の両側（内部液と測定液）の水素イオン濃度の差に応じた電位が生じる。比較電極は塩化銀と塩化カリウム溶液で一定の基準電位を出し、液絡部で測定液とつながる。比較電極の内部液の液面は測定液の液面より高く保ち、内部液が液絡部から外へ流れるようにする。電位差は25℃で1pHあたり59.16mVの割合でpH値に換算する。</title>
+  <rect x="115" y="12" width="100" height="34" rx="4" style="stroke: var(--md-default-fg-color); fill: var(--md-default-fg-color)" fill-opacity="0.07" stroke-width="1.5"/>
+  <text x="165" y="34" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle">電位差（mV）</text>
+  <polyline points="85.0,70.0 85.0,29.0 115.0,29.0" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="1.5"/>
+  <polyline points="245.0,70.0 245.0,29.0 215.0,29.0" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="1.5"/>
+  <polyline points="30.0,120.0 30.0,300.0 300.0,300.0 300.0,120.0" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="2"/>
+  <rect x="31" y="160" width="268" height="139" style="fill: var(--md-default-fg-color)" fill-opacity="0.06"/>
+  <line x1="30" y1="160" x2="300" y2="160" style="stroke: var(--md-default-fg-color--light)" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="112" y="154" style="fill: var(--md-default-fg-color--light)" font-size="12">測定液</text>
+  <path d="M 65,70 L 65,240 Q 85,272 105,240 L 105,70 Z" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="2"/>
+  <path d="M 66,200 L 66,240 Q 85,270 104,240 L 104,200 Z" style="fill: var(--ei-fig-warn)" fill-opacity="0.25"/>
+  <line x1="85" y1="70" x2="85" y2="230" style="stroke: var(--md-default-fg-color)" stroke-width="1.5"/>
+  <path d="M 69,248 Q 85,272 101,248" style="stroke: var(--ei-fig-danger); fill: none" stroke-width="3"/>
+  <rect x="225" y="70" width="40" height="190" rx="4" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="2"/>
+  <rect x="226" y="140" width="38" height="119" style="fill: var(--ei-fig-warn)" fill-opacity="0.25"/>
+  <line x1="245" y1="70" x2="245" y2="230" style="stroke: var(--md-default-fg-color)" stroke-width="1.5"/>
+  <rect x="239" y="256" width="12" height="8" style="fill: var(--md-default-fg-color)"/>
+  <text x="112" y="84" style="fill: var(--md-default-fg-color)" font-size="12" font-weight="bold">ガラス電極</text>
+  <text x="112" y="100" style="fill: var(--md-default-fg-color)" font-size="12">（測定極）</text>
+  <text x="218" y="124" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="end" font-weight="bold">比較電極</text>
+  <text x="218" y="140" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="end">（参照極）</text>
+  <text x="112" y="232" style="fill: var(--md-default-fg-color--light)" font-size="11">内部液</text>
+  <text x="112" y="290" style="fill: var(--ei-fig-danger)" font-size="11">ガラス薄膜</text>
+  <line x1="112" y1="284" x2="100" y2="262" style="stroke: var(--ei-fig-danger)" stroke-width="1"/>
+  <text x="220" y="190" style="fill: var(--md-default-fg-color--light)" font-size="11" text-anchor="end">塩化銀 /</text>
+  <text x="220" y="205" style="fill: var(--md-default-fg-color--light)" font-size="11" text-anchor="end">塩化カリウム</text>
+  <text x="178" y="290" style="fill: var(--md-default-fg-color--light)" font-size="11">液絡部</text>
+  <line x1="212" y1="284" x2="239" y2="263" style="stroke: var(--md-default-fg-color--light)" stroke-width="1"/>
+  <text x="10" y="326" style="fill: var(--md-default-fg-color)" font-size="12">薄膜の両側の H⁺ の濃度差 → 電位</text>
+  <text x="10" y="346" style="fill: var(--md-default-fg-color)" font-size="12">25℃ で 59.16 mV/pH の割合で pH に換算</text>
+  <text x="10" y="366" style="fill: var(--md-default-fg-color--light)" font-size="12">比較電極の内部液は測定液より高く保つ（外へ流す）</text>
+</svg>
+<figcaption>pH 計：ガラス電極と比較電極の電位差を測る</figcaption>
+</figure>
+
 ### 2点校正手順
 
 校正は少なくとも**2種類の標準緩衝液**を使う。
