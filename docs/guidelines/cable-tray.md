@@ -132,6 +132,68 @@ last_verified: 2026-12-13
 下段ラック：計装・信号ケーブル（分離が難しい場合は金属セパレータで仕切る）
 ```
 
+<figure>
+<svg viewBox="0 0 330 330" width="330" height="330" role="img"
+     aria-labelledby="fig-cable-tray-tiers-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="fig-cable-tray-tiers-title">多段ラックを横から見た断面図。上段ラックに太い動力ケーブル、中段ラックに中くらいの制御ケーブル、下段ラックに細い計装信号ケーブルを載せる。計装信号を別の種類のケーブル（図では制御ケーブル）と同じ段に載せるときは、金属セパレータで仕切る。並び順は法令・規格の定めがなく本Wikiの一例。</title>
+  <!-- 支持材（両側の吊りボルト） -->
+  <g style="stroke: var(--md-default-fg-color--light); fill: none" stroke-width="2">
+    <line x1="30" y1="20" x2="30" y2="270"/>
+    <line x1="230" y1="20" x2="230" y2="270"/>
+  </g>
+  <!-- ラック3段（底と両側の立ち上がり） -->
+  <g style="stroke: var(--md-default-fg-color); fill: none" stroke-width="2.5">
+    <path d="M 30,60 L 30,95 L 230,95 L 230,60"/>
+    <path d="M 30,145 L 30,180 L 230,180 L 230,145"/>
+    <path d="M 30,230 L 30,265 L 230,265 L 230,230"/>
+  </g>
+  <!-- 上段: 動力（太い） -->
+  <g style="fill: var(--md-default-fg-color); stroke: var(--md-default-fg-color)" fill-opacity="0.30" stroke-width="1.2">
+    <circle cx="58" cy="79" r="15"/>
+    <circle cx="96" cy="79" r="15"/>
+    <circle cx="134" cy="79" r="15"/>
+    <circle cx="172" cy="79" r="15"/>
+  </g>
+  <!-- 中段: 制御（中くらい） -->
+  <g style="fill: var(--md-default-fg-color); stroke: var(--md-default-fg-color)" fill-opacity="0.17" stroke-width="1.2">
+    <circle cx="50" cy="169" r="10"/>
+    <circle cx="74" cy="169" r="10"/>
+    <circle cx="98" cy="169" r="10"/>
+    <circle cx="122" cy="169" r="10"/>
+    <circle cx="146" cy="169" r="10"/>
+    <circle cx="170" cy="169" r="10"/>
+  </g>
+  <!-- 下段: 計装信号（細い）＋金属セパレータ -->
+  <g style="fill: var(--md-default-fg-color); stroke: var(--md-default-fg-color)" fill-opacity="0.07" stroke-width="1.2">
+    <circle cx="46" cy="257" r="6"/>
+    <circle cx="62" cy="257" r="6"/>
+    <circle cx="78" cy="257" r="6"/>
+    <circle cx="94" cy="257" r="6"/>
+    <circle cx="110" cy="257" r="6"/>
+  </g>
+  <g style="fill: var(--md-default-fg-color); stroke: var(--md-default-fg-color)" fill-opacity="0.17" stroke-width="1.2">
+    <circle cx="154" cy="253" r="10"/>
+    <circle cx="178" cy="253" r="10"/>
+  </g>
+  <line x1="130" y1="236" x2="130" y2="265" style="stroke: var(--md-default-fg-color)" stroke-width="3"/>
+  <g style="fill: var(--md-default-fg-color)" font-size="13">
+    <text x="240" y="76">上段</text>
+    <text x="240" y="93">動力</text>
+    <text x="240" y="161">中段</text>
+    <text x="240" y="178">制御</text>
+    <text x="240" y="246">下段</text>
+    <text x="240" y="263">計装信号</text>
+    <text x="40" y="214">制御と同じ段なら</text>
+    <text x="40" y="230">金属セパレータで仕切る</text>
+  </g>
+  <g style="fill: var(--md-default-fg-color--light)" font-size="12">
+    <text x="10" y="300">並び順は法令・規格の定めがない（本Wikiの一例）。</text>
+    <text x="10" y="318">守るのは「接触させない・離隔・同一ダクトに混ぜない」</text>
+  </g>
+</svg>
+<figcaption>多段ラックの段配置（横から見た断面。正典は計装配線）</figcaption>
+</figure>
+
 段の並び順を定めた法令・規格は無く、段配置の考え方の正典は [計装配線](../03-keiso/wiring.md)（本ページはそれに合わせる。詳細は下記「根拠」参照）。
 
 4. ケーブルに**ケーブルタグ**を取り付ける

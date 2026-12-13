@@ -151,6 +151,64 @@ last_verified: 2026-09-18
     - 動力線と信号線は**別ダクトに収める**（ノイズ分離）
 3. 余長は無理なく曲げてまとめる（曲げ半径：電線外径の5倍以上）
 
+<figure>
+<svg viewBox="0 0 330 370" width="330" height="370" role="img"
+     aria-labelledby="fig-panel-duct-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="fig-panel-duct-title">盤内配線ダクトの断面と曲げ半径の図。上段は動力ダクトと信号ダクトを別々に設け、それぞれの中に電線を収めた断面。充填率は電線の断面積の合計をダクトの断面積で割った値で、施工上限は80%以下（設計段階の目標は40%で別）。下段は電線を曲げるときの曲げ半径Rで、電線外径の5倍以上にする。</title>
+  <!-- ダクト2本 -->
+  <g style="stroke: var(--md-default-fg-color); fill: none" stroke-width="2">
+    <rect x="15" y="40" width="135" height="110"/>
+    <rect x="180" y="40" width="135" height="110"/>
+  </g>
+  <g style="fill: var(--md-default-fg-color); stroke: var(--md-default-fg-color)" fill-opacity="0.30" stroke-width="1">
+    <circle cx="42" cy="128" r="13"/>
+    <circle cx="70" cy="128" r="13"/>
+    <circle cx="98" cy="128" r="13"/>
+    <circle cx="126" cy="128" r="13"/>
+    <circle cx="56" cy="104" r="13"/>
+    <circle cx="84" cy="104" r="13"/>
+    <circle cx="112" cy="104" r="13"/>
+  </g>
+  <g style="fill: var(--md-default-fg-color); stroke: var(--md-default-fg-color)" fill-opacity="0.07" stroke-width="1">
+    <circle cx="198" cy="138" r="7"/>
+    <circle cx="214" cy="138" r="7"/>
+    <circle cx="230" cy="138" r="7"/>
+    <circle cx="246" cy="138" r="7"/>
+    <circle cx="262" cy="138" r="7"/>
+    <circle cx="278" cy="138" r="7"/>
+    <circle cx="294" cy="138" r="7"/>
+    <circle cx="206" cy="124" r="7"/>
+    <circle cx="222" cy="124" r="7"/>
+    <circle cx="238" cy="124" r="7"/>
+    <circle cx="254" cy="124" r="7"/>
+    <circle cx="270" cy="124" r="7"/>
+    <circle cx="286" cy="124" r="7"/>
+  </g>
+  <g style="fill: var(--md-default-fg-color)" font-size="13" text-anchor="middle">
+    <text x="82" y="30">動力ダクト</text>
+    <text x="247" y="30">信号ダクト（別）</text>
+  </g>
+  <g style="fill: var(--md-default-fg-color)" font-size="12">
+    <text x="15" y="176">充填率 ＝ 電線の断面積の合計 ÷ ダクトの断面積</text>
+    <text x="15" y="194">→ 80% 以下（施工上限）。設計目標は 40%</text>
+  </g>
+  <!-- 曲げ半径 -->
+  <path d="M 60,340 L 60,280 A 50,50 0 0 1 110,230 L 200,230"
+        style="stroke: var(--md-default-fg-color); fill: none" stroke-width="5" stroke-linecap="round"/>
+  <g style="stroke: var(--md-default-fg-color--light)" stroke-width="1.2" stroke-dasharray="4 3">
+    <line x1="110" y1="280" x2="74.6" y2="244.6"/>
+  </g>
+  <circle cx="110" cy="280" r="3" style="fill: var(--md-default-fg-color--light)"/>
+  <g style="fill: var(--md-default-fg-color)" font-size="12">
+    <text x="94" y="262">R</text>
+    <text x="130" y="290">曲げ半径 R ≥ 電線外径 × 5</text>
+    <text x="130" y="308">（実務値）</text>
+  </g>
+</svg>
+<figcaption>動力と信号は別ダクトに収め、充填率と曲げ半径を守る</figcaption>
+</figure>
+
+
 ---
 
 ## 配線完了後の確認

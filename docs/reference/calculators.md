@@ -184,6 +184,55 @@ Cv 換算 = 1.156 × 10.0 ≒ 11.6
 例: 受信抵抗（DCS 入力）250Ω + 配線抵抗 50Ω + 安全バリア 300Ω = 600Ω → ギリギリOK
 ```
 
+<figure>
+<svg viewBox="0 0 330 400" width="330" height="400" role="img"
+     aria-labelledby="fig-loop-budget-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="fig-loop-budget-title">4-20mAループの電圧の配分。電源24Vから安全バリア300Ω（盤）、配線50Ω（往復）、伝送器（現場）、DCS受信抵抗250Ω（盤）へ直列に電流が流れ、電源へ戻る。20mAのとき、伝送器に最低12Vが要り、抵抗では6V・1V・5Vが下がる。12+6+1+5=24Vで電源電圧ちょうどになり、抵抗の合計600Ωが上限になる。</title>
+  <!-- 機器の箱 -->
+  <g style="stroke: var(--md-default-fg-color); fill: var(--md-default-fg-color)" fill-opacity="0.07" stroke-width="1.5">
+    <rect x="30" y="20" width="150" height="40" rx="4"/>
+    <rect x="30" y="85" width="150" height="40" rx="4"/>
+    <rect x="30" y="150" width="150" height="40" rx="4"/>
+    <rect x="30" y="215" width="150" height="40" rx="4"/>
+    <rect x="30" y="280" width="150" height="40" rx="4"/>
+  </g>
+  <!-- 直列の配線と戻り -->
+  <g style="stroke: var(--md-default-fg-color); fill: none" stroke-width="1.8">
+    <line x1="105" y1="60" x2="105" y2="85"/>
+    <line x1="105" y1="125" x2="105" y2="150"/>
+    <line x1="105" y1="190" x2="105" y2="215"/>
+    <line x1="105" y1="255" x2="105" y2="280"/>
+    <path d="M 105,320 L 105,336 L 14,336 L 14,40 L 30,40"/>
+    <path d="M 99,74 L 105,83 L 111,74"/>
+  </g>
+  <g style="fill: var(--md-default-fg-color)" font-size="13" text-anchor="middle">
+    <text x="105" y="45">電源 24 V DC</text>
+    <text x="105" y="110">安全バリア 300 Ω</text>
+    <text x="105" y="175">配線 50 Ω（往復）</text>
+    <text x="105" y="240">伝送器（現場）</text>
+    <text x="105" y="305">受信抵抗 250 Ω</text>
+  </g>
+  <!-- 20 mA のときの電圧 -->
+  <g style="fill: var(--md-default-fg-color)" font-size="12">
+    <text x="190" y="109">300 Ω × 20 mA</text>
+    <text x="190" y="125">= 6 V</text>
+    <text x="190" y="174">50 Ω × 20 mA</text>
+    <text x="190" y="190">= 1 V</text>
+    <text x="190" y="237">最低 12 V が要る</text>
+    <text x="190" y="253">（最低動作電圧）</text>
+    <text x="190" y="304">250 Ω × 20 mA</text>
+    <text x="190" y="320">= 5 V</text>
+  </g>
+  <text x="122" y="80" style="fill: var(--md-default-fg-color--light)" font-size="12">20 mA</text>
+  <g style="fill: var(--md-default-fg-color)" font-size="13">
+    <text x="10" y="362" font-weight="bold">12 + 6 + 1 + 5 = 24 V（電源ちょうど）</text>
+    <text x="10" y="384">抵抗の合計 600 Ω が上限（ギリギリOK）</text>
+  </g>
+</svg>
+<figcaption>4-20mA ループの電圧の配分（数値例の値で描いた図）</figcaption>
+</figure>
+
+
 ### 判定基準
 
 - 合計ループ抵抗 ≤ 最大ループ抵抗
