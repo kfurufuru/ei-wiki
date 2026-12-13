@@ -80,6 +80,42 @@ last_verified: 2026-08-03
 | 1段（警報） | 軽微なガス発生 | 運転継続しながら点検 |
 | 2段（トリップ） | 大量のガス・油流 | 即時遮断 |
 
+<figure>
+<svg viewBox="0 0 330 346" width="330" height="346" role="img"
+     aria-labelledby="fig-buchholz-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="fig-buchholz-title">ブッフホルツ継電器の取り付け位置と動作を示す断面の模式図。本体タンクとコンサベータをつなぐ配管の途中に継電器がある。内部故障で出たガスは浮き上がって継電器の上部にたまり、上フロートを下げて1段の警報を出す。大きな故障で油が勢いよくコンサベータへ流れる（または大量のガスが出る）と、下フラップが動いて2段のトリップになる。機構は模式で、動作条件は採用品の仕様で確かめる。</title>
+  <rect x="20" y="150" width="120" height="120" rx="4" style="stroke: var(--md-default-fg-color); fill: var(--md-default-fg-color)" fill-opacity="0.07" stroke-width="2"/>
+  <text x="80" y="255" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle">本体タンク</text>
+  <rect x="205" y="25" width="115" height="44" rx="22" style="stroke: var(--md-default-fg-color); fill: var(--md-default-fg-color)" fill-opacity="0.07" stroke-width="2"/>
+  <text x="262" y="52" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle">コンサベータ</text>
+  <polyline points="120.0,150.0 120.0,140.0 160.0,140.0" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="8"/>
+  <polyline points="240.0,140.0 262.0,140.0 262.0,69.0" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="8"/>
+  <rect x="160" y="115" width="80" height="50" rx="3" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="2.5"/>
+  <rect x="162" y="117" width="76" height="12" style="fill: var(--ei-fig-warn)" fill-opacity="0.35"/>
+  <circle cx="185" cy="133" r="7" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="2"/>
+  <line x1="218" y1="139" x2="222" y2="163" style="stroke: var(--md-default-fg-color)" stroke-width="3"/>
+  <circle cx="218" cy="139" r="2.5" style="fill: var(--md-default-fg-color)"/>
+  <circle cx="85" cy="215" r="4" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="1.2"/>
+  <circle cx="100" cy="195" r="3" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="1.2"/>
+  <circle cx="114" cy="172" r="3.5" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="1.2"/>
+  <text x="40" y="238" style="fill: var(--md-default-fg-color)" font-size="11">ガスが浮く</text>
+  <line x1="168" y1="180" x2="232" y2="180" style="stroke: var(--md-default-fg-color)" stroke-width="1.5"/>
+  <polygon points="232.0,180.0 224.8,183.5 224.8,176.5" style="fill: var(--md-default-fg-color)"/>
+  <text x="200" y="196" style="fill: var(--md-default-fg-color)" font-size="11" text-anchor="middle">油流</text>
+  <line x1="185" y1="126" x2="120" y2="100" style="stroke: var(--md-default-fg-color--light)" stroke-width="1"/>
+  <text x="20" y="84" style="fill: var(--md-default-fg-color)" font-size="12">上フロート</text>
+  <text x="20" y="100" style="fill: var(--md-default-fg-color--light)" font-size="12">（上にガスがたまる）</text>
+  <line x1="224" y1="163" x2="250" y2="214" style="stroke: var(--md-default-fg-color--light)" stroke-width="1"/>
+  <text x="232" y="230" style="fill: var(--md-default-fg-color)" font-size="12">下フラップ</text>
+  <text x="10" y="284" style="fill: var(--ei-fig-warn)" font-size="12" font-weight="bold">1段：ガスがたまり上フロートが下がる → 警報</text>
+  <text x="10" y="304" style="fill: var(--ei-fig-danger)" font-size="12" font-weight="bold">2段：油流（大量のガス）でフラップが動く</text>
+  <text x="10" y="320" style="fill: var(--ei-fig-danger)" font-size="12" font-weight="bold">　　→ トリップ（即時遮断）</text>
+  <text x="10" y="340" style="fill: var(--md-default-fg-color--light)" font-size="12">機構は模式。動作条件は採用品の仕様で確かめる</text>
+</svg>
+<figcaption>ブッフホルツ継電器（本体タンクとコンサベータの間の配管に付く）</figcaption>
+</figure>
+
+
 !!! note "ガスの採取と分析"
     ブッフホルツ継電器で採取したガスを分析することで内部故障の種類を推定できる。
     水素（H₂）：電気アーク、アセチレン（C₂H₂）：高温アーク、メタン（CH₄）：局所過熱

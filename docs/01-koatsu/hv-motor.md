@@ -26,6 +26,49 @@ last_verified: 2026-08-06
 | コンドルファ始動 | 約25〜64%（タップ電圧比の2乗） | 約25〜64%（タップ電圧比の2乗） | 単巻変圧器（オートトランス）で降圧して始動。タップ例 50・65・80% |
 | インバータ始動（VFD） | 定格電流の 100〜150% 程度に制御可 | 定格トルク確保 | 最も制御性が良い。高コスト |
 
+<figure>
+<svg viewBox="0 0 330 376" width="330" height="376" role="img"
+     aria-labelledby="fig-motor-start-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="fig-motor-start-title">始動方式ごとの始動電流（電源側の電流）と始動トルクを、直入れを100%として比べたグラフ。直入れは電流100%・トルク100%の点。コンドルファ始動はタップ電圧比の2乗で電流とトルクが同じ割合で下がるため、電流＝トルクの直線上の約25〜64%に乗る。リアクトル始動は電流が電圧比に比例しトルクは2乗で下がるため、トルク＝電流の2乗の曲線上で電流65〜75%・トルク42〜56%に乗る。電源側の電流で比べると、同じ始動電流ならコンドルファ始動の方が始動トルクが大きい。コンドルファ始動の電動機の電流はタップ比に比例する。</title>
+  <line x1="50" y1="50" x2="50" y2="290" style="stroke: var(--md-default-fg-color--light)" stroke-width="1.5"/>
+  <line x1="50" y1="290" x2="310" y2="290" style="stroke: var(--md-default-fg-color--light)" stroke-width="1.5"/>
+  <line x1="115.0" y1="290" x2="115.0" y2="295" style="stroke: var(--md-default-fg-color--light)" stroke-width="1"/>
+  <text x="115.0" y="308" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle">25</text>
+  <line x1="45" y1="230.0" x2="50" y2="230.0" style="stroke: var(--md-default-fg-color--light)" stroke-width="1"/>
+  <text x="42" y="234.0" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="end">25</text>
+  <line x1="180.0" y1="290" x2="180.0" y2="295" style="stroke: var(--md-default-fg-color--light)" stroke-width="1"/>
+  <text x="180.0" y="308" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle">50</text>
+  <line x1="45" y1="170.0" x2="50" y2="170.0" style="stroke: var(--md-default-fg-color--light)" stroke-width="1"/>
+  <text x="42" y="174.0" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="end">50</text>
+  <line x1="245.0" y1="290" x2="245.0" y2="295" style="stroke: var(--md-default-fg-color--light)" stroke-width="1"/>
+  <text x="245.0" y="308" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle">75</text>
+  <line x1="45" y1="110.0" x2="50" y2="110.0" style="stroke: var(--md-default-fg-color--light)" stroke-width="1"/>
+  <text x="42" y="114.0" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="end">75</text>
+  <line x1="310.0" y1="290" x2="310.0" y2="295" style="stroke: var(--md-default-fg-color--light)" stroke-width="1"/>
+  <text x="310.0" y="308" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle">100</text>
+  <line x1="45" y1="50.0" x2="50" y2="50.0" style="stroke: var(--md-default-fg-color--light)" stroke-width="1"/>
+  <text x="42" y="54.0" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="end">100</text>
+  <polyline points="50.0,290.0 310.0,50.0" style="stroke: var(--md-default-fg-color--light); fill: none" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <polyline points="50.0,290.0 63.0,289.4 76.0,287.6 89.0,284.6 102.0,280.4 115.0,275.0 128.0,268.4 141.0,260.6 154.0,251.6 167.0,241.4 180.0,230.0 193.0,217.4 206.0,203.6 219.0,188.6 232.0,172.4 245.0,155.0 258.0,136.4 271.0,116.6 284.0,95.6 297.0,73.4 310.0,50.0" style="stroke: var(--md-default-fg-color--light); fill: none" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <polyline points="115.0,230.0 216.4,136.4" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="6"/>
+  <polyline points="219.0,188.6 225.5,180.7 232.0,172.4 238.5,163.9 245.0,155.0" style="stroke: var(--ei-fig-danger); fill: none" stroke-width="6"/>
+  <circle cx="310.0" cy="50.0" r="5" style="fill: var(--md-default-fg-color)"/>
+  <text x="302.0" y="54.0" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="end">直入れ</text>
+  <text x="58" y="92" style="fill: var(--md-default-fg-color)" font-size="12">コンドルファ</text>
+  <text x="58" y="108" style="fill: var(--md-default-fg-color)" font-size="12">電流＝トルク（2乗で下がる）</text>
+  <line x1="100" y1="114" x2="165.60000000000002" y2="171.60000000000002" style="stroke: var(--md-default-fg-color)" stroke-width="1.2"/>
+  <polygon points="165.6,171.6 157.9,169.5 162.5,164.2" style="fill: var(--md-default-fg-color)"/>
+  <text x="221.6" y="202.4" style="fill: var(--ei-fig-danger)" font-size="12">リアクトル</text>
+  <text x="221.6" y="218.4" style="fill: var(--ei-fig-danger)" font-size="12">トルク＝電流の2乗</text>
+  <text x="10" y="30" style="fill: var(--md-default-fg-color)" font-size="12">始動トルク（%）</text>
+  <text x="180" y="326" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle">始動電流（電源側・%）</text>
+  <text x="10" y="350" style="fill: var(--md-default-fg-color--light)" font-size="12">電源側の電流が同じなら、コンドルファの方が</text>
+  <text x="10" y="366" style="fill: var(--md-default-fg-color--light)" font-size="12">トルクが大きい（電動機の電流はタップ比に比例）</text>
+</svg>
+<figcaption>始動電流と始動トルク（直入れを 100% とした比。VFD は基準が違うため載せない）</figcaption>
+</figure>
+
+
 !!! tip "インバータ始動が最良だが"
     インバータ（VFD）始動は始動電流・始動ショックが最小で速度制御も可能。
     ただし高調波発生・絶縁への影響（サージ電圧）があるため、既設モーターに追加する場合は

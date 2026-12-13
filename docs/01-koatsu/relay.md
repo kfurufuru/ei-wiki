@@ -56,6 +56,45 @@ CT 二次換算電流 = 変圧器定格電流（A） / CT 変流比
 | 誤動作 | 他回線地絡で誤動作の可能性あり | 他回線地絡での誤動作を防げる |
 | 使用箇所 | 単一フィーダー | 複数フィーダーが並列の系統 |
 
+<figure>
+<svg viewBox="0 0 330 408" width="330" height="408" role="img"
+     aria-labelledby="fig-dgr-direction-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="fig-dgr-direction-title">同じ母線から出る3回線のうち、A回線で地絡が起きたときの零相電流の流れ。健全なB回線とC回線では、それぞれの対地静電容量による電流が回線側から母線へ向かって流れる。その和がA回線を母線から事故点へ向かって流れる。各回線の零相変流器から見ると、事故回線と健全回線とで電流の向きが逆になる。GRは大きさだけを見るため、健全回線でもその回線自身のケーブルが長く対地静電容量が大きいと動作しうるが、DGRは零相電圧と比べて向きを判定するので事故回線だけが動作する。非接地系の模式図。</title>
+  <line x1="30" y1="60" x2="300" y2="60" style="stroke: var(--md-default-fg-color)" stroke-width="5"/>
+  <text x="165" y="46" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle">6.6 kV 母線</text>
+  <line x1="70" y1="60" x2="70" y2="205" style="stroke: var(--md-default-fg-color)" stroke-width="2"/>
+  <circle cx="70" cy="110" r="11" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="2"/>
+  <text x="70" y="250" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle" font-weight="bold">A 回線</text>
+  <line x1="165" y1="60" x2="165" y2="230" style="stroke: var(--md-default-fg-color)" stroke-width="2"/>
+  <circle cx="165" cy="110" r="11" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="2"/>
+  <text x="165" y="250" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle" font-weight="bold">B 回線</text>
+  <line x1="260" y1="60" x2="260" y2="230" style="stroke: var(--md-default-fg-color)" stroke-width="2"/>
+  <circle cx="260" cy="110" r="11" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="2"/>
+  <text x="260" y="250" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle" font-weight="bold">C 回線</text>
+  <text x="84" y="106" style="fill: var(--md-default-fg-color--light)" font-size="11">ZCT</text>
+  <polygon points="70,205 60,217 70,213 64,229 80,211 70,215 76,203" style="fill: var(--ei-fig-danger)"/>
+  <text x="82" y="222" style="fill: var(--ei-fig-danger)" font-size="12" font-weight="bold">地絡</text>
+  <line x1="181" y1="200" x2="181" y2="135" style="stroke: var(--md-default-fg-color)" stroke-width="2"/>
+  <polygon points="181.0,135.0 184.5,142.2 177.5,142.2" style="fill: var(--md-default-fg-color)"/>
+  <line x1="276" y1="200" x2="276" y2="135" style="stroke: var(--md-default-fg-color)" stroke-width="2"/>
+  <polygon points="276.0,135.0 279.5,142.2 272.5,142.2" style="fill: var(--md-default-fg-color)"/>
+  <line x1="54" y1="135" x2="54" y2="195" style="stroke: var(--ei-fig-danger)" stroke-width="3"/>
+  <polygon points="54.0,195.0 50.5,187.8 57.5,187.8" style="fill: var(--ei-fig-danger)"/>
+  <text x="196" y="182" style="fill: var(--md-default-fg-color)" font-size="11" text-anchor="start">回線→母線</text>
+  <text x="8" y="168" style="fill: var(--ei-fig-danger)" font-size="11">B＋C</text>
+  <text x="8" y="182" style="fill: var(--ei-fig-danger)" font-size="11">の和</text>
+  <text x="10" y="280" style="fill: var(--ei-fig-danger)" font-size="12">A（事故回線）: 母線→事故点へ流れる</text>
+  <text x="10" y="296" style="fill: var(--md-default-fg-color)" font-size="12">B・C（健全回線）: 回線→母線へ、逆向きに流れる</text>
+  <text x="10" y="324" style="fill: var(--md-default-fg-color--light)" font-size="12">GR：大きさだけを見る → 健全回線でも</text>
+  <text x="10" y="340" style="fill: var(--md-default-fg-color--light)" font-size="12">　　自回線のケーブルが長く対地静電容量が</text>
+  <text x="10" y="356" style="fill: var(--md-default-fg-color--light)" font-size="12">　　大きいと動作しうる</text>
+  <text x="10" y="376" style="fill: var(--md-default-fg-color)" font-size="12" font-weight="bold">DGR：零相電圧と比べて向きを見る</text>
+  <text x="10" y="392" style="fill: var(--md-default-fg-color)" font-size="12" font-weight="bold">　　→ 事故回線だけが動作する</text>
+</svg>
+<figcaption>地絡のとき、事故回線と健全回線では零相電流の向きが逆になる</figcaption>
+</figure>
+
+
 !!! tip "化学プラントでの選定"
     複数の 6.6kV フィーダーが同一母線から出ている場合は DGR を採用し、
     他回線地絡による不必要停電を防止する。
