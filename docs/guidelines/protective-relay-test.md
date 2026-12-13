@@ -115,6 +115,56 @@ last_verified: 2026-09-18
 2. 電流入力から接点出力までの時間をタイマーで計測する
 3. 時限曲線（T-I特性図）と照合して許容範囲内であることを確認する
 
+<figure>
+<svg viewBox="0 0 330 330" width="330" height="330" role="img"
+     aria-labelledby="fig-relay-ti-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="fig-relay-ti-title">反限時特性のT-I曲線の模式図。横軸は整定値に対する電流の割合（対数目盛）、縦軸は動作時間。電流が整定値の100%に近いほど動作時間は長くなり、200%・300%と大きくなるほど短くなる。さらに大きい電流では瞬時要素がほぼ0秒で動作する。試験では200%と300%の点の動作時間を測る。</title>
+  <!-- 軸 -->
+  <g style="stroke: var(--md-default-fg-color--light); fill: none" stroke-width="1.5">
+    <line x1="50" y1="30" x2="50" y2="240"/>
+    <line x1="50" y1="240" x2="310" y2="240"/>
+  </g>
+  <!-- 試験点への補助線 -->
+  <g style="stroke: var(--md-default-fg-color--light)" stroke-width="1" stroke-dasharray="3 3">
+    <line x1="128.3" y1="173.1" x2="128.3" y2="240"/>
+    <line x1="50" y1="173.1" x2="128.3" y2="173.1"/>
+    <line x1="174" y1="198" x2="174" y2="240"/>
+    <line x1="50" y1="198" x2="174" y2="198"/>
+  </g>
+  <!-- 反限時の曲線（IEC 普通反限時 t = 0.14/(M^0.02 − 1) で計算した点。100%に近いほど上へ伸びる） -->
+  <polyline points="76.0,37.8 77.3,47.4 78.6,56.2 79.9,64.2 81.2,71.6 82.5,78.3 83.9,84.6 85.2,90.3 86.5,95.7 87.8,100.7 89.1,105.3 90.4,109.7 91.7,113.8 93.0,117.6 94.3,121.2 95.6,124.6 96.9,127.9 98.2,130.9 99.5,133.8 100.8,136.5 102.1,139.1 107.3,148.3 112.5,156.0 117.7,162.5 122.9,168.1 128.1,172.9 133.3,177.1 138.5,180.9 143.7,184.2 149.0,187.1 154.2,189.8 159.4,192.2 164.6,194.4 169.8,196.4 175.0,198.2 180.2,199.9 185.4,201.5 190.6,202.9 195.8,204.3 201.0,205.5 206.2,206.7 211.4,207.8 216.7,208.8 221.9,209.8 227.1,210.7 232.3,211.5 237.5,212.3 242.7,213.1 247.9,213.8 253.1,214.5 258.3,215.1 263.5,215.7 268.7,216.3 273.9,216.9 279.2,217.4 280.1,217.5"
+            style="stroke: var(--md-default-fg-color); fill: none" stroke-width="2.5"/>
+  <!-- 瞬時要素 -->
+  <line x1="296" y1="182" x2="296" y2="235" style="stroke: var(--md-default-fg-color--light)" stroke-width="1"/>
+  <path d="M 280,217.5 L 280,239 L 310,239" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="2.5" stroke-dasharray="6 3"/>
+  <g style="fill: var(--md-default-fg-color)">
+    <circle cx="128.3" cy="173.1" r="4.5"/>
+    <circle cx="174" cy="198" r="4.5"/>
+  </g>
+  <g style="fill: var(--md-default-fg-color)" font-size="12">
+    <text x="96" y="50">100% に近いほど</text>
+    <text x="96" y="66">動作時間が長くなる</text>
+    <text x="136" y="166">200% で測る</text>
+    <text x="182" y="191">300% で測る</text>
+    <text x="250" y="160">瞬時要素</text>
+    <text x="250" y="176">（ほぼ 0 秒）</text>
+  </g>
+  <g style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle">
+    <text x="50" y="258">100%</text>
+    <text x="128.3" y="258">200%</text>
+    <text x="174" y="258">300%</text>
+    <text x="232" y="258">500%</text>
+  </g>
+  <g style="fill: var(--md-default-fg-color)" font-size="12">
+    <text x="12" y="22">動作時間</text>
+    <text x="100" y="282">電流（整定値に対する割合・対数目盛）</text>
+  </g>
+  <text x="10" y="312" style="fill: var(--md-default-fg-color--light)" font-size="12">模式図。判定は採用リレーの特性曲線による</text>
+</svg>
+<figcaption>反限時特性（T-I 曲線）と動作時間試験の測定点</figcaption>
+</figure>
+
+
 !!! info "反限時と定限時"
     - **反限時（IDMT）**：電流が大きいほど動作時間が短い。時限特性の式・定数は [保護協調](../01-koatsu/coordination.md) が正典。判定は**採用リレーの取扱説明書に記載の特性曲線**を正とする
     - **定限時**：電流値によらず整定時間で動作。直接整定値と比較

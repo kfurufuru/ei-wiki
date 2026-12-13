@@ -103,6 +103,68 @@ last_verified: 2026-10-22
 - E〜C間：**20m以上**（推奨）
 - E〜P間：E〜C間の**62 %の位置**（判定に使う値はこの位置で読む。50 % の位置では低く出る。下の warning）
 
+<figure>
+<svg viewBox="0 0 330 420" width="330" height="420" role="img"
+     aria-labelledby="fig-fall-of-potential-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="fig-fall-of-potential-title">電位降下法の配置と測定値の曲線。上段はE・P・Cを一直線に並べ、PをE〜C間の62%に置く配置。下段は横軸がPの位置（E〜C間の割合）、縦軸が測定値のグラフで、測定値はE側で低くC側で高く、62%の位置で真の接地抵抗と交わる。50%の位置では真の値より低く出る。均一な大地と半球状の接地極を仮定した理想モデルの形。</title>
+  <!-- 配置 -->
+  <g style="stroke: var(--md-default-fg-color--light); fill: none" stroke-width="1.5">
+    <line x1="50" y1="50" x2="300" y2="50"/>
+  </g>
+  <g style="fill: var(--md-default-fg-color)">
+    <circle cx="50" cy="50" r="6"/>
+    <circle cx="204.5" cy="50" r="6"/>
+    <circle cx="300" cy="50" r="6"/>
+  </g>
+  <g style="fill: var(--md-default-fg-color)" font-size="13" font-weight="bold" text-anchor="middle">
+    <text x="50" y="34">E</text>
+    <text x="204.5" y="34">P</text>
+    <text x="300" y="34">C</text>
+  </g>
+  <g style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle">
+    <text x="127" y="72">E〜P = E〜C の 62%</text>
+    <text x="175" y="92">E〜C は 20 m 以上</text>
+  </g>
+  <!-- グラフの軸 -->
+  <g style="stroke: var(--md-default-fg-color--light); fill: none" stroke-width="1.5">
+    <line x1="50" y1="125" x2="50" y2="330"/>
+    <line x1="50" y1="330" x2="300" y2="330"/>
+  </g>
+  <!-- 真の接地抵抗 -->
+  <line x1="50" y1="250" x2="300" y2="250" style="stroke: var(--md-default-fg-color--light)" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <!-- 62% と 50% の縦線 -->
+  <g style="stroke: var(--md-default-fg-color--light)" stroke-width="1" stroke-dasharray="3 3">
+    <line x1="204.5" y1="250" x2="204.5" y2="330"/>
+    <line x1="175" y1="263.3" x2="175" y2="330"/>
+  </g>
+  <!-- 測定値の曲線（理想モデル） -->
+  <polyline points="100,313.3 112.5,298.9 125,288.7 150,274.4 175,263.3 200,252.3 225,238 250,213.3 262.5,190.1 275,144.7"
+            style="stroke: var(--md-default-fg-color); fill: none" stroke-width="2.5"/>
+  <circle cx="204.5" cy="250" r="5" style="fill: var(--md-default-fg-color)"/>
+  <circle cx="175" cy="263.3" r="5" style="fill: var(--ei-fig-danger)"/>
+  <g style="fill: var(--md-default-fg-color)" font-size="12">
+    <text x="56" y="140">測定値</text>
+    <text x="56" y="243">真の接地抵抗</text>
+    <text x="214" y="270">62%：真の値</text>
+  </g>
+  <text x="60" y="200" style="fill: var(--ei-fig-danger)" font-size="12">50%：低く出る</text>
+  <line x1="105" y1="205" x2="171" y2="259" style="stroke: var(--ei-fig-danger)" stroke-width="1"/>
+  <g style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle">
+    <text x="50" y="348">E</text>
+    <text x="175" y="348">50%</text>
+    <text x="207" y="348">62%</text>
+    <text x="300" y="348">C</text>
+    <text x="175" y="368">P の位置（E〜C 間の割合）</text>
+  </g>
+  <g style="fill: var(--md-default-fg-color--light)" font-size="12">
+    <text x="10" y="395">均一な大地・半球状の接地極を仮定した</text>
+    <text x="10" y="412">理想モデルの形（下の式で描いた）</text>
+  </g>
+</svg>
+<figcaption>電位降下法の配置と、P の位置による測定値の違い</figcaption>
+</figure>
+
+
 !!! warning "P を E〜C の中点に置くと、実際より低く出る"
     均一な大地に半球状の接地極がある理想モデルで計算すると、E〜C 間の距離を D、E〜P 間の距離を x としたときの測定値は次のとおりです。
 
