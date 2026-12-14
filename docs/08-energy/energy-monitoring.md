@@ -147,6 +147,41 @@ Asset: 工場
 今週値 > μ + 3σ → 赤色警告（要調査）
 ```
 
+<figure>
+<svg viewBox="0 0 330 362" width="330" height="362" role="img"
+     aria-labelledby="fig-energy-anomaly-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="fig-energy-anomaly-title">標準偏差管理で異常消費を見つける図。過去4週の同じ曜日の日次平均電力量から平均μと標準偏差σを計算し、μ、μ+2σ、μ+3σの3本の線を引く。今週の値がμ+2σを超えたら黄色警告、μ+3σを超えたら赤色警告（要調査）とする。図の例では、今週の値がμ+2σとμ+3σの間にあるので黄色警告になる。しきい値は実務慣行で、設備ごとに実データの分布を見て決める。</title>
+  <text x="50" y="24" style="fill: var(--md-default-fg-color--light)" font-size="11">日次平均電力量</text>
+  <rect x="50" y="40.0" width="260" height="38.3" style="fill: var(--ei-fig-danger)" fill-opacity="0.1"/>
+  <rect x="50" y="78.3" width="260" height="30.4" style="fill: var(--ei-fig-warn)" fill-opacity="0.12"/>
+  <line x1="50" y1="30" x2="50" y2="240" style="stroke: var(--md-default-fg-color--light)" stroke-width="1.5"/>
+  <line x1="50" y1="240" x2="310" y2="240" style="stroke: var(--md-default-fg-color--light)" stroke-width="1.5"/>
+  <line x1="50" y1="169.41176470588235" x2="310" y2="169.41176470588235" style="stroke: var(--md-default-fg-color)" stroke-width="1.5"/>
+  <line x1="50" y1="108.65908476537388" x2="310" y2="108.65908476537388" style="stroke: var(--ei-fig-warn)" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <line x1="50" y1="78.28274479511953" x2="310" y2="78.28274479511953" style="stroke: var(--ei-fig-danger)" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="56" y="72.28274479511953" style="fill: var(--ei-fig-danger)" font-size="11">μ+3σ：赤色警告</text>
+  <text x="56" y="102.65908476537388" style="fill: var(--ei-fig-warn)" font-size="11">μ+2σ：黄色警告</text>
+  <text x="306" y="185.41176470588235" style="fill: var(--md-default-fg-color)" font-size="11" text-anchor="end">μ（平均）</text>
+  <circle cx="80" cy="181.2" r="4.5" style="fill: var(--md-default-fg-color)"/>
+  <circle cx="130" cy="134.1" r="4.5" style="fill: var(--md-default-fg-color)"/>
+  <circle cx="180" cy="204.7" r="4.5" style="fill: var(--md-default-fg-color)"/>
+  <circle cx="230" cy="157.6" r="4.5" style="fill: var(--md-default-fg-color)"/>
+  <circle cx="285" cy="98.8" r="6" style="fill: var(--ei-fig-warn)"/>
+  <text x="273" y="102.8235294117647" style="fill: var(--ei-fig-warn)" font-size="11" text-anchor="end" font-weight="bold">今週</text>
+  <text x="80" y="256" style="fill: var(--md-default-fg-color--light)" font-size="11" text-anchor="middle">4週前</text>
+  <text x="130" y="256" style="fill: var(--md-default-fg-color--light)" font-size="11" text-anchor="middle">3週前</text>
+  <text x="180" y="256" style="fill: var(--md-default-fg-color--light)" font-size="11" text-anchor="middle">2週前</text>
+  <text x="230" y="256" style="fill: var(--md-default-fg-color--light)" font-size="11" text-anchor="middle">先週</text>
+  <text x="285" y="256" style="fill: var(--ei-fig-warn)" font-size="11" text-anchor="middle">今週</text>
+  <polyline points="66.0,264.0 66.0,270.0 244.0,270.0 244.0,264.0" style="stroke: var(--md-default-fg-color--light); fill: none" stroke-width="1.2"/>
+  <text x="155" y="286" style="fill: var(--md-default-fg-color--light)" font-size="11" text-anchor="middle">同じ曜日の4点から μ と σ を計算</text>
+  <text x="10" y="310" style="fill: var(--ei-fig-warn)" font-size="12">今週値 ＞ μ+2σ → 黄色警告</text>
+  <text x="10" y="330" style="fill: var(--ei-fig-danger)" font-size="12">今週値 ＞ μ+3σ → 赤色警告（要調査）</text>
+  <text x="10" y="350" style="fill: var(--md-default-fg-color--light)" font-size="11">しきい値は実務慣行。実データの分布を見て決める</text>
+</svg>
+<figcaption>過去4週の同曜日から μ と σ を出し、今週の値と比べる</figcaption>
+</figure>
+
 ### 異常消費の主な原因と発見方法
 
 | 原因 | 発見方法 |

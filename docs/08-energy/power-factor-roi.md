@@ -160,6 +160,34 @@ tan(arccos 0.90) = tan 25.8° = 0.484
 → 430kvar程度の進相コンデンサが必要
 ```
 
+<figure>
+<svg viewBox="0 0 330 392" width="330" height="392" role="img"
+     aria-labelledby="fig-pf-roi-triangle-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="fig-pf-roi-triangle-title">有効電力800kWの負荷で、力率を0.70から0.90に改善するときの電力三角形を縮尺どおりに描いた図。有効電力Pは底辺で800kW。改善前の無効電力Q1は約816kvar、皮相電力S1は約1143kVA。改善後の無効電力Q2は約387kvar、皮相電力S2は約889kVA。差の約429kvarが進相コンデンサの補正量Qcで、Qc＝P×(tanθ1−tanθ2)で求める。有効電力は変わらず、皮相電力が小さくなる。</title>
+  <polyline points="30.0,300.0 246.0,300.0" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="2.5"/>
+  <line x1="246.0" y1="300" x2="246.0" y2="195.38642535502385" style="stroke: var(--md-default-fg-color)" stroke-width="2.5"/>
+  <line x1="246.0" y1="195.38642535502385" x2="246.0" y2="79.63592277639205" style="stroke: var(--ei-fig-danger)" stroke-width="4"/>
+  <line x1="30" y1="300" x2="246.0" y2="79.63592277639205" style="stroke: var(--md-default-fg-color--light)" stroke-width="2" stroke-dasharray="6 4"/>
+  <line x1="30" y1="300" x2="246.0" y2="195.38642535502385" style="stroke: var(--md-default-fg-color)" stroke-width="2.5"/>
+  <path d="M 100,300 A 70,70 0 0 0 79.0,250.0" style="stroke: var(--md-default-fg-color--light); fill: none" stroke-width="1.2"/>
+  <path d="M 78,300 A 48,48 0 0 0 73.2,279.1" style="stroke: var(--md-default-fg-color); fill: none" stroke-width="1.2"/>
+  <text x="96" y="254" style="fill: var(--md-default-fg-color--light)" font-size="11">θ₁</text>
+  <text x="82" y="294" style="fill: var(--md-default-fg-color)" font-size="11">θ₂</text>
+  <text x="138.0" y="318" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle" font-weight="bold">P = 800 kW</text>
+  <text x="252.0" y="133.51117406570796" style="fill: var(--ei-fig-danger)" font-size="13" font-weight="bold">Qc</text>
+  <text x="252.0" y="153.51117406570796" style="fill: var(--ei-fig-danger)" font-size="11">429 kvar</text>
+  <text x="252.0" y="243.69321267751192" style="fill: var(--md-default-fg-color)" font-size="12" font-weight="bold">Q₂</text>
+  <text x="252.0" y="263.69321267751195" style="fill: var(--md-default-fg-color)" font-size="11">387 kvar</text>
+  <text x="94" y="131.63592277639205" style="fill: var(--md-default-fg-color--light)" font-size="11" text-anchor="middle">S₁（改善前）</text>
+  <text x="94" y="149.63592277639205" style="fill: var(--md-default-fg-color--light)" font-size="11" text-anchor="middle">1143 kVA</text>
+  <text x="150" y="282" style="fill: var(--md-default-fg-color)" font-size="11" text-anchor="middle">S₂ 889 kVA</text>
+  <text x="10" y="340" style="fill: var(--md-default-fg-color)" font-size="12">Q₁ = 816 kvar（改善前）= Q₂ + Qc</text>
+  <text x="10" y="360" style="fill: var(--md-default-fg-color)" font-size="12">Qc = P × (tan θ₁ − tan θ₂)</text>
+  <text x="10" y="378" style="fill: var(--md-default-fg-color)" font-size="12">= 800 × (1.020 − 0.484) ≈ 429 kvar</text>
+</svg>
+<figcaption>力率 0.70 → 0.90：縦の差 Qc をコンデンサで打ち消す</figcaption>
+</figure>
+
 ### コンデンサ設備費の目安
 
 | 容量 | 設備費（概算） | 備考 |
