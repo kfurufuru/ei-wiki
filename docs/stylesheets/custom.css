@@ -39,8 +39,14 @@
   border-color: #ff6b6b;
 }
 
-/* 対象者バッジのレスポンシブ調整 */
+/* 対象者バッジ。最終確認バッジと同じ行に並べ、見出しまでの距離を詰める
+   （スマホ幅 375px で h1 の位置が 347px → 実測値は PR 本文）。 */
 .ei-audience-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 0.6rem;
+  vertical-align: middle;
   line-height: 1.4;
 }
 
@@ -52,9 +58,11 @@
 }
 
 /* === last_verified バッジ（JS描画・基準日は閲覧時の実日付） ===
-   しきい値は scripts/check_last_verified.py と統一（DUE_SOON 300日 / EXPIRED 365日） */
+   しきい値は scripts/check_last_verified.py が正（既定 730 日・11-genai は 180 日） */
 .last-verified-badge {
   display: inline-block;
+  margin: 0 6px 0.6rem 0;
+  vertical-align: middle;
   padding: 4px 12px;
   border-radius: 4px;
   font-size: 0.78rem;
