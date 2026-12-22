@@ -29,7 +29,7 @@ last_verified: 2026-08-06
 | [接地（低圧）](grounding-lv.md) | D種・C種接地の施工・測定 |
 | [絶縁監視（常時監視）](insulation-monitoring.md) | Io/Ior 方式の違い・警報設定・無停電での絶縁劣化監視 |
 | [照明・コンセント](lighting.md) | 照明設計・コンセント回路・LED化 |
-| [電線の色と極性](wire-color-polarity.md) | 白＝接地側・黒＝電圧側の理由・スイッチを黒側に入れる理由 |
+| [電線の色と極性](wire-color-polarity.md) | 白＝接地側・黒＝電圧側の理由・スイッチを黒側に入れる理由・白が電圧側になる場面 |
 
 ---
 
