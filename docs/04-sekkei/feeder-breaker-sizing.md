@@ -172,6 +172,7 @@ flowchart TD
 - [分岐回路の施設](branch-circuit-sizing.md) — 負荷側（分岐）の過電流遮断器の位置（3m/8m）・電線太さ。本ページと対
 - [負荷計算](load-calc.md) — 需要率・不等率から幹線の需要電流を求める前段
 - [低圧ケーブル](../02-teiatsu/lv-cable.md) — 許容電流表・補正係数・断面積選定
+- [バスダクト](../02-teiatsu/busduct.md) — 大電流の幹線をケーブルにしない場合の選択肢・接続部の点検
 - [電圧降下計算](voltage-drop.md) — 太さ選定のもう一つの制約（幹線 2% 以内）
 - [短絡電流計算](fault-current.md) — 過電流遮断器の遮断容量 [kA] の確認
 - [低圧配電](../02-teiatsu/distribution.md) — MCCB の AF/AT・保護協調・ELCB 感度

@@ -9,6 +9,7 @@
    "pages": [
     "docs/01-koatsu/insulation-test.md",
     "docs/01-koatsu/relay.md",
+    "docs/02-teiatsu/busduct.md",
     "docs/02-teiatsu/distribution.md",
     "docs/02-teiatsu/grounding-lv.md",
     "docs/02-teiatsu/insulation-monitoring.md",
@@ -31,6 +32,7 @@
     "Mp-Ch_1-Se_3-Ss_1-At_11",
     "Mp-Ch_1-Se_3-Ss_2-At_14",
     "Mp-Ch_1-Se_3-Ss_2-At_15",
+    "Mp-Ch_3-Se_1-At_57",
     "Mp-Ch_3-Se_1-At_58",
     "Mp-Ch_3-Se_3-At_65",
     "Mp-Ch_3-Se_5-At_69"
