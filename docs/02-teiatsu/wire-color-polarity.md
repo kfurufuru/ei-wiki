@@ -67,7 +67,7 @@ flowchart LR
   <g style="fill: none; stroke: var(--md-default-fg-color)" stroke-width="2">
     <circle cx="40" cy="120" r="16"/>
     <path d="M 31,120 Q 35.5,111 40,120 T 49,120"/>
-    <polyline points="40,104 40,60 130,60"/>
+    <polyline points="40,104 40,60 130,60" style="stroke: var(--ei-fig-danger)" stroke-width="3.5"/>
     <line x1="132" y1="60" x2="166" y2="42"/>
     <polyline points="170,60 260,60 260,100"/>
     <polyline points="40,136 40,180 260,180 260,140"/>
@@ -84,7 +84,7 @@ flowchart LR
     <circle cx="170" cy="60" r="3"/>
   </g>
   <g style="fill: var(--md-default-fg-color)" font-size="14">
-    <text x="60" y="52">黒</text>
+    <text x="50" y="52" font-weight="bold" style="fill: var(--ei-fig-danger)">黒 約100 V</text>
     <text x="90" y="198">白</text>
     <text x="150" y="82" text-anchor="middle">OFF</text>
     <text x="62" y="125">電源</text>
@@ -96,10 +96,10 @@ flowchart LR
     <g style="fill: none; stroke: var(--md-default-fg-color)" stroke-width="2">
       <circle cx="40" cy="120" r="16"/>
       <path d="M 31,120 Q 35.5,111 40,120 T 49,120"/>
-      <polyline points="40,104 40,60 260,60 260,100"/>
+      <polyline points="40,104 40,60 260,60 260,100" style="stroke: var(--ei-fig-danger)" stroke-width="3.5"/>
       <polyline points="40,136 40,180 130,180"/>
       <line x1="132" y1="180" x2="166" y2="162"/>
-      <polyline points="170,180 260,180 260,140"/>
+      <polyline points="170,180 260,180 260,140" style="stroke: var(--ei-fig-danger)" stroke-width="3.5"/>
       <line x1="70" y1="180" x2="70" y2="200"/>
       <line x1="58" y1="200" x2="82" y2="200"/>
       <line x1="62" y1="205" x2="78" y2="205"/>
@@ -115,7 +115,7 @@ flowchart LR
       <line x1="274" y1="106" x2="246" y2="134"/>
     </g>
     <g style="fill: var(--md-default-fg-color)" font-size="14">
-      <text x="60" y="52">黒</text>
+      <text x="50" y="52" font-weight="bold" style="fill: var(--ei-fig-danger)">黒 約100 V</text>
       <text x="90" y="198">白</text>
       <text x="150" y="202" text-anchor="middle">OFF</text>
       <text x="62" y="125">電源</text>
@@ -124,10 +124,10 @@ flowchart LR
     <text x="160" y="264" text-anchor="middle" font-size="14" font-weight="bold" style="fill: var(--ei-fig-danger)">器具に対地 約 100 V が残る</text>
   </g>
 </svg>
-<figcaption>スイッチを入れる側による違い（単相 100 V・模式図）。どちらもランプは消えますが、器具に残る電圧が違います。</figcaption>
+<figcaption>スイッチを入れる側による違い（単相 100 V・模式図）。どちらもランプは消えますが、器具に残る電圧が違います。赤い部分は、スイッチを切っても約 100 V のままです。誤った配線では、器具と、器具からスイッチまでの白も約 100 V になります。</figcaption>
 </figure>
 
-- **黒側に入れた場合**: スイッチを切ると、器具は電圧側から切り離されます。器具に残るのは白（対地ほぼ 0 V）だけです
+- **黒側に入れた場合**: スイッチを切ると、器具は電圧側から切り離されます。器具に残るのは白（対地ほぼ 0 V）だけです。ただし、**スイッチの電源側の端子は、切っても約 100 V のまま**です。位置表示灯付きや電子式のスイッチでは、切っても器具側に電圧が出ることがあります
 - **白側に入れた場合**: ランプは消えますが、器具は黒につながったままです。器具の端子・ソケットには**対地 約 100 V が残ります**。「スイッチを切ったから」と口金に触れると感電します
 - 同じ理由で、**片切りスイッチや片切りのブレーカで切った回路は、白側の線を外す・触る前に検電が要ります**。白に別回路の電流が流れ込んでいる配線（共用の中性線など）もあります
 
