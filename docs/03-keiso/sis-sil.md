@@ -45,7 +45,7 @@ SIS は複数の SIF（Safety Instrumented Function：安全計装機能）の�
 flowchart LR
     A[センサ\nSensor\n圧力・温度・レベル等を検知] --> B[ロジックソルバ\nLogic Solver\n安全PLC/ソリッドステート]
     B --> C[最終要素\nFinal Element\n緊急遮断弁ESDV・電磁弁・遮断器]
-    A -. 別系統 .-> D[BPCS/DCS\n通常制御]
+    S2[BPCS用センサ\nSIF用とは別に設ける] --> D[BPCS/DCS\n通常制御]
 ```
 
 | 要素 | 英語 | 代表機器 | 補足 |

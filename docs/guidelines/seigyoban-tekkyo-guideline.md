@@ -282,7 +282,7 @@ flowchart TD
 | **死線札** | 白または青 | 停電・無電圧を確認済み | 切断可（ただし切断直前に毎回再検電） |
 | **不明札** | 黄 | 行先・用途・活殺のいずれかが未確定 | **切断禁止**・調査継続 |
 | **撤去札** | 橙 | 本工事で撤去する対象 | 死線札とセットになって初めて切断可 |
-| **残置札** | 緑 | 撤去せず活かしたまま残す | 切断禁止・養生して保護 |
+| **残置札** | 緑 | 撤去せず活かしたまま残す（**別の電源から充電されていることがある**） | 切断禁止・養生して保護。無電圧と決めつけず検電する |
 | **仮番号札** | 白（番号のみ） | 調査中の一時識別。線番が読めないケーブルに、まず通し番号を振る | 調査票のNoと一致させる。判定が付いたら正式な札に置き換える |
 | **操作禁止札** | 赤（事業場の規定様式） | 開放したブレーカー・開閉器 | 投入禁止。施錠（ロックアウト）と併用 |
 
@@ -365,7 +365,8 @@ flowchart TD
   <line x1="200" y1="355" x2="370" y2="315" stroke="#c62828" stroke-width="2.5" stroke-dasharray="6 4"/>
   <rect x="255" y="345" width="52" height="18" fill="#c62828" rx="2"/>
   <text x="281" y="358" font-size="10" fill="#ffffff" text-anchor="middle" font-family="sans-serif">活線札</text>
-  <text x="230" y="425" font-size="12" font-weight="bold" style="fill: var(--ei-fig-danger)" font-family="sans-serif">★渡り制御線（AC100 V）— 主幹MCCBを切っても生きている！</text>
+  <text x="40" y="425" font-size="14" font-weight="bold" style="fill: var(--ei-fig-danger)" font-family="sans-serif">★渡り制御線（AC100 V）</text>
+  <text x="40" y="446" font-size="14" font-weight="bold" style="fill: var(--ei-fig-danger)" font-family="sans-serif">主幹MCCBを切っても生きている！</text>
 
   <!-- 凡例 -->
   <rect x="540" y="330" width="245" height="130" fill="#fafafa" stroke="#90a4ae" stroke-width="1" rx="4"/>
@@ -377,7 +378,7 @@ flowchart TD
   <rect x="552" y="404" width="30" height="14" fill="#ffffff" stroke="#607d8b" stroke-width="1.5" rx="2"/>
   <text x="590" y="415" font-size="11" fill="#37474f" font-family="sans-serif">死線確認済＝切断可</text>
   <rect x="552" y="426" width="30" height="14" fill="#2e7d32" rx="2"/>
-  <text x="590" y="437" font-size="11" fill="#37474f" font-family="sans-serif">残置＝切らずに養生</text>
+  <text x="590" y="437" font-size="11" fill="#37474f" font-family="sans-serif">残置＝切らずに養生（要検電）</text>
 </svg>
 </div>
 
@@ -508,7 +509,7 @@ TBM（ツールボックスミーティング）は、作業開始前に全員�
 
 - 相手盤側や経路の途中で切り離した**残る側の端末**には、絶縁キャップ＋「廃止（YYYY-MM-DD ○○盤撤去に伴い切断・この先死線）」の札を付ける
 - 可能であれば残置せず**大元から引き抜いて撤去**するのが最善（残置ケーブルは将来の「不明ケーブル」になる）
-- やむを得ず残すケーブルは、台帳に「残置・廃止済み」として記録する
+- やむを得ず残すケーブルは、台帳に「残置・廃止済み」として記録する（切り離して死線にしたもの。活かしたまま残す「残置札」のケーブルと区別する）
 
 ### 6-4. 接地線の切離し
 
