@@ -38,7 +38,7 @@ last_verified: 2026-09-18
     信号線にノイズとして重畳する。
 
 <figure>
-<svg viewBox="0 0 330 476" width="330" height="476" role="img"
+<svg viewBox="0 0 330 480" width="330" height="480" role="img"
      aria-labelledby="fig-shield-ground-title" xmlns="http://www.w3.org/2000/svg">
   <title id="fig-shield-ground-title">シールド接地の可否。両端接地では、シールドと大地が閉じた輪になり、2つの接地点間の電位差でグラウンドループ電流が環流して信号にノイズが重畳する。DCS側1点のみ接地しフィールド側を絶縁処理すると輪が開き、環流が生じない。</title>
   <g transform="translate(5,4)">
@@ -89,7 +89,7 @@ last_verified: 2026-09-18
     </g>
   </g>
   <line x1="8" y1="236" x2="322" y2="236" style="stroke: var(--md-default-fg-color--light)" stroke-width="1" stroke-dasharray="4 4"/>
-  <g transform="translate(5,252)">
+  <g transform="translate(5,256)">
     <g style="stroke: var(--md-default-fg-color); fill: none" stroke-width="1.5">
       <rect x="48" y="52" width="64" height="36" rx="4"/>
       <rect x="208" y="52" width="64" height="36" rx="4"/>
@@ -116,7 +116,7 @@ last_verified: 2026-09-18
       <text x="240" y="74" text-anchor="middle">DCS</text>
       <text x="300" y="28" text-anchor="end">シールド</text>
       <text x="10" y="190" text-anchor="start">大地</text>
-      <text x="160" y="14" text-anchor="middle">OK：片端接地（DCS側の1点のみ）</text>
+      <text x="160" y="6" text-anchor="middle">OK：片端接地（DCS側の1点のみ）</text>
       <text x="10" y="124" text-anchor="start">フィールド側は絶縁処理</text>
       <text x="160" y="212" text-anchor="middle">経路が開くので環流しない</text>
     </g>

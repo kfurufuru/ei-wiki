@@ -59,7 +59,7 @@ CT 二次換算電流 = 変圧器定格電流（A） / CT 変流比
 <figure>
 <svg viewBox="0 0 330 408" width="330" height="408" role="img"
      aria-labelledby="fig-dgr-direction-title" xmlns="http://www.w3.org/2000/svg">
-  <title id="fig-dgr-direction-title">同じ母線から出る3回線のうち、A回線で地絡が起きたときの零相電流の流れ。健全なB回線とC回線では、それぞれの対地静電容量による電流が回線側から母線へ向かって流れる。その和がA回線を母線から事故点へ向かって流れる。各回線の零相変流器から見ると、事故回線と健全回線とで電流の向きが逆になる。GRは大きさだけを見るため、健全回線でもその回線自身のケーブルが長く対地静電容量が大きいと動作しうるが、DGRは零相電圧と比べて向きを判定するので事故回線だけが動作する。非接地系の模式図。</title>
+  <title id="fig-dgr-direction-title">同じ母線から出る3回線のうち、A回線で地絡が起きたときの零相電流の流れ。健全なB回線とC回線では、それぞれの対地静電容量による電流が回線側から母線へ向かって流れる。その和がA回線を母線から事故点へ向かって流れる。各回線の零相変流器から見ると、事故回線と健全回線とで電流の向きが逆になる。GRは大きさだけを見るため、健全回線でもその回線自身のケーブルが長く対地静電容量が大きいと動作しうるが、DGRは零相電圧と比べて向きを判定するので事故回線だけが動作する。非接地系の模式図で、電源側から流れ込む分は省略している。</title>
   <line x1="30" y1="60" x2="300" y2="60" style="stroke: var(--md-default-fg-color)" stroke-width="5"/>
   <text x="165" y="46" style="fill: var(--md-default-fg-color)" font-size="12" text-anchor="middle">6.6 kV 母線</text>
   <line x1="70" y1="60" x2="70" y2="205" style="stroke: var(--md-default-fg-color)" stroke-width="2"/>
@@ -91,7 +91,7 @@ CT 二次換算電流 = 変圧器定格電流（A） / CT 変流比
   <text x="10" y="376" style="fill: var(--md-default-fg-color)" font-size="12" font-weight="bold">DGR：零相電圧と比べて向きを見る</text>
   <text x="10" y="392" style="fill: var(--md-default-fg-color)" font-size="12" font-weight="bold">　　→ 事故回線だけが動作する</text>
 </svg>
-<figcaption>地絡のとき、事故回線と健全回線では零相電流の向きが逆になる。母線の電源側（電力会社の配電線の対地静電容量、接地形計器用変圧器など）から流れ込む分は省略している。実際の A 回線には、B＋C にこの分も加わって流れる。</figcaption>
+<figcaption>地絡のとき、事故回線と健全回線では零相電流の向きが逆になる。電源側から流れ込む分（高圧受電なら電力会社の配電線の対地静電容量、母線の接地形計器用変圧器など）は省略している。実際の A 回線には、B＋C にこの分がベクトルで加わって流れる。</figcaption>
 </figure>
 
 
