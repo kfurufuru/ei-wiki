@@ -170,6 +170,7 @@ last_verified: 2026-09-17
 - [仕様書の書き方](../04-sekkei/spec-writing.md) — 調達時にセキュリティ要件を入れる
 - [改造・更新設計の注意点](../04-sekkei/renovation-design.md) — 更新は設計を入れられる数少ない機会
 - [PLC/DCSトラブル](../06-trouble/plc-dcs.md) — 故障かどうかの切り分け
+- [ネットワークの基礎](../03-keiso/network-basics.md) — VLAN・VPN で分けられる範囲と守れる範囲
 - [電気事故対応と報告](../09-hoantokei/jiko-taiou.md) — 報告経路と停止判断
 
 ---

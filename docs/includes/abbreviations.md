@@ -24,6 +24,8 @@
 <!-- 計装系 -->
 *[PLC]: Programmable Logic Controller（プログラマブルロジックコントローラ）
 *[DCS]: Distributed Control System（分散制御システム）
+*[VLAN]: Virtual LAN（仮想LAN：1台のスイッチを論理的に分ける）
+*[QoS]: Quality of Service（通信の優先制御）
 *[HMI]: Human Machine Interface（ヒューマンマシンインターフェース）
 *[HART]: Highway Addressable Remote Transducer（スマート伝送器通信プロトコル）
 *[RTD]: Resistance Temperature Detector（測温抵抗体）
