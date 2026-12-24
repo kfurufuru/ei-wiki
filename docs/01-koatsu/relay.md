@@ -91,7 +91,7 @@ CT 二次換算電流 = 変圧器定格電流（A） / CT 変流比
   <text x="10" y="376" style="fill: var(--md-default-fg-color)" font-size="12" font-weight="bold">DGR：零相電圧と比べて向きを見る</text>
   <text x="10" y="392" style="fill: var(--md-default-fg-color)" font-size="12" font-weight="bold">　　→ 事故回線だけが動作する</text>
 </svg>
-<figcaption>地絡のとき、事故回線と健全回線では零相電流の向きが逆になる</figcaption>
+<figcaption>地絡のとき、事故回線と健全回線では零相電流の向きが逆になる。母線の電源側（電力会社の配電線の対地静電容量、接地形計器用変圧器など）から流れ込む分は省略している。実際の A 回線には、B＋C にこの分も加わって流れる。</figcaption>
 </figure>
 
 
