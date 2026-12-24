@@ -172,6 +172,241 @@ sequenceDiagram
     Timer->>MCΔ: MC-Δ ON（Δ運転）
 ```
 
+### 主回路図 {#yd-main-circuit}
+
+<figure>
+<svg viewBox="0 0 470 545" width="470" height="545" role="img"
+     aria-labelledby="fig-yd-main-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="fig-yd-main-title">Y-Δ始動の主回路。電源R・S・TはMCCB、MC-主、サーマルTHRを通ってモーターのU1・V1・W1に入る。巻線の反対側U2・V2・W2は、MC-Yで3本を短絡するとスター結線、MC-ΔでU2をS相、V2をT相、W2をR相につなぐとデルタ結線になる。MC-Yは電源につながらない。</title>
+  <g style="stroke: var(--md-default-fg-color); fill: none" stroke-width="2" stroke-linecap="round">
+    <line x1="80" y1="30" x2="80" y2="48"/>
+    <line x1="80" y1="74" x2="80" y2="103"/>
+    <line x1="69" y1="103" x2="91" y2="103"/>
+    <line x1="69" y1="117" x2="91" y2="117"/>
+    <line x1="80" y1="117" x2="80" y2="232"/>
+    <line x1="80" y1="254" x2="80" y2="300"/>
+    <line x1="80" y1="356" x2="80" y2="473"/>
+    <line x1="69" y1="473" x2="91" y2="473"/>
+    <line x1="69" y1="487" x2="91" y2="487"/>
+    <line x1="80" y1="487" x2="80" y2="520"/>
+    <line x1="130" y1="30" x2="130" y2="48"/>
+    <line x1="130" y1="74" x2="130" y2="103"/>
+    <line x1="119" y1="103" x2="141" y2="103"/>
+    <line x1="119" y1="117" x2="141" y2="117"/>
+    <line x1="130" y1="117" x2="130" y2="232"/>
+    <line x1="130" y1="254" x2="130" y2="300"/>
+    <line x1="130" y1="356" x2="130" y2="473"/>
+    <line x1="119" y1="473" x2="141" y2="473"/>
+    <line x1="119" y1="487" x2="141" y2="487"/>
+    <line x1="130" y1="487" x2="130" y2="520"/>
+    <line x1="180" y1="30" x2="180" y2="48"/>
+    <line x1="180" y1="74" x2="180" y2="103"/>
+    <line x1="169" y1="103" x2="191" y2="103"/>
+    <line x1="169" y1="117" x2="191" y2="117"/>
+    <line x1="180" y1="117" x2="180" y2="232"/>
+    <line x1="180" y1="254" x2="180" y2="300"/>
+    <line x1="180" y1="356" x2="180" y2="473"/>
+    <line x1="169" y1="473" x2="191" y2="473"/>
+    <line x1="169" y1="487" x2="191" y2="487"/>
+    <line x1="180" y1="487" x2="180" y2="520"/>
+    <line x1="40" y1="350" x2="20" y2="350"/>
+    <line x1="20" y1="350" x2="20" y2="372"/>
+    <line x1="10" y1="372" x2="30" y2="372"/>
+    <line x1="13" y1="377" x2="27" y2="377"/>
+    <line x1="17" y1="382" x2="23" y2="382"/>
+    <line x1="80" y1="150" x2="310" y2="150"/>
+    <line x1="310" y1="150" x2="310" y2="283"/>
+    <line x1="130" y1="175" x2="355" y2="175"/>
+    <line x1="355" y1="175" x2="355" y2="283"/>
+    <line x1="180" y1="200" x2="400" y2="200"/>
+    <line x1="400" y1="200" x2="400" y2="283"/>
+    <line x1="299" y1="283" x2="321" y2="283"/>
+    <line x1="299" y1="297" x2="321" y2="297"/>
+    <line x1="344" y1="283" x2="366" y2="283"/>
+    <line x1="344" y1="297" x2="366" y2="297"/>
+    <line x1="389" y1="283" x2="411" y2="283"/>
+    <line x1="389" y1="297" x2="411" y2="297"/>
+    <line x1="310" y1="297" x2="310" y2="400"/>
+    <line x1="310" y1="400" x2="180" y2="400"/>
+    <line x1="355" y1="297" x2="355" y2="425"/>
+    <line x1="355" y1="425" x2="80" y2="425"/>
+    <line x1="400" y1="297" x2="400" y2="450"/>
+    <line x1="400" y1="450" x2="130" y2="450"/>
+    <line x1="80" y1="520" x2="180" y2="520"/>
+    <rect x="62" y="48" width="136" height="26"/>
+    <rect x="71" y="232" width="18" height="22"/>
+    <rect x="121" y="232" width="18" height="22"/>
+    <rect x="171" y="232" width="18" height="22"/>
+    <rect x="71" y="300" width="18" height="56"/>
+    <rect x="121" y="300" width="18" height="56"/>
+    <rect x="171" y="300" width="18" height="56"/>
+    <rect x="40" y="272" width="180" height="112" stroke-dasharray="5 5"/>
+  </g>
+  <g style="fill: var(--md-default-fg-color); stroke: none">
+    <circle cx="80" cy="150" r="4"/>
+    <circle cx="130" cy="175" r="4"/>
+    <circle cx="180" cy="200" r="4"/>
+    <circle cx="180" cy="400" r="4"/>
+    <circle cx="80" cy="425" r="4"/>
+    <circle cx="130" cy="450" r="4"/>
+    <circle cx="80" cy="520" r="4"/>
+    <circle cx="130" cy="520" r="4"/>
+    <circle cx="180" cy="520" r="4"/>
+  </g>
+  <g style="fill: var(--md-default-fg-color)">
+    <text x="80" y="22" text-anchor="middle" font-size="17">R</text>
+    <text x="130" y="22" text-anchor="middle" font-size="17">S</text>
+    <text x="180" y="22" text-anchor="middle" font-size="17">T</text>
+    <text x="130" y="66" text-anchor="middle" font-size="15">MCCB</text>
+    <text x="60" y="115" text-anchor="end" font-size="15">MC-主</text>
+    <text x="60" y="248" text-anchor="end" font-size="15">THR</text>
+    <text x="86" y="292" text-anchor="start" font-size="14">U1</text>
+    <text x="136" y="292" text-anchor="start" font-size="14">V1</text>
+    <text x="186" y="292" text-anchor="start" font-size="14">W1</text>
+    <text x="86" y="376" text-anchor="start" font-size="14">U2</text>
+    <text x="136" y="376" text-anchor="start" font-size="14">V2</text>
+    <text x="186" y="376" text-anchor="start" font-size="14">W2</text>
+    <text x="228" y="300" text-anchor="start" font-size="14">モーター</text>
+    <text x="20" y="402" text-anchor="middle" font-size="14">E</text>
+    <text x="418" y="295" text-anchor="start" font-size="15">MC-Δ</text>
+    <text x="315" y="325" text-anchor="start" font-size="14">W2</text>
+    <text x="360" y="325" text-anchor="start" font-size="14">U2</text>
+    <text x="405" y="325" text-anchor="start" font-size="14">V2</text>
+    <text x="60" y="485" text-anchor="end" font-size="15">MC-Y</text>
+    <text x="196" y="525" text-anchor="start" font-size="14">ここで3本を短絡（スター点）</text>
+  </g>
+</svg>
+<figcaption>平行な短い2本線は MC の主接点（a 接点）で、コンデンサではありません。黒丸は接続、黒丸のない交差は<strong>つながっていません</strong>。MC-Y は電源につながず、U2・V2・W2 を短絡するだけです。破線枠内の3つの箱はモーターの巻線、E は外箱の接地です。</figcaption>
+</figure>
+
+| 状態 | 入っている MC | 巻線のつながり |
+|------|------|------|
+| Y 始動 | MC-主 ＋ MC-Y | U2・V2・W2 が1点に集まる |
+| 切替中（両断） | MC-主のみ | U2・V2・W2 が開放。巻線に電流は流れない |
+| Δ 運転 | MC-主 ＋ MC-Δ | R 相に U1 と W2、S 相に V1 と U2、T 相に W1 と V2 |
+
+Δ のつなぎ方には、U1-V2・V1-W2・W1-U2 とする組み合わせもあります。どちらも Δ 結線で回転方向は同じですが、切替時の過渡電流の大きさは変わります。実機ではモーターと始動器の結線図に従ってください。
+
+!!! danger "MC-Y と MC-Δ の同時投入 = 電源の三相短絡"
+    MC-Δ が電源を U2・V2・W2 に送り、MC-Y がその3本を短絡するためです。下の制御回路の b 接点による電気インターロックと、機械インターロックを併用します。
+
+!!! warning "この図の位置のサーマルには相電流が流れる"
+    THR は MC-Δ への分岐より**モーター側**にあります。Δ 運転中にここを流れるのは線電流ではなく巻線の相電流で、線電流の 1/√3（約 0.58 倍）です。整定の基準も「モーター定格電流 × 1/√3」になります。定格電流のまま整定すると、過負荷を見逃します。
+
+    THR を分岐より**電源側**に置いた回路では線電流が流れるため、基準は定格電流のままです。整定の前に、図面で THR の位置を確認してください。
+
+### 制御回路図 {#yd-control-circuit}
+
+<figure>
+<svg viewBox="0 0 480 385" width="480" height="385" role="img"
+     aria-labelledby="fig-yd-control-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="fig-yd-control-title">Y-Δ始動の制御回路。停止PB、THRのb接点、起動PBの順に直列で、起動PBと並列にMC-主の自己保持接点がある。その下流からMC-主コイルとタイマTLRコイルに加え、TLRの限時b接点とMC-Δのb接点を通ってMC-Yコイルへ、TLRの限時a接点とMC-Yのb接点を通ってMC-Δコイルへつながる。</title>
+  <g style="stroke: var(--md-default-fg-color); fill: none" stroke-width="2" stroke-linecap="round">
+    <line x1="20" y1="45" x2="20" y2="90"/>
+    <line x1="460" y1="45" x2="460" y2="340"/>
+    <line x1="20" y1="90" x2="50" y2="90"/>
+    <line x1="50" y1="77" x2="50" y2="103"/>
+    <line x1="70" y1="77" x2="70" y2="103"/>
+    <line x1="44" y1="105" x2="76" y2="75"/>
+    <line x1="70" y1="90" x2="108" y2="90"/>
+    <line x1="108" y1="77" x2="108" y2="103"/>
+    <line x1="128" y1="77" x2="128" y2="103"/>
+    <line x1="102" y1="105" x2="134" y2="75"/>
+    <line x1="128" y1="90" x2="178" y2="90"/>
+    <line x1="178" y1="77" x2="178" y2="103"/>
+    <line x1="198" y1="77" x2="198" y2="103"/>
+    <line x1="198" y1="90" x2="392" y2="90"/>
+    <line x1="424" y1="90" x2="460" y2="90"/>
+    <line x1="153" y1="90" x2="153" y2="150"/>
+    <line x1="153" y1="150" x2="178" y2="150"/>
+    <line x1="178" y1="137" x2="178" y2="163"/>
+    <line x1="198" y1="137" x2="198" y2="163"/>
+    <line x1="198" y1="150" x2="232" y2="150"/>
+    <line x1="232" y1="90" x2="232" y2="340"/>
+    <line x1="232" y1="180" x2="392" y2="180"/>
+    <line x1="424" y1="180" x2="460" y2="180"/>
+    <line x1="232" y1="260" x2="267" y2="260"/>
+    <line x1="267" y1="247" x2="267" y2="273"/>
+    <line x1="287" y1="247" x2="287" y2="273"/>
+    <line x1="261" y1="275" x2="293" y2="245"/>
+    <line x1="287" y1="260" x2="331" y2="260"/>
+    <line x1="331" y1="247" x2="331" y2="273"/>
+    <line x1="351" y1="247" x2="351" y2="273"/>
+    <line x1="325" y1="275" x2="357" y2="245"/>
+    <line x1="351" y1="260" x2="392" y2="260"/>
+    <line x1="424" y1="260" x2="460" y2="260"/>
+    <line x1="232" y1="340" x2="267" y2="340"/>
+    <line x1="267" y1="327" x2="267" y2="353"/>
+    <line x1="287" y1="327" x2="287" y2="353"/>
+    <line x1="287" y1="340" x2="331" y2="340"/>
+    <line x1="331" y1="327" x2="331" y2="353"/>
+    <line x1="351" y1="327" x2="351" y2="353"/>
+    <line x1="325" y1="355" x2="357" y2="325"/>
+    <line x1="351" y1="340" x2="392" y2="340"/>
+    <line x1="424" y1="340" x2="460" y2="340"/>
+    <circle cx="408" cy="90" r="16"/>
+    <circle cx="408" cy="180" r="16"/>
+    <circle cx="408" cy="260" r="16"/>
+    <circle cx="408" cy="340" r="16"/>
+  </g>
+  <g style="fill: var(--md-default-fg-color); stroke: none">
+    <circle cx="153" cy="90" r="4"/>
+    <circle cx="232" cy="90" r="4"/>
+    <circle cx="232" cy="150" r="4"/>
+    <circle cx="460" cy="90" r="4"/>
+    <circle cx="232" cy="180" r="4"/>
+    <circle cx="460" cy="180" r="4"/>
+    <circle cx="460" cy="260" r="4"/>
+    <circle cx="232" cy="260" r="4"/>
+  </g>
+  <g style="fill: var(--md-default-fg-color)">
+    <text x="20" y="34" text-anchor="middle" font-size="17">L1</text>
+    <text x="460" y="34" text-anchor="middle" font-size="17">L2</text>
+    <text x="60" y="66" text-anchor="middle" font-size="14">停止PB</text>
+    <text x="118" y="66" text-anchor="middle" font-size="14">THR</text>
+    <text x="118" y="122" text-anchor="middle" font-size="13">95-96</text>
+    <text x="188" y="66" text-anchor="middle" font-size="14">起動PB</text>
+    <text x="408" y="64" text-anchor="middle" font-size="15">MC-主</text>
+    <text x="188" y="182" text-anchor="middle" font-size="14">MC-主</text>
+    <text x="188" y="198" text-anchor="middle" font-size="13">13-14</text>
+    <text x="408" y="154" text-anchor="middle" font-size="15">TLR</text>
+    <text x="408" y="234" text-anchor="middle" font-size="15">MC-Y</text>
+    <text x="277" y="238" text-anchor="middle" font-size="14">TLR</text>
+    <text x="277" y="291" text-anchor="middle" font-size="13">55-56</text>
+    <text x="341" y="238" text-anchor="middle" font-size="14">MC-Δ</text>
+    <text x="341" y="291" text-anchor="middle" font-size="13">b接点</text>
+    <text x="408" y="314" text-anchor="middle" font-size="15">MC-Δ</text>
+    <text x="277" y="318" text-anchor="middle" font-size="14">TLR</text>
+    <text x="277" y="371" text-anchor="middle" font-size="13">67-68</text>
+    <text x="341" y="318" text-anchor="middle" font-size="14">MC-Y</text>
+    <text x="341" y="371" text-anchor="middle" font-size="13">b接点</text>
+    <text x="20" y="265" text-anchor="start" font-size="14">下2段が切替部</text>
+    <text x="20" y="285" text-anchor="start" font-size="13">Y：先に入り、後で切れる</text>
+    <text x="20" y="345" text-anchor="start" font-size="13">Δ：後から入る</text>
+  </g>
+</svg>
+<figcaption>PB：押しボタン、THR：サーマルの b 接点、TLR：切替タイマ。斜線のある接点が b 接点です。制御回路の保護ヒューズと表示灯は省略しています。</figcaption>
+</figure>
+
+1. 起動 PB を押すと、MC-主・TLR・MC-Y が励磁され、Y 結線で始動します。MC-主の a 接点（13-14）で自己保持します。
+2. 設定時間が過ぎると、TLR の限時 b 接点（55-56）が開き、MC-Y が切れます。
+3. TLR の限時 a 接点（67-68）が閉じます。MC-Y が復帰して b 接点が閉じてから、MC-Δ が入ります。
+4. 停止 PB または THR が開くと、自己保持が解けて全コイルが切れます。
+
+b 接点のインターロックだけでは、アークが消えるまでの両断時間は保証されません。両断時間を設定できる Y-Δ 用タイマを使うなどして確保します。
+
+### 図面を見るときの確認点
+
+Y-Δ 始動の解説図には、誤ったものもあります。次の5点を確かめてください。
+
+| 確認点 | 正しい状態 | 誤っているとどうなるか |
+|------|------|------|
+| タイマ接点 | 限時 b 接点（55-56）が MC-Y、限時 a 接点（67-68）が MC-Δ | 逆だと Δ で始動し、後から Y に切り替わる |
+| MC-Y の主接点 | 片側は U2・V2・W2、反対側は3本を短絡 | 電源につながっていると、スター結線にならない |
+| 停止 PB と THR | 自己保持を含む全コイルの上流に直列 | 迂回路があると、停止操作や過負荷で止まらない |
+| タイマのコイル | 自己保持の下流にある | 上流にあると、起動前に計時が終わり、いきなり Δ（全電圧）で始動する。コイルが無いと Y のまま切り替わらない |
+| 接地（E）と中性線（N） | 別の線として描かれている | 混同すると、外箱に制御電流が流れるおそれがある |
+
 ### 切替タイマ設定の判断基準
 
 | 確認項目 | 判断基準 |
@@ -194,7 +429,7 @@ sequenceDiagram
 
 **下限が 1.0 倍（定格電流以上）の理由**
 
-モーターは定格電流で連続運転できる設計になっている。定格電流を下回る整定にすると、正常な全負荷運転中にサーマルがトリップしてしまう。
+モーターは定格電流で連続運転できる設計になっている。サーマルに線電流が流れる回路で定格電流を下回る整定にすると、正常な全負荷運転中にサーマルがトリップしてしまう。
 
 **上限が 1.1 倍程度に抑える理由**
 
@@ -211,6 +446,8 @@ sequenceDiagram
 ```
 整定電流 = モーター定格電流 × 1.0〜1.1 倍
 ```
+
+Y-Δ 始動でサーマルが相電流の位置にある場合は、定格電流の代わりに「定格電流 × 1/√3」を使います（[主回路図](#yd-main-circuit)の注意を参照）。
 
 | 項目 | 内容 |
 |------|------|
@@ -267,6 +504,7 @@ L1 ─[非常停止 NC]─[停止 NC]─[起動 NO]─[MC コイル]─ L2
 - **サーマルリレー自体の動作特性**（不動作電流・動作時間・周囲温度補正）は製品規格とメーカー仕様の領域です。該当規格の原本を未照合のため、本ページでは規格番号を挙げません。整定にあたっては使用する機種の特性カーブ（データシート）によってください。
 - **非常停止の停止カテゴリ（0/1/2）**: IEC 60204-1（機械の電気装置。対応 JIS は JIS B 9960-1:2019＝IEC 60204-1:2016 対応）に基づく分類ですが、**停止カテゴリを定める箇条は原本未照合**のため条番号は挙げません（同規格 10.2.1〔操作ボタンの色〕のみ [操作盤・表示の配色](panel-hmi.md) の根拠節で照合済み）。カテゴリの適用例（ポンプ＝0 等）は実務慣行です。
 - **実務慣行・経験則の数値**: 始動電流「定格の 5〜8 倍」・Y-Δ 適用目安「11 kW 以上」・切替タイマ「5〜15 秒」・両断区間「10〜30 ms」・再突入電流「定格の 4〜6 倍」・絶縁クラスごとの温度上昇（E種 75 K・B種 80 K）は、いずれも法令・規格の規定値として照合したものではなく、実務慣行・経験則・二次資料で流通する目安です。実機ではメーカー仕様と実測（電流トレンド）で確認してください。なお「Y 始動で線電流・トルクが 1/3」は本文中の導出どおり結線の理論値です。
+- **Y-Δ 始動の回路図**: 本ページで新しく描いた原理図です。結線と切替順序は、図の接続から導いて確認しました。接点の端子番号（13-14・55-56・67-68・95-96）は広く使われている付け方ですが、**規格原本は未照合**です。実機では機器の銘板と結線図に従ってください。相電流が線電流の 1/√3 になることは、Δ 結線の理論値です。
 - **限界の明示**: 本ページの整定値・タイマ値をそのまま適用せず、必ず機種の特性と負荷の実測に基づいて調整してください。過負荷保護の「1.0〜1.1 倍」も、特殊用途（高頻度始動・インバータ駆動等）では成立しない場合があります。
 
 ### 条文リンク（e-Gov 法令検索・2026-09-17 閲覧）
