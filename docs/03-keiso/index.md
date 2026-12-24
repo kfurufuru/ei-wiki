@@ -30,6 +30,7 @@ audience:
 | [計装空気](instrument-air.md) | 系統構成・品質3要素（露点・油分・粉塵）・空気源喪失時のフェール挙動 |
 | [PID制御](pid.md) | PID パラメータ整定・オートチューニング |
 | [DCS](dcs.md) | DCS 構成・タグ命名・設定変更手順 |
+| [ネットワークの基礎](network-basics.md) | サブネットマスク・VLAN・CSMA/CD・CSMA/CA・VPN・QoS の違いと見分け方（操作できる教材つき） |
 | [機能安全（SIS/SIL）](sis-sil.md) | 安全計装システム・SIL定義・投票構成・プルーフテスト |
 | [アラーム管理](alarm-management.md) | 規格体系（EEMUA 191/ISA-18.2）・ベンチマーク指標・合理化・不良アラーム対策 |
 | [調節計・記録計](controller.md) | 単ループ調節計の設定・配線 |

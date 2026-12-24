@@ -200,4 +200,5 @@ flowchart TD
 - [モーター制御](motor-control.md) — PLC 出力による MC 制御
 - [制御回路](control-circuit.md) — ラダー設計・シーケンス管理
 - [低圧配電](distribution.md) — PLC 電源・DCS 給電系統
+- [ネットワークの基礎](../03-keiso/network-basics.md) — Ethernet 系でつなぐときの IP・VLAN の考え方
 - [低圧カテゴリ](index.md) — より広い低圧知識へ

@@ -382,6 +382,7 @@ PLC/DCS のトラブル切り分けは**手順と着眼点**が中身で、判�
 
 - [計装の基礎](../03-keiso/basics.md) — 4-20 mA と NAMUR NE43 フェイル判定（数値の正典）
 - [DCS](../03-keiso/dcs.md) — 構成・冗長化・ファンクションブロック・MOC
+- [ネットワークの基礎](../03-keiso/network-basics.md) — サブネットマスク・VLAN の設定違いの見分け方
 - [機能安全（SIS/SIL）](../03-keiso/sis-sil.md) — SIL・投票構成・プルーフテスト・バイパス管理
 - [PLC 基礎](../02-teiatsu/plc.md) — 構成・I/O 割付・ラダー命令・通信・バッテリー
 - [調節計・記録計](../03-keiso/controller.md) — RS-485/Modbus RTU 設定・終端抵抗
