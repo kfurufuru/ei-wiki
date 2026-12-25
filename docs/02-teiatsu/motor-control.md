@@ -53,8 +53,10 @@ last_verified: 2026-09-18
   </g>
   <!-- 節点（接続点の黒丸） -->
   <g style="fill: var(--md-default-fg-color); stroke: none">
+    <circle cx="28" cy="80" r="4"/>
     <circle cx="160" cy="80" r="4"/>
     <circle cx="260" cy="80" r="4"/>
+    <circle cx="392" cy="80" r="4"/>
   </g>
   <g style="fill: var(--md-default-fg-color)" font-size="17" text-anchor="middle">
     <text x="28" y="30">L1</text>
@@ -71,7 +73,7 @@ last_verified: 2026-09-18
 !!! danger "停止中も、制御回路には電圧がかかっている"
     停止中も、**停止 PB の両端・起動 PB の片側・自己保持接点の片側は L1 につながったまま**です。コイルの片側は L2 につながったままです。
     L2 が接地側でない場合（200 V の線間から取った制御電源など）は、コイルを通して**起動 PB のコイル側にも L2 の電圧が出ます**。無電圧の箇所があると決めつけません。
-    制御電源を主回路と別の系統から取っている盤では、主回路の MCCB を切っても制御回路は生きています。作業前に**制御電源も切り、検電**します。下の Y-Δ 始動の制御回路も同じです。
+    制御電源を主回路と別の系統から取っている盤では、主回路の MCCB を切っても制御回路は生きています。作業前に**制御電源も切って施錠し、検電**します。下の Y-Δ 始動の制御回路も同じです。
 
 !!! warning "接点は非接地側、コイルは接地側に置く"
     制御電源の片側を接地している場合は、図の L2 を接地側にします。逆にすると、接点とコイルの間の線が1か所地絡しただけでコイルが励磁され、**停止 PB を押しても切れなくなります**。
@@ -376,27 +378,27 @@ sequenceDiagram
   <g style="fill: var(--md-default-fg-color)">
     <text x="20" y="34" text-anchor="middle" font-size="17">L1</text>
     <text x="460" y="34" text-anchor="middle" font-size="17">L2</text>
-    <text x="60" y="66" text-anchor="middle" font-size="14">停止PB</text>
-    <text x="118" y="66" text-anchor="middle" font-size="14">THR</text>
-    <text x="118" y="122" text-anchor="middle" font-size="13">95-96</text>
-    <text x="188" y="66" text-anchor="middle" font-size="14">起動PB</text>
+    <text x="60" y="66" text-anchor="middle" font-size="15">停止PB</text>
+    <text x="118" y="66" text-anchor="middle" font-size="15">THR</text>
+    <text x="118" y="122" text-anchor="middle" font-size="15">95-96</text>
+    <text x="188" y="66" text-anchor="middle" font-size="15">起動PB</text>
     <text x="408" y="64" text-anchor="middle" font-size="15">MC-主</text>
-    <text x="188" y="182" text-anchor="middle" font-size="14">MC-主</text>
-    <text x="188" y="198" text-anchor="middle" font-size="13">13-14</text>
+    <text x="188" y="182" text-anchor="middle" font-size="15">MC-主</text>
+    <text x="188" y="198" text-anchor="middle" font-size="15">13-14</text>
     <text x="408" y="154" text-anchor="middle" font-size="15">TLR</text>
     <text x="408" y="234" text-anchor="middle" font-size="15">MC-Y</text>
-    <text x="277" y="238" text-anchor="middle" font-size="14">TLR</text>
-    <text x="277" y="291" text-anchor="middle" font-size="13">55-56</text>
-    <text x="341" y="238" text-anchor="middle" font-size="14">MC-Δ</text>
-    <text x="341" y="291" text-anchor="middle" font-size="13">b接点</text>
+    <text x="277" y="238" text-anchor="middle" font-size="15">TLR</text>
+    <text x="277" y="291" text-anchor="middle" font-size="15">55-56</text>
+    <text x="341" y="238" text-anchor="middle" font-size="15">MC-Δ</text>
+    <text x="341" y="291" text-anchor="middle" font-size="15">b接点</text>
     <text x="408" y="314" text-anchor="middle" font-size="15">MC-Δ</text>
-    <text x="277" y="318" text-anchor="middle" font-size="14">TLR</text>
-    <text x="277" y="371" text-anchor="middle" font-size="13">67-68</text>
-    <text x="341" y="318" text-anchor="middle" font-size="14">MC-Y</text>
-    <text x="341" y="371" text-anchor="middle" font-size="13">b接点</text>
-    <text x="20" y="265" text-anchor="start" font-size="14">下2段が切替部</text>
-    <text x="20" y="285" text-anchor="start" font-size="13">Y：先に入り、後で切れる</text>
-    <text x="20" y="345" text-anchor="start" font-size="13">Δ：後から入る</text>
+    <text x="277" y="318" text-anchor="middle" font-size="15">TLR</text>
+    <text x="277" y="371" text-anchor="middle" font-size="15">67-68</text>
+    <text x="341" y="318" text-anchor="middle" font-size="15">MC-Y</text>
+    <text x="341" y="371" text-anchor="middle" font-size="15">b接点</text>
+    <text x="20" y="265" text-anchor="start" font-size="15">下2段が切替部</text>
+    <text x="20" y="285" text-anchor="start" font-size="15">Y：先に入り、後で切れる</text>
+    <text x="20" y="345" text-anchor="start" font-size="15">Δ：後から入る</text>
   </g>
 </svg>
 <figcaption>PB：押しボタン、THR：サーマルの b 接点、TLR：切替タイマ。斜線のある接点が b 接点です。制御回路の保護ヒューズと表示灯は省略しています。</figcaption>
@@ -419,7 +421,7 @@ Y-Δ 始動の解説図には、誤ったものもあります。次の5点を�
 | MC-Y の主接点 | 片側は U2・V2・W2、反対側は3本を短絡 | 電源につながっていると、スター結線にならない |
 | 停止 PB と THR | 自己保持を含む全コイルの上流に直列 | 迂回路があると、停止操作や過負荷で止まらない |
 | タイマのコイル | 自己保持の下流にある | 上流にあると、起動前に計時が終わり、いきなり Δ（全電圧）で始動する。コイルが無いと Y のまま切り替わらない |
-| 接地（E）と中性線（N） | 別の線として描かれている | 混同すると、外箱に制御電流が流れるおそれがある |
+| 接地（E）と、制御電源の接地側の線（片側を接地している場合の、図の L2。N と書かれていることもある） | 別の線として描かれている | 混同すると、外箱に制御電流が流れるおそれがある。接地していない側の線を E につなぐと地絡になる |
 
 ### 切替タイマ設定の判断基準
 

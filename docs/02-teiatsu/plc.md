@@ -35,6 +35,7 @@ flowchart LR
     DI --> CPU
     CPU --> DO
     DO --> ACTUATOR[MC・電磁弁・表示灯]
+    TX[伝送器\n圧力・温度・流量など] --> AI
     AI --> CPU
     CPU --> AO
     AO --> CTRL[制御弁・インバータ]

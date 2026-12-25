@@ -38,10 +38,10 @@ last_verified: 2026-09-18
     信号線にノイズとして重畳する。
 
 <figure>
-<svg viewBox="0 0 680 232" width="680" height="232" role="img"
+<svg viewBox="0 0 330 480" width="330" height="480" role="img"
      aria-labelledby="fig-shield-ground-title" xmlns="http://www.w3.org/2000/svg">
   <title id="fig-shield-ground-title">シールド接地の可否。両端接地では、シールドと大地が閉じた輪になり、2つの接地点間の電位差でグラウンドループ電流が環流して信号にノイズが重畳する。DCS側1点のみ接地しフィールド側を絶縁処理すると輪が開き、環流が生じない。</title>
-  <g transform="translate(0,0)">
+  <g transform="translate(5,4)">
     <g style="stroke: var(--md-default-fg-color); fill: none" stroke-width="1.5">
       <rect x="48" y="52" width="64" height="36" rx="4"/>
       <rect x="208" y="52" width="64" height="36" rx="4"/>
@@ -72,23 +72,24 @@ last_verified: 2026-09-18
       <path d="M 154,172 L 166,166 L 166,178 Z"/>
       <path d="M 24,96 L 18,108 L 30,108 Z"/>
     </g>
-    <g style="fill: var(--md-default-fg-color)" font-size="11">
+    <g style="fill: var(--md-default-fg-color)" font-size="13">
       <text x="80" y="74" text-anchor="middle">伝送器</text>
       <text x="240" y="74" text-anchor="middle">DCS</text>
       <text x="300" y="28" text-anchor="end">シールド</text>
       <text x="10" y="190" text-anchor="start">大地</text>
     </g>
-    <g font-size="12">
+    <g font-size="15">
       <text x="160" y="14" text-anchor="middle" style="fill: var(--ei-fig-danger)">NG：両端接地</text>
     </g>
-    <g font-size="10">
+    <g font-size="13">
       <text x="160" y="160" text-anchor="middle" style="fill: var(--ei-fig-danger)">接地点間の電位差</text>
     </g>
-    <g font-size="11">
+    <g font-size="13">
       <text x="160" y="212" text-anchor="middle" style="fill: var(--ei-fig-danger)">グラウンドループ電流が環流</text>
     </g>
   </g>
-  <g transform="translate(360,0)">
+  <line x1="8" y1="236" x2="322" y2="236" style="stroke: var(--md-default-fg-color--light)" stroke-width="1" stroke-dasharray="4 4"/>
+  <g transform="translate(5,256)">
     <g style="stroke: var(--md-default-fg-color); fill: none" stroke-width="1.5">
       <rect x="48" y="52" width="64" height="36" rx="4"/>
       <rect x="208" y="52" width="64" height="36" rx="4"/>
@@ -110,12 +111,12 @@ last_verified: 2026-09-18
     <g style="stroke: var(--md-default-fg-color--light); fill: none" stroke-width="1.2" stroke-dasharray="4 4">
       <line x1="10" y1="172" x2="310" y2="172"/>
     </g>
-    <g style="fill: var(--md-default-fg-color)" font-size="11">
+    <g style="fill: var(--md-default-fg-color)" font-size="13">
       <text x="80" y="74" text-anchor="middle">伝送器</text>
       <text x="240" y="74" text-anchor="middle">DCS</text>
       <text x="300" y="28" text-anchor="end">シールド</text>
       <text x="10" y="190" text-anchor="start">大地</text>
-      <text x="160" y="14" text-anchor="middle">OK：片端接地（DCS側の1点のみ）</text>
+      <text x="160" y="6" text-anchor="middle">OK：片端接地（DCS側の1点のみ）</text>
       <text x="10" y="124" text-anchor="start">フィールド側は絶縁処理</text>
       <text x="160" y="212" text-anchor="middle">経路が開くので環流しない</text>
     </g>
