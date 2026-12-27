@@ -38,18 +38,486 @@ flowchart TD
 
 ---
 
-## 単線結線図の主要記号
+## 単線結線図の読み方（記号と実物を並べて見る） { #tansen-kessenzu }
 
-| 記号 | 機器名 | 説明 |
-|------|--------|------|
-| VCB（○に V） | 真空遮断器 | 高圧回路の開閉・保護 |
-| DS（─┤├─） | 断路器 | 停電確認後の電路開放（電流遮断不可） |
-| CT（電路を貫く○） | 変流器 | 大電流を 5A 等に変換して計測・保護に使用 |
-| PT（○を2つ重ねた変圧器記号） | 計器用変圧器（VT） | 高電圧を 110V 等に変換して計測・保護に使用 |
-| ZCT（○に Z） | 零相変流器 | 地絡電流（零相電流）を検出 |
-| LA（→） | 避雷器 | 雷サージ・開閉サージを吸収 |
-| TR（○に波線） | 変圧器 | 電圧変換 |
-| SC（□） | 進相コンデンサ | 力率改善 |
+単線結線図（Single Line Diagram）は、三相の電線を 1 本の線にまとめて描いた図です。下の図では**上が電源、下が負荷**なので、上から順に読みます。自家発電設備・太陽光発電設備・他の変圧器との連絡がある図では、下側にも電源があります（前の節の「逆充電」）。
+
+下の図は、6.6 kV で受電する中小規模の設備の例です。図の番号と、右と下のスケッチの番号が対応します。前の節の化学プラントの例でも、特高変圧器より下の 6.6 kV の部分には、同じ記号の多くが出てきます。
+
+<figure id="fig-sld" style="scroll-margin-top: 4rem">
+<svg viewBox="0 0 360 1106" width="360" height="1106" role="img" aria-labelledby="fig-sld-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="fig-sld-title">高圧受電設備の単線結線図の例。上から、地絡継電装置付きの柱上開閉器、高圧ケーブル、電力需給用計器用変成器、断路器、避雷器への分岐、計器用変圧器への分岐、真空遮断器、変流器と過電流継電器、6.6キロボルト母線の順に並ぶ。母線からは、直列リアクトル付きの進相コンデンサ、単相変圧器、三相変圧器へ、限流ヒューズ付き負荷開閉器を通して分かれ、変圧器の先に配線用遮断器がある。地絡継電器は柱上開閉器を、過電流継電器は真空遮断器を引き外す。各記号の番号に対応する機器の外観の略図を右と下に示す。</title>
+  <g style="fill: none; stroke: var(--md-default-fg-color)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+  <polyline points="64,22 64,50"/>
+  <rect x="34" y="34" width="64" height="92" stroke-dasharray="5 3"/>
+  <path d="M64,76 L51,54"/>
+  <circle cx="64" cy="53" r="3"/>
+  <polyline points="64,76 64,150"/>
+  <circle cx="64" cy="102" r="9"/>
+  <polyline points="73,102 124,102"/>
+  <rect x="124" y="90" width="40" height="24"/>
+  <polyline points="142,97 142,102"/>
+  <polyline points="137,102 147,102"/>
+  <polyline points="139,105 145,105"/>
+  <polyline points="141,108 143,108"/>
+  <path d="M57,150 h14 l-7,10 z"/>
+  <polyline points="64,160 64,188"/>
+  <path d="M57,198 h14 l-7,-10 z"/>
+  <polyline points="64,198 64,300"/>
+  <rect x="34" y="214" width="62" height="58"/>
+  <circle cx="58" cy="230" r="6.5"/>
+  <circle cx="68" cy="230" r="6.5"/>
+  <circle cx="64" cy="255" r="7"/>
+  <polyline points="96,243 124,243"/>
+  <rect x="124" y="231" width="34" height="24"/>
+  <path d="M64,326 L51,304"/>
+  <polyline points="58,300 70,300"/>
+  <polyline points="64,326 64,562"/>
+  <circle cx="64" cy="366" r="3" style="fill: var(--md-default-fg-color); stroke: none"/>
+  <polyline points="64,366 24,366 24,384"/>
+  <path d="M24,410 L11,388"/>
+  <polyline points="18,384 30,384"/>
+  <polyline points="24,410 24,447"/>
+  <rect x="17" y="428" width="14" height="30"/>
+  <path d="M20,441 L24,450 L28,441 z" style="fill: var(--md-default-fg-color); stroke: none"/>
+  <polyline points="24,458 24,474"/>
+  <polyline points="15,474 33,474"/>
+  <polyline points="18,478 30,478"/>
+  <polyline points="21,482 27,482"/>
+  <circle cx="64" cy="470" r="3" style="fill: var(--md-default-fg-color); stroke: none"/>
+  <polyline points="64,470 109,470"/>
+  <rect x="80" y="466" width="18" height="8"/>
+  <circle cx="116" cy="470" r="7"/>
+  <circle cx="126" cy="470" r="7"/>
+  <polyline points="133,470 150,470"/>
+  <circle cx="160" cy="470" r="10"/>
+  <path d="M64,588 L51,566"/>
+  <path d="M59,557 l10,10 M69,557 l-10,10"/>
+  <polyline points="64,588 64,770"/>
+  <circle cx="64" cy="650" r="9"/>
+  <polyline points="73,650 104,650"/>
+  <rect x="104" y="638" width="40" height="24"/>
+  <polyline points="144,650 158,650"/>
+  <circle cx="168" cy="650" r="10"/>
+  <line x1="26" y1="770" x2="334" y2="770" stroke-width="4"/>
+  <polyline points="52,770 52,790"/>
+  <path d="M52,816 L39,794"/>
+  <circle cx="52" cy="793" r="3"/>
+  <rect x="42.3" y="798" width="6.4" height="14" transform="rotate(-30.6 45.5 805)"/>
+  <polyline points="170,770 170,790"/>
+  <path d="M170,816 L157,794"/>
+  <circle cx="170" cy="793" r="3"/>
+  <rect x="160.3" y="798" width="6.4" height="14" transform="rotate(-30.6 163.5 805)"/>
+  <polyline points="288,770 288,790"/>
+  <path d="M288,816 L275,794"/>
+  <circle cx="288" cy="793" r="3"/>
+  <rect x="278.3" y="798" width="6.4" height="14" transform="rotate(-30.6 281.5 805)"/>
+  <path d="M52,816 V848 H42 A10 10 0 1 1 52,858 V880"/>
+  <rect x="39" y="880" width="26" height="26"/>
+  <polyline points="52,880 52,890"/>
+  <polyline points="44,890 60,890"/>
+  <polyline points="44,896 60,896"/>
+  <polyline points="52,896 52,901"/>
+  <polyline points="170,816 170,838"/>
+  <circle cx="170" cy="849" r="11"/>
+  <circle cx="170" cy="864" r="11"/>
+  <polyline points="170,875 170,896"/>
+  <polyline points="288,816 288,838"/>
+  <circle cx="288" cy="849" r="11"/>
+  <circle cx="288" cy="864" r="11"/>
+  <polyline points="288,875 288,896"/>
+  <path d="M288,848 v5 M288,848 l-4,-4 M288,848 l4,-4"/>
+  <path d="M288,861 l5,8 h-10 z"/>
+  <polyline points="136,896 204,896"/>
+  <circle cx="170" cy="896" r="3" style="fill: var(--md-default-fg-color); stroke: none"/>
+  <polyline points="144,896 144,910"/>
+  <path d="M144,936 L131,914"/>
+  <path d="M139,905 l10,10 M149,905 l-10,10"/>
+  <polyline points="144,936 144,946"/>
+  <polyline points="170,896 170,910"/>
+  <path d="M170,936 L157,914"/>
+  <path d="M165,905 l10,10 M175,905 l-10,10"/>
+  <polyline points="170,936 170,946"/>
+  <polyline points="196,896 196,910"/>
+  <path d="M196,936 L183,914"/>
+  <path d="M191,905 l10,10 M201,905 l-10,10"/>
+  <polyline points="196,936 196,946"/>
+  <polyline points="254,896 322,896"/>
+  <circle cx="288" cy="896" r="3" style="fill: var(--md-default-fg-color); stroke: none"/>
+  <polyline points="262,896 262,910"/>
+  <path d="M262,936 L249,914"/>
+  <path d="M257,905 l10,10 M267,905 l-10,10"/>
+  <polyline points="262,936 262,946"/>
+  <polyline points="288,896 288,910"/>
+  <path d="M288,936 L275,914"/>
+  <path d="M283,905 l10,10 M293,905 l-10,10"/>
+  <polyline points="288,936 288,946"/>
+  <polyline points="314,896 314,910"/>
+  <path d="M314,936 L301,914"/>
+  <path d="M309,905 l10,10 M319,905 l-10,10"/>
+  <polyline points="314,936 314,946"/>
+  </g>
+  <g style="fill: none; stroke: var(--ei-fig-danger)" stroke-width="2" stroke-dasharray="4 3">
+  <polyline points="144,90 144,64 58,64"/>
+  <polyline points="124,638 124,576 59,576"/>
+  </g>
+  <g transform="translate(199 39)" style="fill: none; stroke: var(--md-default-fg-color)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="3" width="62" height="5" style="fill: var(--md-default-fg-color)" fill-opacity="0.38"/>
+  <polyline points="16,8 16,20"/>
+  <polyline points="46,8 46,20"/>
+  <path d="M8,20 h46 l4,7 v17 h-54 v-17 z" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <path d="M17,30 h4 v8 h-4 z"/>
+  <path d="M29,30 h4 v8 h-4 z"/>
+  <path d="M41,30 h4 v8 h-4 z"/>
+  <path d="M4,30 q-7,2 -5,14 M4,35 q-4,2 -3,13 M58,30 q7,2 5,14 M58,35 q4,2 3,13"/>
+  <polyline points="22,44 22,52"/>
+  <circle cx="22" cy="54" r="2.2"/>
+  <polyline points="40,44 40,52"/>
+  <circle cx="40" cy="54" r="2.2"/>
+  </g>
+  <g transform="translate(199 211)" style="fill: none; stroke: var(--md-default-fg-color)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="9" y="20" width="46" height="30" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <path d="M6,20 h52 v-4 h-52 z" style="fill: var(--md-default-fg-color)" fill-opacity="0.38"/>
+  <path d="M11,16 l1.5,-9 h5 l1.5,9 z"/>
+  <polyline points="15,7 15,2"/>
+  <polyline points="11.5,12 18.5,12"/>
+  <path d="M28,16 l1.5,-9 h5 l1.5,9 z"/>
+  <polyline points="32,7 32,2"/>
+  <polyline points="28.5,12 35.5,12"/>
+  <path d="M45,16 l1.5,-9 h5 l1.5,9 z"/>
+  <polyline points="49,7 49,2"/>
+  <polyline points="45.5,12 52.5,12"/>
+  <rect x="22" y="28" width="20" height="11"/>
+  <polyline points="25,32 39,32"/>
+  <polyline points="25,35.5 35,35.5"/>
+  <polyline points="14,50 14,54"/>
+  <polyline points="50,50 50,54"/>
+  </g>
+  <g transform="translate(199 293)" style="fill: none; stroke: var(--md-default-fg-color)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="3" y="46" width="58" height="6" style="fill: var(--md-default-fg-color)" fill-opacity="0.38"/>
+  <rect x="3" y="2" width="58" height="5" style="fill: var(--md-default-fg-color)" fill-opacity="0.38"/>
+  <path d="M8,46 l1,-9 h6 l1,9 z" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <path d="M9,12 h6 v9 h-6 z" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <polyline points="12,37 4,16"/>
+  <circle cx="12" cy="37" r="2" style="fill: var(--md-default-fg-color); stroke: none"/>
+  <polyline points="12,12 12,7"/>
+  <path d="M28,46 l1,-9 h6 l1,9 z" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <path d="M29,12 h6 v9 h-6 z" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <polyline points="32,37 24,16"/>
+  <circle cx="32" cy="37" r="2" style="fill: var(--md-default-fg-color); stroke: none"/>
+  <polyline points="32,12 32,7"/>
+  <path d="M48,46 l1,-9 h6 l1,9 z" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <path d="M49,12 h6 v9 h-6 z" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <polyline points="52,37 44,16"/>
+  <circle cx="52" cy="37" r="2" style="fill: var(--md-default-fg-color); stroke: none"/>
+  <polyline points="52,12 52,7"/>
+  </g>
+  <g transform="translate(199 375)" style="fill: none; stroke: var(--md-default-fg-color)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="3" y="48" width="58" height="5" style="fill: var(--md-default-fg-color)" fill-opacity="0.38"/>
+  <polyline points="12,3 12,9"/>
+  <ellipse cx="12" cy="12.0" rx="7.5" ry="3" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <ellipse cx="12" cy="19.5" rx="7.5" ry="3" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <ellipse cx="12" cy="27.0" rx="7.5" ry="3" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <ellipse cx="12" cy="34.5" rx="7.5" ry="3" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <ellipse cx="12" cy="42.0" rx="7.5" ry="3" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <path d="M8,45 h8 v3 h-8 z"/>
+  <polyline points="32,3 32,9"/>
+  <ellipse cx="32" cy="12.0" rx="7.5" ry="3" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <ellipse cx="32" cy="19.5" rx="7.5" ry="3" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <ellipse cx="32" cy="27.0" rx="7.5" ry="3" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <ellipse cx="32" cy="34.5" rx="7.5" ry="3" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <ellipse cx="32" cy="42.0" rx="7.5" ry="3" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <path d="M28,45 h8 v3 h-8 z"/>
+  <polyline points="52,3 52,9"/>
+  <ellipse cx="52" cy="12.0" rx="7.5" ry="3" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <ellipse cx="52" cy="19.5" rx="7.5" ry="3" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <ellipse cx="52" cy="27.0" rx="7.5" ry="3" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <ellipse cx="52" cy="34.5" rx="7.5" ry="3" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <ellipse cx="52" cy="42.0" rx="7.5" ry="3" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <path d="M48,45 h8 v3 h-8 z"/>
+  </g>
+  <g transform="translate(199 457)" style="fill: none; stroke: var(--md-default-fg-color)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="6" y="24" width="52" height="26" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <path d="M12,24 v-4 h40 v4" style="fill: var(--md-default-fg-color)" fill-opacity="0.38"/>
+  <rect x="14" y="3" width="8" height="17"/>
+  <rect x="14" y="3" width="8" height="3.5" style="fill: var(--md-default-fg-color)" fill-opacity="0.38"/>
+  <rect x="14" y="16.5" width="8" height="3.5" style="fill: var(--md-default-fg-color)" fill-opacity="0.38"/>
+  <rect x="42" y="3" width="8" height="17"/>
+  <rect x="42" y="3" width="8" height="3.5" style="fill: var(--md-default-fg-color)" fill-opacity="0.38"/>
+  <rect x="42" y="16.5" width="8" height="3.5" style="fill: var(--md-default-fg-color)" fill-opacity="0.38"/>
+  <rect x="22" y="31" width="20" height="10"/>
+  <polyline points="25,36 39,36"/>
+  <circle cx="12" cy="45" r="1.6" style="fill: var(--md-default-fg-color); stroke: none"/>
+  <circle cx="52" cy="45" r="1.6" style="fill: var(--md-default-fg-color); stroke: none"/>
+  </g>
+  <g transform="translate(199 539)" style="fill: none; stroke: var(--md-default-fg-color)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="5" y="4" width="54" height="48" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <rect x="11" y="10" width="18" height="12"/>
+  <text x="20" y="19.5" font-size="9" text-anchor="middle" style="fill: var(--md-default-fg-color); stroke: none">切</text>
+  <circle cx="41" cy="16" r="4.5"/>
+  <circle cx="52" cy="16" r="3" style="fill: var(--md-default-fg-color); stroke: none"/>
+  <polyline points="20,30 44,30"/>
+  <rect x="27" y="26" width="10" height="20" style="fill: var(--md-default-fg-color)" fill-opacity="0.38"/>
+  <rect x="43" y="38" width="11" height="8"/>
+  </g>
+  <g transform="translate(199 619)" style="fill: none; stroke: var(--md-default-fg-color)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M10,50 v-22 a22,22 0 0 1 44,0 v22 z" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <circle cx="32" cy="28" r="10"/>
+  <path d="M0,25 h64 v6 h-64 z" style="fill: var(--md-default-fg-color)" fill-opacity="0.38"/>
+  <circle cx="20" cy="46" r="1.8" style="fill: var(--md-default-fg-color); stroke: none"/>
+  <circle cx="44" cy="46" r="1.8" style="fill: var(--md-default-fg-color); stroke: none"/>
+  <polyline points="20,46 20,55"/>
+  <polyline points="44,46 44,55"/>
+  </g>
+  <g transform="translate(199 699)" style="fill: none; stroke: var(--md-default-fg-color)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="6" y="2" width="52" height="52" style="fill: var(--md-default-fg-color)" fill-opacity="0.13" rx="3"/>
+  <rect x="12" y="8" width="24" height="12"/>
+  <polyline points="16,14 32,14"/>
+  <circle cx="42" cy="11" r="1.8" style="fill: var(--md-default-fg-color); stroke: none"/>
+  <circle cx="42" cy="18" r="1.8"/>
+  <circle cx="49" cy="11" r="1.8" style="fill: var(--md-default-fg-color); stroke: none"/>
+  <circle cx="49" cy="18" r="1.8"/>
+  <circle cx="17" cy="32" r="5"/>
+  <polyline points="17,32 20,28.5"/>
+  <circle cx="32" cy="32" r="5"/>
+  <polyline points="32,32 35,28.5"/>
+  <circle cx="47" cy="32" r="5"/>
+  <polyline points="47,32 50,28.5"/>
+  <polyline points="12,45 52,45"/>
+  <polyline points="12,49 40,49"/>
+  </g>
+  <g transform="translate(16 1006)" style="fill: none; stroke: var(--md-default-fg-color)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="3" y="3" width="58" height="6" style="fill: var(--md-default-fg-color)" fill-opacity="0.38"/>
+  <rect x="3" y="46" width="58" height="6" style="fill: var(--md-default-fg-color)" fill-opacity="0.38"/>
+  <polyline points="12,9 12,12"/>
+  <polyline points="12,24 4,13"/>
+  <circle cx="12" cy="24" r="1.8" style="fill: var(--md-default-fg-color); stroke: none"/>
+  <rect x="8.5" y="27" width="7" height="16" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <rect x="8.5" y="27" width="7" height="3.5" style="fill: var(--md-default-fg-color)" fill-opacity="0.38"/>
+  <rect x="8.5" y="39.5" width="7" height="3.5" style="fill: var(--md-default-fg-color)" fill-opacity="0.38"/>
+  <polyline points="12,24 12,27"/>
+  <polyline points="12,43 12,46"/>
+  <polyline points="32,9 32,12"/>
+  <polyline points="32,24 24,13"/>
+  <circle cx="32" cy="24" r="1.8" style="fill: var(--md-default-fg-color); stroke: none"/>
+  <rect x="28.5" y="27" width="7" height="16" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <rect x="28.5" y="27" width="7" height="3.5" style="fill: var(--md-default-fg-color)" fill-opacity="0.38"/>
+  <rect x="28.5" y="39.5" width="7" height="3.5" style="fill: var(--md-default-fg-color)" fill-opacity="0.38"/>
+  <polyline points="32,24 32,27"/>
+  <polyline points="32,43 32,46"/>
+  <polyline points="52,9 52,12"/>
+  <polyline points="52,24 44,13"/>
+  <circle cx="52" cy="24" r="1.8" style="fill: var(--md-default-fg-color); stroke: none"/>
+  <rect x="48.5" y="27" width="7" height="16" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <rect x="48.5" y="27" width="7" height="3.5" style="fill: var(--md-default-fg-color)" fill-opacity="0.38"/>
+  <rect x="48.5" y="39.5" width="7" height="3.5" style="fill: var(--md-default-fg-color)" fill-opacity="0.38"/>
+  <polyline points="52,24 52,27"/>
+  <polyline points="52,43 52,46"/>
+  </g>
+  <g transform="translate(104 1006)" style="fill: none; stroke: var(--md-default-fg-color)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="8" y="20" width="48" height="33" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <path d="M14,20 l1.5,-10 h5 l1.5,10 z"/>
+  <polyline points="18,10 18,4"/>
+  <polyline points="14.5,15 21.5,15"/>
+  <path d="M28,20 l1.5,-10 h5 l1.5,10 z"/>
+  <polyline points="32,10 32,4"/>
+  <polyline points="28.5,15 35.5,15"/>
+  <path d="M42,20 l1.5,-10 h5 l1.5,10 z"/>
+  <polyline points="46,10 46,4"/>
+  <polyline points="42.5,15 49.5,15"/>
+  <rect x="20" y="30" width="24" height="13"/>
+  <polyline points="24,35 40,35"/>
+  <polyline points="24,39 35,39"/>
+  </g>
+  <g transform="translate(192 1006)" style="fill: none; stroke: var(--md-default-fg-color)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="8" y="20" width="48" height="32" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <path d="M5,20 h54 v-4 h-54 z" style="fill: var(--md-default-fg-color)" fill-opacity="0.38"/>
+  <polyline points="12,26 12,47"/>
+  <polyline points="17,26 17,47"/>
+  <polyline points="22,26 22,47"/>
+  <polyline points="27,26 27,47"/>
+  <polyline points="32,26 32,47"/>
+  <polyline points="37,26 37,47"/>
+  <polyline points="42,26 42,47"/>
+  <polyline points="47,26 47,47"/>
+  <polyline points="52,26 52,47"/>
+  <path d="M12.5,16 l1.5,-8 h4 l1.5,8 z"/>
+  <polyline points="16,8 16,3"/>
+  <path d="M28.5,16 l1.5,-8 h4 l1.5,8 z"/>
+  <polyline points="32,8 32,3"/>
+  <path d="M44.5,16 l1.5,-8 h4 l1.5,8 z"/>
+  <polyline points="48,8 48,3"/>
+  <polyline points="12,52 12,55"/>
+  <polyline points="52,52 52,55"/>
+  </g>
+  <g transform="translate(280 1006)" style="fill: none; stroke: var(--md-default-fg-color)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="12" y="3" width="40" height="50" style="fill: var(--md-default-fg-color)" fill-opacity="0.13"/>
+  <rect x="12" y="3" width="40" height="9" style="fill: var(--md-default-fg-color)" fill-opacity="0.38"/>
+  <rect x="12" y="44" width="40" height="9" style="fill: var(--md-default-fg-color)" fill-opacity="0.38"/>
+  <rect x="24" y="18" width="16" height="20"/>
+  <rect x="28" y="20" width="8" height="8" style="fill: var(--md-default-fg-color)" fill-opacity="0.38"/>
+  <circle cx="19" cy="7.5" r="2"/>
+  <circle cx="19" cy="48.5" r="2"/>
+  <circle cx="32" cy="7.5" r="2"/>
+  <circle cx="32" cy="48.5" r="2"/>
+  <circle cx="45" cy="7.5" r="2"/>
+  <circle cx="45" cy="48.5" r="2"/>
+  </g>
+  <text x="20" y="14" font-size="12" text-anchor="start" style="fill: var(--md-default-fg-color)">3φ3W 6.6 kV（配電線から）</text>
+  <text x="70" y="48" font-size="11" text-anchor="start" style="fill: var(--md-default-fg-color)">PAS</text>
+  <text x="37" y="122" font-size="10.5" text-anchor="start" style="fill: var(--md-default-fg-color)">ZCT</text>
+  <text x="130" y="107" font-size="13" text-anchor="start" style="fill: var(--md-default-fg-color)">I</text>
+  <text x="150" y="107" font-size="13" text-anchor="start" style="fill: var(--md-default-fg-color)">&gt;</text>
+  <text x="144" y="128" font-size="12" text-anchor="middle" style="fill: var(--md-default-fg-color)">GR</text>
+  <text x="80" y="178" font-size="11.5" text-anchor="start" style="fill: var(--md-default-fg-color)">CH・高圧ケーブル</text>
+  <text x="141" y="248" font-size="12.5" text-anchor="middle" style="fill: var(--md-default-fg-color)">Wh</text>
+  <text x="100" y="226" font-size="12" text-anchor="start" style="fill: var(--md-default-fg-color)">VCT</text>
+  <text x="74" y="318" font-size="12" text-anchor="start" style="fill: var(--md-default-fg-color)">DS</text>
+  <text x="34" y="402" font-size="12" text-anchor="start" style="fill: var(--md-default-fg-color)">DS</text>
+  <text x="8" y="500" font-size="11.5" text-anchor="start" style="fill: var(--md-default-fg-color)">A 種接地</text>
+  <text x="36" y="447" font-size="12" text-anchor="start" style="fill: var(--md-default-fg-color)">LA</text>
+  <text x="160" y="474.5" font-size="12" text-anchor="middle" style="fill: var(--md-default-fg-color)">V</text>
+  <text x="89" y="460" font-size="11.5" text-anchor="middle" style="fill: var(--md-default-fg-color)">PF</text>
+  <text x="121" y="458" font-size="12" text-anchor="middle" style="fill: var(--md-default-fg-color)">VT</text>
+  <text x="26" y="566" font-size="12" text-anchor="start" style="fill: var(--md-default-fg-color)">VCB</text>
+  <text x="28" y="654" font-size="12" text-anchor="start" style="fill: var(--md-default-fg-color)">CT</text>
+  <text x="124" y="654.5" font-size="13" text-anchor="middle" style="fill: var(--md-default-fg-color)">I &gt;</text>
+  <text x="124" y="676" font-size="12" text-anchor="middle" style="fill: var(--md-default-fg-color)">OCR</text>
+  <text x="168" y="654.5" font-size="12" text-anchor="middle" style="fill: var(--md-default-fg-color)">A</text>
+  <text x="180" y="762" font-size="11.5" text-anchor="end" style="fill: var(--md-default-fg-color)">6.6 kV 母線</text>
+  <text x="61" y="802" font-size="11.5" text-anchor="start" style="fill: var(--md-default-fg-color)">LBS</text>
+  <text x="61" y="816" font-size="11.5" text-anchor="start" style="fill: var(--md-default-fg-color)">＋PF</text>
+  <text x="179" y="802" font-size="11.5" text-anchor="start" style="fill: var(--md-default-fg-color)">LBS</text>
+  <text x="179" y="816" font-size="11.5" text-anchor="start" style="fill: var(--md-default-fg-color)">＋PF</text>
+  <text x="297" y="802" font-size="11.5" text-anchor="start" style="fill: var(--md-default-fg-color)">LBS</text>
+  <text x="297" y="816" font-size="11.5" text-anchor="start" style="fill: var(--md-default-fg-color)">＋PF</text>
+  <text x="68" y="852" font-size="12" text-anchor="start" style="fill: var(--md-default-fg-color)">SR</text>
+  <text x="70" y="897" font-size="12" text-anchor="start" style="fill: var(--md-default-fg-color)">SC</text>
+  <text x="187" y="853" font-size="11.5" text-anchor="start" style="fill: var(--md-default-fg-color)">変圧器</text>
+  <text x="187" y="868" font-size="11.5" text-anchor="start" style="fill: var(--md-default-fg-color)">1φ3W</text>
+  <text x="305" y="853" font-size="11.5" text-anchor="start" style="fill: var(--md-default-fg-color)">変圧器</text>
+  <text x="305" y="868" font-size="11.5" text-anchor="start" style="fill: var(--md-default-fg-color)">3φ3W</text>
+  <text x="170" y="962" font-size="11.5" text-anchor="middle" style="fill: var(--md-default-fg-color)">電灯・コンセント</text>
+  <text x="288" y="962" font-size="11.5" text-anchor="middle" style="fill: var(--md-default-fg-color)">動力（電動機）</text>
+  <text x="122" y="928" font-size="11.5" text-anchor="end" style="fill: var(--md-default-fg-color)">MCCB</text>
+  <text x="152" y="68" font-size="11.5" text-anchor="start" style="fill: var(--ei-fig-danger)">引き</text>
+  <text x="152" y="81" font-size="11.5" text-anchor="start" style="fill: var(--ei-fig-danger)">外し</text>
+  <text x="68" y="612" font-size="11.5" text-anchor="start" style="fill: var(--ei-fig-danger)">引き外し</text>
+  <circle cx="20" cy="44" r="8.5" style="fill: var(--md-default-fg-color)"/><text x="20" y="48" font-size="11.5" font-weight="bold" text-anchor="middle" style="fill: var(--md-default-bg-color)">1</text>
+  <circle cx="20" cy="243" r="8.5" style="fill: var(--md-default-fg-color)"/><text x="20" y="247" font-size="11.5" font-weight="bold" text-anchor="middle" style="fill: var(--md-default-bg-color)">2</text>
+  <circle cx="36" cy="313" r="8.5" style="fill: var(--md-default-fg-color)"/><text x="36" y="317" font-size="11.5" font-weight="bold" text-anchor="middle" style="fill: var(--md-default-bg-color)">3</text>
+  <circle cx="10" cy="366" r="8.5" style="fill: var(--md-default-fg-color)"/><text x="10" y="370" font-size="11.5" font-weight="bold" text-anchor="middle" style="fill: var(--md-default-bg-color)">4</text>
+  <circle cx="142" cy="452" r="8.5" style="fill: var(--md-default-fg-color)"/><text x="142" y="456" font-size="11.5" font-weight="bold" text-anchor="middle" style="fill: var(--md-default-bg-color)">5</text>
+  <circle cx="16" cy="582" r="8.5" style="fill: var(--md-default-fg-color)"/><text x="16" y="586" font-size="11.5" font-weight="bold" text-anchor="middle" style="fill: var(--md-default-bg-color)">6</text>
+  <circle cx="16" cy="650" r="8.5" style="fill: var(--md-default-fg-color)"/><text x="16" y="654" font-size="11.5" font-weight="bold" text-anchor="middle" style="fill: var(--md-default-bg-color)">7</text>
+  <circle cx="154" cy="672" r="8.5" style="fill: var(--md-default-fg-color)"/><text x="154" y="676" font-size="11.5" font-weight="bold" text-anchor="middle" style="fill: var(--md-default-bg-color)">8</text>
+  <circle cx="30" cy="786" r="8.5" style="fill: var(--md-default-fg-color)"/><text x="30" y="790" font-size="11.5" font-weight="bold" text-anchor="middle" style="fill: var(--md-default-bg-color)">9</text>
+  <circle cx="24" cy="893" r="8.5" style="fill: var(--md-default-fg-color)"/><text x="24" y="897" font-size="11.5" font-weight="bold" text-anchor="middle" style="fill: var(--md-default-bg-color)">10</text>
+  <circle cx="148" cy="857" r="8.5" style="fill: var(--md-default-fg-color)"/><text x="148" y="861" font-size="11.5" font-weight="bold" text-anchor="middle" style="fill: var(--md-default-bg-color)">11</text>
+  <circle cx="102" cy="942" r="8.5" style="fill: var(--md-default-fg-color)"/><text x="102" y="946" font-size="11.5" font-weight="bold" text-anchor="middle" style="fill: var(--md-default-bg-color)">12</text>
+  <circle cx="203" cy="28" r="8.5" style="fill: var(--md-default-fg-color)"/><text x="203" y="32" font-size="11.5" font-weight="bold" text-anchor="middle" style="fill: var(--md-default-bg-color)">1</text>
+  <text x="215" y="32.5" font-size="12" text-anchor="start" font-weight="bold" style="fill: var(--md-default-fg-color)">高圧気中負荷開閉器</text>
+  <text x="271" y="62" font-size="12" text-anchor="start" style="fill: var(--md-default-fg-color)">構内の地絡で</text>
+  <text x="271" y="78" font-size="12" text-anchor="start" style="fill: var(--md-default-fg-color)">自動的に開く</text>
+  <circle cx="203" cy="200" r="8.5" style="fill: var(--md-default-fg-color)"/><text x="203" y="204" font-size="11.5" font-weight="bold" text-anchor="middle" style="fill: var(--md-default-bg-color)">2</text>
+  <text x="215" y="204.5" font-size="12" text-anchor="start" font-weight="bold" style="fill: var(--md-default-fg-color)">電力需給用計器用変成器</text>
+  <text x="271" y="234" font-size="12" text-anchor="start" style="fill: var(--md-default-fg-color)">電力量計用に</text>
+  <text x="271" y="250" font-size="12" text-anchor="start" style="fill: var(--md-default-fg-color)">小さくする</text>
+  <circle cx="203" cy="282" r="8.5" style="fill: var(--md-default-fg-color)"/><text x="203" y="286" font-size="11.5" font-weight="bold" text-anchor="middle" style="fill: var(--md-default-bg-color)">3</text>
+  <text x="215" y="286.5" font-size="12" text-anchor="start" font-weight="bold" style="fill: var(--md-default-fg-color)">断路器</text>
+  <text x="271" y="316" font-size="12" text-anchor="start" style="fill: var(--md-default-fg-color)">点検のとき</text>
+  <text x="271" y="332" font-size="12" text-anchor="start" style="fill: var(--md-default-fg-color)">切り離す</text>
+  <circle cx="203" cy="364" r="8.5" style="fill: var(--md-default-fg-color)"/><text x="203" y="368" font-size="11.5" font-weight="bold" text-anchor="middle" style="fill: var(--md-default-bg-color)">4</text>
+  <text x="215" y="368.5" font-size="12" text-anchor="start" font-weight="bold" style="fill: var(--md-default-fg-color)">避雷器</text>
+  <text x="271" y="398" font-size="12" text-anchor="start" style="fill: var(--md-default-fg-color)">雷の電流を</text>
+  <text x="271" y="414" font-size="12" text-anchor="start" style="fill: var(--md-default-fg-color)">大地へ逃がす</text>
+  <circle cx="203" cy="446" r="8.5" style="fill: var(--md-default-fg-color)"/><text x="203" y="450" font-size="11.5" font-weight="bold" text-anchor="middle" style="fill: var(--md-default-bg-color)">5</text>
+  <text x="215" y="450.5" font-size="12" text-anchor="start" font-weight="bold" style="fill: var(--md-default-fg-color)">計器用変圧器</text>
+  <text x="271" y="480" font-size="12" text-anchor="start" style="fill: var(--md-default-fg-color)">高い電圧を</text>
+  <text x="271" y="496" font-size="12" text-anchor="start" style="fill: var(--md-default-fg-color)">測れる電圧に</text>
+  <circle cx="203" cy="528" r="8.5" style="fill: var(--md-default-fg-color)"/><text x="203" y="532" font-size="11.5" font-weight="bold" text-anchor="middle" style="fill: var(--md-default-bg-color)">6</text>
+  <text x="215" y="532.5" font-size="12" text-anchor="start" font-weight="bold" style="fill: var(--md-default-fg-color)">真空遮断器</text>
+  <text x="271" y="562" font-size="12" text-anchor="start" style="fill: var(--md-default-fg-color)">短絡電流も</text>
+  <text x="271" y="578" font-size="12" text-anchor="start" style="fill: var(--md-default-fg-color)">切れる</text>
+  <circle cx="203" cy="608" r="8.5" style="fill: var(--md-default-fg-color)"/><text x="203" y="612" font-size="11.5" font-weight="bold" text-anchor="middle" style="fill: var(--md-default-bg-color)">7</text>
+  <text x="215" y="612.5" font-size="12" text-anchor="start" font-weight="bold" style="fill: var(--md-default-fg-color)">変流器</text>
+  <text x="271" y="642" font-size="12" text-anchor="start" style="fill: var(--md-default-fg-color)">大きな電流を</text>
+  <text x="271" y="658" font-size="12" text-anchor="start" style="fill: var(--md-default-fg-color)">小さくする</text>
+  <circle cx="203" cy="688" r="8.5" style="fill: var(--md-default-fg-color)"/><text x="203" y="692" font-size="11.5" font-weight="bold" text-anchor="middle" style="fill: var(--md-default-bg-color)">8</text>
+  <text x="215" y="692.5" font-size="12" text-anchor="start" font-weight="bold" style="fill: var(--md-default-fg-color)">過電流継電器</text>
+  <text x="271" y="722" font-size="12" text-anchor="start" style="fill: var(--md-default-fg-color)">電流を見張り</text>
+  <text x="271" y="738" font-size="12" text-anchor="start" style="fill: var(--md-default-fg-color)">VCB へ指令</text>
+  <circle cx="48" cy="992" r="8.5" style="fill: var(--md-default-fg-color)"/><text x="48" y="996" font-size="11.5" font-weight="bold" text-anchor="middle" style="fill: var(--md-default-bg-color)">9</text>
+  <text x="48" y="1080" font-size="12" text-anchor="middle" font-weight="bold" style="fill: var(--md-default-fg-color)">負荷開閉器</text>
+  <text x="48" y="1096" font-size="11.5" text-anchor="middle" style="fill: var(--md-default-fg-color)">PF で短絡保護</text>
+  <circle cx="136" cy="992" r="8.5" style="fill: var(--md-default-fg-color)"/><text x="136" y="996" font-size="11.5" font-weight="bold" text-anchor="middle" style="fill: var(--md-default-bg-color)">10</text>
+  <text x="136" y="1080" font-size="12" text-anchor="middle" font-weight="bold" style="fill: var(--md-default-fg-color)">コンデンサ</text>
+  <text x="136" y="1096" font-size="11.5" text-anchor="middle" style="fill: var(--md-default-fg-color)">力率を改善</text>
+  <circle cx="224" cy="992" r="8.5" style="fill: var(--md-default-fg-color)"/><text x="224" y="996" font-size="11.5" font-weight="bold" text-anchor="middle" style="fill: var(--md-default-bg-color)">11</text>
+  <text x="224" y="1080" font-size="12" text-anchor="middle" font-weight="bold" style="fill: var(--md-default-fg-color)">変圧器</text>
+  <text x="224" y="1096" font-size="11.5" text-anchor="middle" style="fill: var(--md-default-fg-color)">使う電圧へ</text>
+  <circle cx="312" cy="992" r="8.5" style="fill: var(--md-default-fg-color)"/><text x="312" y="996" font-size="11.5" font-weight="bold" text-anchor="middle" style="fill: var(--md-default-bg-color)">12</text>
+  <text x="312" y="1080" font-size="12" text-anchor="middle" font-weight="bold" style="fill: var(--md-default-fg-color)">配線用遮断器</text>
+  <text x="312" y="1096" font-size="11.5" text-anchor="middle" style="fill: var(--md-default-fg-color)">低圧側を保護</text>
+</svg>
+<figcaption>6.6 kV 受電の単線結線図の例（説明用の作図）。赤い破線は、継電器から開閉器・遮断器への引き外し（トリップ）の指令。電圧計・電流計の切換スイッチ、制御電源、機器の台数、接地（避雷器を除く）は省略している。開閉器と遮断器は、開いた状態で描いている。スケッチは形の特徴だけを描いた略図で、実物の形は機種で異なる。</figcaption>
+</figure>
+
+### 開閉器は「接点の印」で見分ける { #setten-no-shirushi }
+
+DS・LBS・VCB は、どれも「斜めの線で描いた接点」です。違いは、上側の接点に付く印です。この印から、**どこまでの電流を切れるか**が分かります。負荷開閉器は、○ の上に横棒が付く描き方もあります。**○ があれば負荷開閉器**、横棒だけなら断路器と読みます。
+
+| 接点の印 | 機器 | 負荷電流 | 短絡電流 |
+|---|---|---|---|
+| 横棒 | 断路器（DS） | 切れない | 切れない |
+| ○ | 負荷開閉器（PAS・LBS） | 切れる | 切れない（LBS＋PF は、PF が受け持つ） |
+| × | 遮断器（VCB・MCCB） | 切れる | 切れる（定格の遮断容量まで） |
+
+!!! danger "断路器で負荷電流を切らない。断路器を開いても、電源側は生きている"
+    VCB を開き、**開いたことを確認してから**断路器を開きます（操作順序の正典は [遮断器・断路器](breaker.md)）。
+    この図では、VCB と断路器を開いても、**断路器の電源側・VCT・高圧ケーブル・PAS は充電されたまま**です。PAS を開いても、PAS の電源側は充電されています。作業の前の検電・短絡接地を含む手順の正典は [停電作業](../05-hozen/outage-work.md) です。
+
+### 機器の一覧 { #kiki-ichiran }
+
+| 番号 | 記号 | 機器名 | 役割 |
+|---|---|---|---|
+| 1 | PAS（○の接点） | 高圧気中負荷開閉器（柱上） | 構内の入口の開閉器。地絡継電装置（GR）付きは、ZCT より負荷側の地絡で自動的に開く |
+| 1 | ZCT（電路を囲む○） | 零相変流器 | 地絡電流（零相電流）を検出して GR に渡す |
+| – | CH（三角） | ケーブルヘッド | 高圧ケーブルの端末 |
+| 2 | VCT（四角の中に VT と CT） | 電力需給用計器用変成器 | 電圧と電流を小さくして、取引用の電力量計（Wh）に渡す |
+| 3 | DS（横棒の接点） | 断路器 | 停電確認後の電路の切り離し（電流の遮断は不可） |
+| 4 | LA（四角の中に矢印） | 避雷器 | 雷サージ・開閉サージを大地へ逃がす。接地の種類と条文は [雷サージ対策](../03-keiso/lightning-surge.md) |
+| 5 | VT（重なった 2 つの○） | 計器用変圧器（旧称 PT） | 高電圧を 110 V 等に変換して計測・保護に使う。**二次側を短絡しない**（過大な電流で焼損する） |
+| 6 | VCB（×の接点） | 真空遮断器 | 高圧回路の開閉と、短絡電流の遮断 |
+| 7 | CT（電路を囲む○） | 変流器 | 大電流を 5 A 等に変換して計測・保護に使う。**通電中に二次側を開路しない**（理由は [保護継電器](relay.md)） |
+| 8 | OCR（四角の中に I ＞） | 過電流継電器 | CT からの電流が整定値を超えると、VCB に引き外しを指令する |
+| 9 | LBS＋PF（○の接点にヒューズ） | 限流ヒューズ付き高圧交流負荷開閉器 | 負荷電流の開閉は LBS、短絡電流の遮断は PF（限流ヒューズ） |
+| 10 | SC（四角の中に平行な 2 本線） | 進相コンデンサ | 力率の改善。直列リアクトル（SR）と組で使う（[力率改善](power-factor.md)） |
+| 11 | 重なった 2 つの○（電路の途中） | 変圧器（T・TR） | 6.6 kV を、使う電圧に下げる |
+| 12 | MCCB（×の接点） | 配線用遮断器 | 低圧回路の過負荷・短絡の保護 |
+
+### 事故のときに、どれが切るか { #jiko-dore-ga-kiru }
+
+図を「検出 → 判断 → 切る」の組で読むと、機器の並びの理由が分かります。
+
+| 事故 | 検出 | 判断 | 切る機器 |
+|---|---|---|---|
+| ZCT より負荷側の、高圧の地絡（短絡を伴わないもの） | ZCT | GR | PAS |
+| CT より下の高圧母線の短絡 | CT | OCR | VCB |
+| 変圧器・コンデンサの回路の、PF より負荷側の高圧の短絡 | PF 自身 | PF 自身 | PF（溶断） |
+| VT の回路の、PF より VT 側の短絡 | VT の PF 自身 | VT の PF 自身 | VT の PF（溶断） |
+| MCCB より下の低圧側の短絡・過負荷 | MCCB 自身 | MCCB 自身 | MCCB |
+
+- 変圧器・コンデンサの回路の短絡では、PF が VCB より先に切れるように選びます。こうすると、停電が事故の回路だけで済みます。停電の範囲を小さくする考え方は [保護協調](coordination.md) にあります。
+- PF は短絡の保護用で、過負荷や小さい過電流は確実には切れません。変圧器の低圧側から MCCB までの短絡も、高圧側の電流が小さくなるため、PF が切れるまで時間がかかることがあります。また、1 相の PF だけが切れると欠相になるため、溶断と連動して LBS を開く方式（ストライカ引き外し）があります。
+- 構内の高圧ケーブルが長いと、構外の地絡でも GR が動作することがあります。このときは、方向を見分ける DGR を使います（[保護継電器](relay.md)）。
+- PAS は短絡電流を切れません。このため、過電流を検出している間は開かず、配電線が停電してから開く方式（SOG 方式）が使われます。
+- **PAS から CT までの主回路の短絡は、構内の OCR と VCB では切れません。** この図の CT は VCB の負荷側にあるので、VCB と CT の間の短絡でも、事故電流が CT を通らず、OCR が動きません。配電線側の遮断器が切るので、**同じ配電線の他の需要家も停電します**。停電中に SOG 方式の PAS が開けば、事故点が切り離され、配電線は送電を再開できます。
+
+!!! tip "他の図面や資料を読むときに迷いやすい言葉"
+    - **断路器と遮断器**: 読みが似ていますが、短絡電流まで切れるのは遮断器だけです。
+    - **計器用変圧器（VT）と計器用変成器**: 計器用変成器は、VT と CT をまとめた呼び名です。VT だけを指す言葉ではありません。
+    - **kV と kW**: 受電電圧の「6.6」の単位は kV です。kW は電力の単位です。
 
 ---
 
@@ -256,8 +724,16 @@ flowchart TD
 - CT と PT の図記号説明が同一（「○に矢印」）になっていた内部矛盾を修正。
 - 構成図・単線結線図記号のその他の行・需要率／不等率／負荷率の定義は照合したがずれ無し。
 
+### 是正の記録（2026-12-27）
+
+- 「単線結線図の主要記号」の表を、記号と外観のスケッチを並べた図と、番号付きの一覧に置き換えました。旧表の記号の説明のうち、VCB「○に V」、TR「○に波線」、SC「□」、LA「→」などは、単線結線図で一般に使われる形と合っていなかったため、図と同じ形の説明に改めました。上の 2026-08-06 の記録にある「単線結線図記号のその他の行は…ずれ無し」は、記号の形については誤りでした。
+- 図とスケッチは本ページ用に描き起こしたもので、他の資料の図や写真は使っていません。
+
 ### 原本未照合（honest-hold）
 
+- **図記号の形**（接点の横棒・○・×、変圧器・リアクトル・コンデンサなど）は、JIS C 0617 の**原本を未照合**です。一般に使われている形で描いています。図面を作るときは、規格の原本と自社の図面標準で確認してください。
+- **PF・ストライカ引き外し・GR の不必要動作の説明**は、電気的な一般知識による定性的な説明で、規格・メーカー資料は未照合です。PF の選定は、メーカーの溶断特性と高圧受電設備規程（JEAC 8011、未照合）で確認してください。
+- **PAS の SOG 方式の動作**（過電流の間は開かず、停電後に開く）は、公開資料の要旨を検索で確認しただけで、メーカーの仕様書は未照合です。実際の動作は、機種の取扱説明書で確認してください。
 - 「500kW＝許可主任技術者、2000kW＝外部委託承認の区分」という運用値は電気事業法本文ではなく施行規則・告示・内規レベルの定めであり、本ページでは原本未照合。閾値の数値を根拠に使う場合は施行規則第52条・第53条等の現行条文を一次照合すること（本文では「選任義務の閾値ではない」という否定の限度でのみ使用しており、これは第43条第1項の逐語照合で裏づく）。
 
 ### 実務慣行（規格・法令の裏付けなし)
@@ -286,6 +762,7 @@ flowchart TD
 ## 関連ページ
 
 - [変圧器](transformer.md) — 受変電の中核機器
+- [遮断器・断路器](breaker.md) — VCB と断路器の操作順序
 - [保護継電器](relay.md) — 受電点の保護方式
 - [法定業務一覧](../09-hoantokei/legal-duties.md) — 自家用電気工作物としての法的義務
 - [高圧カテゴリ](index.md) — より広い高圧知識へ
