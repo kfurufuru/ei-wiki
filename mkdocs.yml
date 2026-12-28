@@ -231,6 +231,7 @@ nav:
       - 仕様書の書き方: 04-sekkei/spec-writing.md
       - 盤設計: 04-sekkei/panel-design.md
       - 電路設計: 04-sekkei/cable-route.md
+      - 低圧屋内配線の工事方法: 04-sekkei/wiring-method.md
       - 負荷計算: 04-sekkei/load-calc.md
       - 幹線サイズと過電流遮断器: 04-sekkei/feeder-breaker-sizing.md
       - 分岐回路の施設: 04-sekkei/branch-circuit-sizing.md

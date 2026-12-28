@@ -235,5 +235,6 @@ e-Gov 法令 API（v2）で現行条文を取得し、本ページの記述と�
 - [工事完了後の受入実務](../03-keiso/koji-kanryo.md) — 完了報告の後の検査・検収
 - [工事の法令手続きガイド](../09-hoantokei/koji-tetsuzuki.md) — 届出・検査の時系列
 - [仕様書の書き方](../04-sekkei/spec-writing.md) — 立会い・提出書類を仕様書で求める
+- [低圧屋内配線の工事方法の選び方](../04-sekkei/wiring-method.md) — 施工図の工事方法が場所と電圧に合うかを確かめる
 - [メーカー選定](../04-sekkei/vendor-selection.md) — 発注先の選び方
 - [作業許可制度（PTW）](../10-safety/ptw.md) — 日々の作業の許可
