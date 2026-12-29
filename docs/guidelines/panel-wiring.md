@@ -308,6 +308,7 @@ last_verified: 2026-09-18
 ## 関連ページ
 
 - [盤設計](../04-sekkei/panel-design.md)
+- [図面の番号の見かた](../04-sekkei/drawing-number-check.md)
 - [制御回路](../02-teiatsu/control-circuit.md)
 - [計装配線](../03-keiso/wiring.md)
 - [作業許可証（PTW）発行手順](work-permit.md)

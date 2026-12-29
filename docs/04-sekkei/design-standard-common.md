@@ -416,6 +416,7 @@ last_verified: 2026-12-05
 - [保安規程の管理](../09-hoantokei/hoan-kisoku.md) — 標準書の上位に置く保安規程
 - [改造・更新設計の注意点](renovation-design.md) — 既設改造への適用と MOC
 - [図面体系](drawing-system.md) — 図面の種類と改訂管理（4章の土台）
+- [図面の番号の見かた](drawing-number-check.md) — 決めた番号が、受け取った図面で守られているかを確かめる
 - [計装基礎](../03-keiso/basics.md) — ISA-5.1 記号の読み方
 - [電気計装工事で押さえるJIS規格](../03-keiso/jis-standards.md) — 図記号・計装記号の規格の位置づけ
 - [防爆](../03-keiso/explosion-proof.md) — 危険場所の区分と防爆構造の選定
