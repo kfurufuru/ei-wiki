@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-04",
+ "checked": "2026-12-29",
  "note": "e-Gov 法令 API v2 の law_revision_id（改正があると変わる）と、docs が使う条アンカー（XML 階層から算出し照合済みの値）。",
  "laws": {
   "409M50000400052": {
@@ -76,8 +76,8 @@
   },
   "407M50000400077": {
    "title": "電気事業法施行規則",
-   "revision_id": "407M50000400077_20260401_507M60000400068",
-   "amendment_enforcement_date": "2026-04-01",
+   "revision_id": "407M50000400077_20261202_508M60000400086",
+   "amendment_enforcement_date": "2026-12-02",
    "pages": [
     "docs/03-keiso/lightning-surge.md",
     "docs/03-koji-kenshu/test-report-review.md",
@@ -213,8 +213,8 @@
   },
   "326AC0000000204": {
    "title": "高圧ガス保安法",
-   "revision_id": "326AC0000000204_20251001_507AC0000000044",
-   "amendment_enforcement_date": "2025-10-01",
+   "revision_id": "326AC0000000204_20261221_504AC0000000074",
+   "amendment_enforcement_date": "2026-12-21",
    "pages": [
     "docs/04-sekkei/investment-flow.md",
     "docs/04-sekkei/standards.md",
@@ -230,8 +230,8 @@
   },
   "323AC1000000186": {
    "title": "消防法",
-   "revision_id": "323AC1000000186_20250601_504AC0000000068",
-   "amendment_enforcement_date": "2025-06-01",
+   "revision_id": "323AC1000000186_20261218_508AC0000000098",
+   "amendment_enforcement_date": "2026-12-18",
    "pages": [
     "docs/03-keiso/explosion-proof.md",
     "docs/03-keiso/level.md",
@@ -246,8 +246,8 @@
   },
   "334CO0000000306": {
    "title": "危険物の規制に関する政令",
-   "revision_id": "334CO0000000306_20260404_508CO0000000115",
-   "amendment_enforcement_date": "2026-04-04",
+   "revision_id": "334CO0000000306_20261221_508CO0000000375",
+   "amendment_enforcement_date": "2026-12-21",
    "pages": [
     "docs/03-keiso/explosion-proof.md",
     "docs/03-keiso/level.md",
@@ -298,8 +298,8 @@
   },
   "325CO0000000338": {
    "title": "建築基準法施行令",
-   "revision_id": "325CO0000000338_20261101_508CO0000000284",
-   "amendment_enforcement_date": "2026-11-01",
+   "revision_id": "325CO0000000338_20261124_508CO0000000355",
+   "amendment_enforcement_date": "2026-11-24",
    "pages": [
     "docs/02-teiatsu/lighting.md",
     "docs/04-sekkei/standards.md",
@@ -368,8 +368,8 @@
   },
   "324AC0000000100": {
    "title": "建設業法",
-   "revision_id": "324AC0000000100_20251212_506AC0000000049",
-   "amendment_enforcement_date": "2025-12-12",
+   "revision_id": "324AC0000000100_20261218_508AC0000000098",
+   "amendment_enforcement_date": "2026-12-18",
    "pages": [
     "docs/03-koji-kenshu/schedule-review.md",
     "docs/03-koji-kenshu/sekou-kanri.md",
