@@ -144,15 +144,15 @@ body:not(:has(.ei-page--procedure)) .ei-bar__list a.is-done { border-color: colo
 /* ---- 6. procedure 型: 番号を大きくし、今の手順を目立たせる ---------------------- */
 .md-typeset .ei-page--procedure .ei-s > ol { margin: 0.6rem 0 1rem; padding: 0; list-style: none; max-width: 46rem; }
 .md-typeset .ei-page--procedure .ei-s > ol > li {
-  position: relative; margin: 0 0 0.45rem; padding: 0.7rem 0.8rem 0.7rem 3.6rem; min-height: 2.9rem; box-sizing: border-box;
+  position: relative; margin: 0 0 0.25rem; padding: 0.4rem 0.8rem 0.4rem 3rem; min-height: 2.35rem; box-sizing: border-box;
   font-size: 0.95rem; border: 1px solid var(--md-default-fg-color--lighter); border-radius: 0.4rem;
 }
 .md-typeset .ei-page--procedure .ei-s > ol:not(.is-ready) > li::before { content: counter(list-item); }
 .md-typeset .ei-page--procedure .ei-s > ol:not(.is-ready) > li::before,
 .md-typeset .ei-page .ei-step {
-  position: absolute; left: 0.5rem; top: 0.25rem; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  position: absolute; left: 0.45rem; top: 0.15rem; width: 1.95rem; height: 1.95rem; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  font-size: 1.15rem; font-weight: 700; color: #fff; background: var(--ei-header-bg); cursor: pointer;
+  font-size: 1rem; font-weight: 700; color: #fff; background: var(--ei-header-bg); cursor: pointer;
 }
 .md-typeset .ei-page--procedure li:has(> .ei-step[aria-pressed="true"]) {
   border-color: var(--ei-fig-ring); box-shadow: inset 0 0 0 2px var(--ei-fig-ring);
