@@ -373,6 +373,7 @@
    "revision_id": "324AC0000000100_20261218_508AC0000000098",
    "amendment_enforcement_date": "2026-12-18",
    "pages": [
+    "docs/03-koji-kenshu/material-receiving.md",
     "docs/03-koji-kenshu/schedule-review.md",
     "docs/03-koji-kenshu/sekou-kanri.md",
     "docs/04-sekkei/quote-review.md",
@@ -432,6 +433,54 @@
    ],
    "anchors": [
     "Mp-At_5"
+   ]
+  },
+  "132AC0000000048": {
+   "title": "商法",
+   "revision_id": "132AC0000000048_20261202_508AC0000000090",
+   "amendment_enforcement_date": "2026-12-02",
+   "pages": [
+    "docs/03-koji-kenshu/material-receiving.md"
+   ],
+   "anchors": [
+    "Mp-Pa_2-Ch_2-At_526",
+    "Mp-Pa_2-Ch_2-At_527",
+    "Mp-Pa_2-Ch_2-At_528",
+    "Mp-Pa_2-Ch_8-Se_2-At_584",
+    "Mp-Pa_2-Ch_8-Se_2-At_585"
+   ]
+  },
+  "336AC0000000234": {
+   "title": "電気用品安全法",
+   "revision_id": "336AC0000000234_20251225_506AC0000000067",
+   "amendment_enforcement_date": "2025-12-25",
+   "pages": [
+    "docs/03-koji-kenshu/material-receiving.md"
+   ],
+   "anchors": [
+    "Mp-Ch_4-At_28"
+   ]
+  },
+  "337CO0000000324": {
+   "title": "電気用品安全法施行令",
+   "revision_id": "337CO0000000324_20251225_506CO0000000374",
+   "amendment_enforcement_date": "2025-12-25",
+   "pages": [
+    "docs/03-koji-kenshu/material-receiving.md"
+   ],
+   "anchors": [
+    "Mp-At_1"
+   ]
+  },
+  "337M50000400084": {
+   "title": "電気用品安全法施行規則",
+   "revision_id": "337M50000400084_20251225_507M60000400006",
+   "amendment_enforcement_date": "2025-12-25",
+   "pages": [
+    "docs/03-koji-kenshu/material-receiving.md"
+   ],
+   "anchors": [
+    "Mp-Ch_3-At_17"
    ]
   }
  }
