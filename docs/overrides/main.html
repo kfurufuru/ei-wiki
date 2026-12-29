@@ -52,7 +52,35 @@
   </nav>
 {% endblock %}
 
+{# page_layout（frontmatter）を書いたページだけの骨組み。ei_bar は scripts/layout_hook.py が作る #}
+{% block hero %}
+{% if page and page.meta and page.meta.ei_bar %}
+  <nav class="ei-bar" aria-label="このページの目次">
+    <details class="ei-bar__pages">
+      <summary>{{ page.title }} ▾</summary>
+      <ul>
+        {% for p in (page.parent.children if page.parent else []) if p.is_page %}
+          <li><a href="{{ p.url | url }}"{% if p == page %} class="is-here"{% endif %}>{{ p.title or p.file.name }}</a></li>
+        {% endfor %}
+      </ul>
+    </details>
+    <ul class="ei-bar__list">
+      {% for h in page.meta.ei_bar %}
+        <li><a href="#{{ h.id }}" title="{{ h.title | e }}">{{ h.label | e }}</a></li>
+      {% endfor %}
+    </ul>
+    <details class="ei-bar__more" hidden><summary>ほか ▾</summary><ul></ul></details>
+    <input type="checkbox" id="ei-portal-toggle" class="ei-bar__toggle">
+    <label class="ei-bar__portal" for="ei-portal-toggle">他のWiki ▾</label>
+    <button type="button" class="ei-bar__focus" hidden>集中</button>
+  </nav>
+  <button type="button" class="ei-focus-end">集中を終える（Esc）</button>
+{% endif %}
+{% endblock %}
+
 {% block content %}
+{% set ei_layout = page and page.meta and page.meta.ei_bar %}
+{% set ei_badges %}
 {# last_verified バッジ: 鮮度判定は javascripts/verified-badge.js が閲覧時の実日付で行う #}
 {# 再検証の間隔は scripts/check_last_verified.py が正（既定 730 日・11-genai は 180 日）。値を変えるときは両方直す #}
 {% if page.meta and page.meta.last_verified and not page.is_homepage %}
@@ -75,7 +103,14 @@
     {% endfor %}
   </div>
 {% endif %}
+{% endset %}
+{% if ei_layout %}
+  {% set ei_meta %}<div class="ei-hero__meta">{{ ei_badges }}{% include "partials/tags.html" %}</div>{% endset %}
+  {{ page.content | replace("<!--ei-meta-->", ei_meta) }}
+{% else %}
+{{ ei_badges }}
 {{ super() }}
+{% endif %}
 {% if page and not page.is_homepage %}
   <details class="ei-chatgpt-prompt" style="margin-top:2.5rem;border:1px solid var(--md-default-fg-color--lightest);border-radius:6px;padding:0.7rem 1rem;background:var(--md-code-bg-color);">
     <summary style="cursor:pointer;font-weight:600;font-size:0.9rem;">🤖 この記事をChatGPTに渡す（プロンプト生成）</summary>
