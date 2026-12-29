@@ -249,6 +249,7 @@ nav:
       - 設計標準書 17章 ケーブル・配線路: 04-sekkei/design-standard-cable.md
       - 設計標準書 18〜20章 OT セキュリティ・設計の進め方・費用: 04-sekkei/design-standard-ot-operation.md
       - メーカー選定: 04-sekkei/vendor-selection.md
+      - 見積書の査定: 04-sekkei/quote-review.md
       - 改造・更新設計の注意点: 04-sekkei/renovation-design.md
     - 保全:
       - 05-hozen/index.md

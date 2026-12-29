@@ -144,6 +144,7 @@ flowchart TD
 
 - [仕様書の書き方](spec-writing.md) — 仕様検討フェーズで使う仕様書テンプレートと必須項目
 - [メーカー選定](vendor-selection.md) — 業者選定・RFQ 評価の具体的な手順
+- [見積書の査定](quote-review.md) — 発注前に工事見積の中身を確かめる手順
 - [規格・法規](standards.md) — 届出に必要な法規制（高圧ガス保安法・電気事業法）の整理
 - [盤設計](panel-design.md) — 基本設計フェーズで必要な盤設計の考え方
 - [改造・更新設計の注意点](renovation-design.md) — 新設ではなく改造・更新で進める場合の注意事項
