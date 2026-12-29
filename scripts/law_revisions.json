@@ -373,7 +373,8 @@
    "pages": [
     "docs/03-koji-kenshu/schedule-review.md",
     "docs/03-koji-kenshu/sekou-kanri.md",
-    "docs/04-sekkei/quote-review.md"
+    "docs/04-sekkei/quote-review.md",
+    "docs/04-sekkei/spec-writing.md"
    ],
    "anchors": [
     "Mp-Ch_2-Se_1-At_3",
@@ -395,7 +396,8 @@
    "amendment_enforcement_date": "2026-04-01",
    "pages": [
     "docs/03-koji-kenshu/sekou-kanri.md",
-    "docs/04-sekkei/quote-review.md"
+    "docs/04-sekkei/quote-review.md",
+    "docs/04-sekkei/spec-writing.md"
    ],
    "anchors": [
     "Mp-At_1_2",
