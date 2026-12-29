@@ -241,4 +241,5 @@ e-Gov 法令 API（v2）で現行条文を取得し、本ページの記述と�
 - [仕様書の書き方](../04-sekkei/spec-writing.md) — 立会い・提出書類を仕様書で求める
 - [低圧屋内配線の工事方法の選び方](../04-sekkei/wiring-method.md) — 施工図の工事方法が場所と電圧に合うかを確かめる
 - [メーカー選定](../04-sekkei/vendor-selection.md) — 発注先の選び方
+- [見積書の査定](../04-sekkei/quote-review.md) — 変更見積の数量・工数・経費の確かめかた
 - [作業許可制度（PTW）](../10-safety/ptw.md) — 日々の作業の許可

@@ -204,6 +204,7 @@ feedback-rules R10（陳腐化する固有名を書かない）に対して、�
 
 - [設備投資フロー](investment-flow.md) — 業者選定・RFQ 発行が含まれる投資フロー全体
 - [仕様書の書き方](spec-writing.md) — RFQ に添付する仕様書の必須項目と Q&A サイクル
+- [見積書の査定](quote-review.md) — 工事見積1件の範囲・数量・工数・単価・経費の確かめかた
 - [規格・法規](standards.md) — 防爆認証・JIS 対応の確認に必要な規格一覧
 - [寿命管理](../05-hozen/lifetime.md) — LCC 計算に必要な部品寿命目安と廃番リスクの考え方
 - [予備品管理](../05-hozen/spare-parts.md) — 選定メーカーに応じた予備品確保の優先度判断
