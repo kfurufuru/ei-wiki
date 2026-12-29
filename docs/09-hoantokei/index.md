@@ -1,6 +1,6 @@
 ---
 title: 電気主任技術者業務
-description: 電気事業法に基づく自家用電気工作物の保安監督業務・法定点検・事故報告・電力会社窓口業務の実務リファレンス
+description: 電気事業法に基づく自家用電気工作物の保安監督業務・定期点検・事故報告・電力会社窓口業務の実務リファレンス
 tags:
   - 法規・保安
 last_verified: 2026-08-06
@@ -18,7 +18,7 @@ audience:
 | 記事 | ファイル | 対象業務 |
 |------|---------|---------|
 | 電気主任技術者の仕事 | [chief-engineer-work.md](chief-engineer-work.md) | 仕事の全体像・場面ごとの分担・選任の形・選任前の確認 |
-| 法定業務一覧 | [legal-duties.md](legal-duties.md) | 電気事業法の義務・法定点検・事故報告 |
+| 法定業務一覧 | [legal-duties.md](legal-duties.md) | 電気事業法の義務・月次/年次点検・事故報告 |
 | 工事の法令手続き | [koji-tetsuzuki.md](koji-tetsuzuki.md) | 工事フェーズ×法令の時系列マップ（逆引きハブ） |
 | 保安規程の管理 | [hoan-kisoku.md](hoan-kisoku.md) | 保安規程の作成・変更届出・実態整合 |
 | 電力会社との窓口 | [denryoku-toiawase.md](denryoku-toiawase.md) | 設備変更連絡・停電申請・受電点確認 |
