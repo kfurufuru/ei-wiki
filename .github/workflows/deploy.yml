@@ -39,6 +39,9 @@ jobs:
       # 設計標準書の節番号の参照・条の参照・章の題の一致（自己検査で検出器の生存を先に確かめる）
       - run: python scripts/check_design_standard_xref.py --self-test
       - run: python scripts/check_design_standard_xref.py
+      # キュービクル 3D 教材の停電・復電の規則を全探索（危険な操作が正解として通らないこと）
+      - run: node scripts/check_cubicle_ops.js --self-test
+      - run: node scripts/check_cubicle_ops.js
       # 漏えい検査（site/ 走査。build 済みの site を対象）
       - run: python scripts/check_public_leak.py --self-test
       - run: python scripts/check_public_leak.py
