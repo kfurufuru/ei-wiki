@@ -138,6 +138,12 @@ V0 : 基準とする公称線間電圧 [V]（200V または 400V）
 
 電動機始動時は通常負荷の 5〜8 倍の電流が流れるため、始動電流での電圧降下も別途確認する（倍率は実務慣行の目安。同じく [電圧降下計算](../04-sekkei/voltage-drop.md) を正典とする）。
 
+下の選定ツールの初期値 4 は、幹線と分岐の合計です。ツールは1区間だけを計算し、幹線と分岐を足しません。幹線だけ、または分岐だけを計算するときは 2 を入れてください。
+
+#### 電技・JIS・内線規程は何 % としているか {#limits-by-rule}
+
+--8<-- "docs/04-sekkei/voltage-drop.md:limits-by-rule"
+
 ---
 
 ## ケーブルサイズ選定ツール
@@ -200,6 +206,7 @@ V0 : 基準とする公称線間電圧 [V]（200V または 400V）
 <div>
 <label style="display:block;font-size:0.82rem;color:#666;margin-bottom:0.2rem">許容電圧降下率 [%]</label>
 <input id="cc_vd_limit" type="number" value="4" min="1" max="10" step="0.5" style="width:100%;padding:0.4rem 0.6rem;border:1px solid #ccc;border-radius:4px;font-size:0.95rem;box-sizing:border-box">
+<a href="#limits-by-rule" style="font-size:0.75rem">1区間だけなら 2。電技・JIS・内線規程の値を見る</a>
 </div>
 
 </div>
