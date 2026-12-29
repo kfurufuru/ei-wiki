@@ -284,6 +284,7 @@ last_verified: 2026-09-18
 
 - [設備投資フロー](investment-flow.md) — 改造案件での稟議・MOC 申請を含む全体フロー
 - [仕様書の書き方](spec-writing.md) — 代替品選定時に必要な仕様書記載の必須項目
+- [図面の番号の見かた](drawing-number-check.md) — 改造図の線番・端子・アドレスが既設と重複しないかの確認
 - [盤設計](panel-design.md) — 既設盤への機器追加時の熱計算・スペース確認手順
 - [規格・法規](standards.md) — 変更工事に関わる届出義務（電気事業法・高圧ガス保安法）
 - [保全体系](../05-hozen/maintenance-system.md) — 改造後の保全計画見直しと重要度再評価

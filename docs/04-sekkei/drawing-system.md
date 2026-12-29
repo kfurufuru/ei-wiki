@@ -130,6 +130,7 @@ flowchart TD
 
 ## 関連ページ
 
+- [図面の番号の見かた](drawing-number-check.md) — 受け取った図面を、線番・機器番号・タグから確かめる
 - [仕様書の書き方](spec-writing.md) — 図面と対で発注仕様を固める
 - [制御回路](../02-teiatsu/control-circuit.md) — 展開接続図の読み方
 - [設計カテゴリ](index.md) — より広い設計知識へ

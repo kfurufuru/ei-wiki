@@ -238,6 +238,7 @@ nav:
       - 短絡電流計算: 04-sekkei/fault-current.md
       - 電圧降下計算: 04-sekkei/voltage-drop.md
       - 図面体系: 04-sekkei/drawing-system.md
+      - 図面の番号の見かた: 04-sekkei/drawing-number-check.md
       - 規格・法規: 04-sekkei/standards.md
       - 電計設計標準書の作り方: 04-sekkei/design-standard.md
       - 設計標準書 1〜4章 共通編: 04-sekkei/design-standard-common.md
