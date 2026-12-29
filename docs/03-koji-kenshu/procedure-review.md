@@ -268,6 +268,7 @@ flowchart TD
 ## 関連記事
 
 - [施工管理（発注者側）](sekou-kanri.md) — 着工前に受け取る書類・立会いポイント・変更管理
+- [工程表の見かた](schedule-review.md) — 止めて待つ点と試験の日数を、工程表の側で確かめる
 - [仕様書の書き方](../04-sekkei/spec-writing.md) — 受け取りたい書類を、発注の時点で仕様書に書く
 - [低圧屋内配線の工事方法の選び方](../04-sekkei/wiring-method.md) — 施工図の工事方法が場所と電圧に合うかを見る
 - [絶縁管理](../05-hozen/insulation-management.md) — 絶縁抵抗の法定値と管理値

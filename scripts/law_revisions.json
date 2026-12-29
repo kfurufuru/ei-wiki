@@ -45,6 +45,7 @@
    "pages": [
     "docs/01-koatsu/juhenden.md",
     "docs/03-keiso/koji-kanryo.md",
+    "docs/03-koji-kenshu/schedule-review.md",
     "docs/04-sekkei/investment-flow.md",
     "docs/04-sekkei/standards.md",
     "docs/04-sekkei/voltage-drop.md",
@@ -361,11 +362,14 @@
    "revision_id": "324AC0000000100_20251212_506AC0000000049",
    "amendment_enforcement_date": "2025-12-12",
    "pages": [
+    "docs/03-koji-kenshu/schedule-review.md",
     "docs/03-koji-kenshu/sekou-kanri.md"
    ],
    "anchors": [
     "Mp-Ch_2-Se_1-At_3",
     "Mp-Ch_3-Se_1-At_19",
+    "Mp-Ch_3-Se_1-At_19_5",
+    "Mp-Ch_3-Se_1-At_20_2",
     "Mp-Ch_3-Se_1-At_22",
     "Mp-Ch_3-Se_2-At_24_8",
     "Mp-Ch_4-At_26",
@@ -384,6 +388,17 @@
     "Mp-At_2",
     "Mp-At_27",
     "Mp-At_7_4"
+   ]
+  },
+  "324M50004000014": {
+   "title": "建設業法施行規則",
+   "revision_id": "324M50004000014_20261001_508M60000800082",
+   "amendment_enforcement_date": "2026-10-01",
+   "pages": [
+    "docs/03-koji-kenshu/schedule-review.md"
+   ],
+   "anchors": [
+    "Mp-At_13_16"
    ]
   }
  }
