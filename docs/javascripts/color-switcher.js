@@ -123,8 +123,22 @@
       popover.appendChild(sw);
     });
 
+    // 上の帯は overflow と mask で中身を切り取る。一覧は最前面（Popover API）に出し、ボタンの下へ置く
+    if (popover.showPopover) { popover.setAttribute('popover', 'manual'); }
+
+    function place() {
+      var t = toggle.getBoundingClientRect();
+      var left = Math.min(t.right, window.innerWidth - 8) - popover.offsetWidth;
+      popover.style.left = Math.max(8, left) + 'px';
+      popover.style.top = (t.bottom + 8) + 'px';
+    }
+
     function openPopover() {
       popover.hidden = false;
+      if (popover.showPopover) { popover.showPopover(); }
+      place();
+      window.addEventListener('scroll', place, true);
+      window.addEventListener('resize', place);
       toggle.setAttribute('aria-expanded', 'true');
       root.classList.add('ei-cs-open');
       document.addEventListener('click', onOutsideClick, true);
@@ -132,7 +146,10 @@
     }
 
     function closePopover() {
+      if (popover.hidePopover && popover.isConnected && popover.matches(':popover-open')) { popover.hidePopover(); }
       popover.hidden = true;
+      window.removeEventListener('scroll', place, true);
+      window.removeEventListener('resize', place);
       toggle.setAttribute('aria-expanded', 'false');
       root.classList.remove('ei-cs-open');
       document.removeEventListener('click', onOutsideClick, true);
@@ -168,7 +185,10 @@
     mount.appendChild(root);
   }
 
-  if (document.readyState === 'loading') {
+  // instant navigation は上の帯を作り直すので、移動のたびに描き直す（二重描画は init 側で防ぐ）
+  if (window.document$ && typeof window.document$.subscribe === 'function') {
+    window.document$.subscribe(init);
+  } else if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {
     init();
