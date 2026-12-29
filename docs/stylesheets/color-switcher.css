@@ -40,9 +40,10 @@
 
 /* ポップオーバー（白カード・影・角丸・ヘッダより上） */
 #ei-theme-switcher .ei-cs-popover {
-  position: absolute;
-  top: calc(100% + 0.4rem);
-  right: 0;
+  position: fixed;   /* 位置は color-switcher.js の place() が決める */
+  inset: auto;
+  margin: 0;
+  border: 0;
   z-index: 100;
   display: grid;
   grid-template-columns: repeat(4, auto);
