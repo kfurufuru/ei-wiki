@@ -1,0 +1,206 @@
+/* ============================================================
+   page-layout.css — frontmatter に page_layout を書いたページだけの見せ方（試作）
+   HTML は scripts/layout_hook.py と overrides/main.html、動きは javascripts/page-layout.js。
+   すべての規則を .ei-page の有無で絞り、書いていないページには効かせない。
+   骨組み（帯・目次バー・扉・危険の注意）は型によらず同じにする。型で変えるのは本文だけ。
+   ============================================================ */
+body:has(.ei-page) {
+  --ei-top: 2.4rem;   /* 上の帯（Material の既定の高さ） */
+  --ei-bar: 2.1rem;   /* 目次バー */
+}
+
+/* ---- 1. 上の帯: 広い画面では、題名・分類・検索を1段にまとめる ---------------- */
+.ei-bar .ei-bar__portal, .ei-bar__toggle { display: none; }
+@media screen and (min-width: 76.25em) {
+  body:has(.ei-page) .md-header { display: flex; align-items: center; height: var(--ei-top); padding: 0 0.8rem; }
+  body:has(.ei-page) .md-header__inner { display: contents; }
+  body:has(.ei-page) .md-header__title { flex: none; width: 8.6rem; margin: 0 0.4rem 0 0; order: 1; font-size: 0.8rem; }
+  body:has(.ei-page) .md-header__title .md-header__topic:first-child { opacity: 1; transform: none; z-index: 0; pointer-events: auto; }
+  body:has(.ei-page) .md-header__title .md-header__topic + .md-header__topic { display: none; }
+  body:has(.ei-page) .md-logo { order: 0; margin: 0; padding: 0.3rem; }
+  body:has(.ei-page) .md-tabs { order: 2; flex: 1 1 0; width: auto; min-width: 0; background: none; }
+  body:has(.ei-page) .md-tabs .md-grid { margin: 0; max-width: none; }
+  body:has(.ei-page) .md-tabs__list { margin: 0; overflow: hidden; }
+  body:has(.ei-page) .md-tabs__item { height: var(--ei-top); padding: 0 0.4rem; }
+  body:has(.ei-page) .md-tabs__link { margin-top: 0; line-height: var(--ei-top); font-size: 0.65rem; opacity: 0.85; }
+  body:has(.ei-page) .md-tabs__item--active .md-tabs__link { opacity: 1; font-weight: 700; box-shadow: inset 0 -3px currentColor; }
+  body:has(.ei-page) [data-md-component="palette"] { order: 3; }
+  body:has(.ei-page) .md-search { order: 4; }
+  body:has(.ei-page) .md-search__inner { width: 7.5rem; }
+  body:has(.ei-page) [data-md-toggle="search"]:checked ~ .md-header .md-search__inner { width: 34.4rem; }
+
+  /* 他の Wiki への帯は、目次バーの「他のWiki」で開く */
+  body:has(.ei-page) [data-md-component="announce"] { display: none; }
+  body:has(#ei-portal-toggle:checked) [data-md-component="announce"] {
+    display: block; position: fixed; z-index: 3; top: calc(var(--ei-top) + var(--ei-bar)); left: 0; right: 0; background: #212121;
+  }
+  .ei-bar .ei-bar__portal { display: flex; }
+  .ei-bar__toggle { display: block; position: absolute; opacity: 0; pointer-events: none; }  /* キーボードで届くように残す */
+  .ei-bar__toggle:focus-visible + .ei-bar__portal { outline: 2px solid var(--md-typeset-a-color); outline-offset: -2px; }
+  body:has(.ei-page) .md-sidebar--primary { display: none; }
+}
+body:has(.ei-page) .md-sidebar--secondary { display: none; }
+body:has(.ei-page) .md-main__inner { margin-top: 0; max-width: none; }
+body:has(.ei-page) .md-content > .md-content__inner { margin: 0 !important; padding: 0 0 1rem; }
+body:has(.ei-page) .md-content__inner::before { display: none; }
+body:has(.ei-page) .md-path { display: none; }
+body:has(.ei-page) .md-top { top: calc(var(--ei-top) + var(--ei-bar) + 0.6rem); }
+
+/* ---- 2. 目次バー -------------------------------------------------------------- */
+.ei-bar {
+  position: sticky; top: var(--ei-top); z-index: 2; height: var(--ei-bar);
+  display: flex; align-items: stretch; gap: 0.2rem; padding: 0 0.8rem;
+  background: var(--md-default-bg-color); color: var(--md-default-fg-color);
+  border-bottom: 1px solid var(--md-default-fg-color--lighter);
+  font-size: 0.66rem; white-space: nowrap;
+}
+.ei-bar ul { list-style: none; margin: 0; padding: 0; }
+.ei-bar a, .ei-bar summary, .ei-bar button, .ei-bar__portal {
+  display: flex; align-items: center; padding: 0 0.5rem; height: 100%; box-sizing: border-box;
+  color: inherit; font: inherit; cursor: pointer; border-bottom: 3px solid transparent;
+}
+.ei-bar summary { list-style: none; }
+.ei-bar summary::-webkit-details-marker { display: none; }
+.ei-bar a:hover, .ei-bar summary:hover, .ei-bar button:hover, .ei-bar__portal:hover { color: var(--md-typeset-a-color); }
+.ei-bar :focus-visible, .ei-focus-end:focus-visible, .ei-page .ei-step:focus-visible { outline: 2px solid var(--md-typeset-a-color); outline-offset: -2px; }
+.ei-bar details { position: relative; flex: none; }
+.ei-bar__pages > summary { font-weight: 700; padding-left: 0; border-right: 1px solid var(--md-default-fg-color--lighter); }
+.ei-bar__list { display: flex; flex: 1 1 0; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.ei-bar__list li { flex: none; }
+.ei-bar [hidden] { display: none; }
+/* 手順のページでは「済んだ」と読まれるので、通り過ぎた節に線を引かない */
+body:not(:has(.ei-page--procedure)) .ei-bar__list a.is-done { border-color: color-mix(in srgb, var(--md-typeset-a-color) 40%, transparent); }
+.ei-bar a[aria-current], .ei-bar__more.is-current > summary { color: var(--md-typeset-a-color); font-weight: 700; border-color: var(--md-typeset-a-color); }
+.ei-bar .ei-bar__focus {
+  align-self: center; height: 1.4rem; padding: 0 0.7rem; background: none;
+  border: 1px solid var(--md-default-fg-color--lighter); border-radius: 0.7rem;
+}
+.ei-bar a.is-here { font-weight: 700; color: var(--md-typeset-a-color); }
+.ei-bar details > ul {
+  position: absolute; top: 100%; left: 0; min-width: 11rem; max-height: calc(100vh - 6rem); overflow: auto;
+  padding: 0.3rem; border-radius: 0 0 0.4rem 0.4rem;
+  background: var(--md-default-bg-color); box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.3);
+}
+.ei-bar__more > ul { left: auto !important; right: 0; }
+.ei-bar details > ul a { min-height: 2.2rem; border: 0; border-radius: 0.2rem; }
+.ei-bar details > ul a[aria-current] { background: color-mix(in srgb, var(--md-typeset-a-color) 14%, transparent); }
+.ei-focus-end { display: none; }
+@media screen and (max-width: 44.9em) {
+  .ei-bar { padding: 0 0.4rem; }
+  .ei-bar__pages > summary { max-width: 42vw; overflow: hidden; }
+  /* 半端に見せず「今の節 ▾」だけにする。JS が無ければ、横に送れる列のまま */
+  .ei-bar__list:has(~ .ei-bar__more:not([hidden])) { visibility: hidden; }
+}
+
+/* ---- 3. 題名の扉 -------------------------------------------------------------- */
+.md-typeset .ei-hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 0.6rem 2.4rem; align-items: center;
+  padding: 1.1rem max(1.6rem, calc((100% - 58rem) / 2));
+  background: linear-gradient(110deg, color-mix(in srgb, var(--ei-header-bg) 40%, #000), var(--ei-header-bg));
+  color: #fff; font-size: 0.82rem; line-height: 1.75;
+}
+.md-typeset .ei-hero h1 { margin: 0.5rem 0 0; font-size: 2.3rem; color: #fff; }
+.md-typeset .ei-hero h2 { margin: 0; padding: 0; border: 0; font-size: 0.72rem; color: rgba(255, 255, 255, 0.8); }
+.md-typeset .ei-hero p { margin: 0.2rem 0 0; }
+.md-typeset .ei-hero a { color: #fff; }
+.md-typeset .ei-hero .headerlink { display: none; }
+.md-typeset .ei-hero hr, .md-typeset .ei-s > hr { display: none; }
+.ei-hero__meta { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
+.md-typeset .ei-hero__meta > * { margin: 0; }
+.md-typeset .ei-hero__meta .md-tag { color: #fff; background: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6); }
+
+/* ---- 4. 本文（全型の土台）: 文章は1行45字ほど、表と図はその外まで使う --------- */
+.md-typeset .ei-s, .md-typeset .ei-chatgpt-prompt { width: min(52rem, 100% - 3.2rem); margin-inline: auto; box-sizing: border-box; }
+.md-typeset .ei-s { font-size: 0.88rem; }
+.md-typeset .ei-s > :is(p, ul, ol, h3, h4) { max-width: 40rem; }
+.md-typeset .ei-s > h2 { margin-top: 1.8rem; }
+.md-typeset .ei-s :is(h2, h3, h4), .md-typeset .ei-hero h2 { scroll-margin-top: calc(var(--ei-top) + var(--ei-bar) + 0.6rem); }
+.md-typeset .ei-s table:not([class]) { font-size: 0.74rem; }
+.md-typeset .ei-s .admonition { font-size: 0.8rem; }
+
+/* ---- 5. figure 型: 図を左に固定し、右の説明だけ動かす -------------------------- */
+.ei-ring rect { fill: color-mix(in srgb, var(--ei-fig-ring) 12%, transparent); stroke: var(--ei-fig-ring); stroke-width: 2.4; }
+:root { --ei-fig-ring: #c25100; }
+[data-md-color-scheme="slate"] { --ei-fig-ring: #ffab40; }
+.md-typeset .ei-s figure[id] { scroll-margin-top: calc(var(--ei-top) + var(--ei-bar) + 0.6rem) !important; }
+@media screen and (min-width: 76.25em) {
+  .md-typeset .ei-split {
+    width: min(74rem, 100%); display: grid; grid-template-columns: 28rem minmax(0, 1fr); column-gap: 1.6rem;
+    padding-right: 1.6rem; font-size: 0.84rem;
+  }
+  .md-typeset .ei-split > * { grid-column: 2; min-width: 0; }
+  .md-typeset .ei-split > figure.ei-fixed {
+    grid-column: 1; grid-row: 1 / span 60; align-self: start;
+    position: sticky; top: calc(var(--ei-top) + var(--ei-bar)); height: calc(100vh - var(--ei-top) - var(--ei-bar));
+    width: auto; max-width: none; margin: 0; overflow-y: auto; box-sizing: border-box; padding: 0.4rem 0.5rem;
+    background: color-mix(in srgb, var(--md-default-bg-color) 94%, var(--md-typeset-a-color));
+    border-right: 1px solid var(--md-default-fg-color--lighter);
+  }
+  .md-typeset .ei-split > figure.ei-fixed svg { width: 100%; max-width: none; height: auto; display: block; }
+  .md-typeset .ei-split tr.ei-hit td { background: color-mix(in srgb, var(--ei-fig-ring) 9%, transparent); }
+  .md-typeset .ei-split tr.ei-hit td:first-child { box-shadow: inset 4px 0 var(--ei-fig-ring); }
+}
+
+/* ---- 6. procedure 型: 番号を大きくし、今の手順を目立たせる ---------------------- */
+.md-typeset .ei-page--procedure .ei-s > ol { margin: 0.6rem 0 1rem; padding: 0; list-style: none; max-width: 46rem; }
+.md-typeset .ei-page--procedure .ei-s > ol > li {
+  position: relative; margin: 0 0 0.25rem; padding: 0.4rem 0.8rem 0.4rem 3rem; min-height: 2.35rem; box-sizing: border-box;
+  font-size: 0.95rem; border: 1px solid var(--md-default-fg-color--lighter); border-radius: 0.4rem;
+}
+.md-typeset .ei-page--procedure .ei-s > ol:not(.is-ready) > li::before { content: counter(list-item); }
+.md-typeset .ei-page--procedure .ei-s > ol:not(.is-ready) > li::before,
+.md-typeset .ei-page .ei-step {
+  position: absolute; left: 0.45rem; top: 0.15rem; width: 1.95rem; height: 1.95rem; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; font-weight: 700; color: #fff; background: var(--ei-header-bg); cursor: pointer;
+}
+.md-typeset .ei-page--procedure li:has(> .ei-step[aria-pressed="true"]) {
+  border-color: var(--ei-fig-ring); box-shadow: inset 0 0 0 2px var(--ei-fig-ring);
+  background: color-mix(in srgb, var(--ei-fig-ring) 12%, transparent);
+}
+.md-typeset .ei-page--procedure li:has(> .ei-step[aria-pressed="true"])::after {
+  content: "今ここ"; position: absolute; right: 0.6rem; top: -0.55rem; padding: 0 0.5rem; border-radius: 0.6rem;
+  font-size: 0.65rem; font-weight: 700; color: #fff; background: #a84300;
+}
+.md-typeset .ei-step-note { margin: 0.6rem 0 0; font-size: 0.7rem; color: var(--md-default-fg-color--light); }
+
+/* ---- 7. 制御室の色（ダーク表示。テーマ色を選んでも、帯と扉はこの色で固定する） ---- */
+@media screen {
+body[data-md-color-scheme="slate"]:has(.ei-page) {
+  --md-default-bg-color: #0b1a19;
+  --md-code-bg-color: #11302d;
+  --ei-header-bg: #0a2e2b;
+  background: #0b1a19;
+}
+body[data-md-color-scheme="slate"]:has(.ei-page) .md-header { background: #030b0a; }
+body[data-md-color-scheme="slate"]:has(.ei-page) .ei-bar { --md-typeset-a-color: #5ff2dc; }
+body[data-md-color-scheme="slate"] .md-typeset .ei-step { background: #14645b; }
+}
+
+/* ---- 8. 集中モード -------------------------------------------------------------- */
+body.ei-focus:has(.ei-page) { --ei-top: 0rem; --ei-bar: 0rem; }
+body.ei-focus:has(.ei-page) :is(.md-header, .md-tabs, .ei-bar, .md-top, [data-md-component="announce"]) { display: none; }
+body.ei-focus:has(.ei-page) .ei-focus-end {
+  display: block; position: fixed; z-index: 4; right: 0.8rem; bottom: 0.8rem; padding: 0.55rem 1rem; border-radius: 1.2rem;
+  font: 700 0.7rem/1.2 inherit; font-size: 0.7rem; color: #fff; background: var(--ei-header-bg); border: 1px solid rgba(255, 255, 255, 0.5); cursor: pointer;
+}
+body.ei-focus .md-typeset .ei-s:not(.ei-split) { font-size: 1rem; line-height: 1.85; }
+body.ei-focus .md-typeset .ei-s:not(.ei-split) > :is(p, ul, ol, h3, h4) { max-width: 45rem; }
+
+/* ---- 9. 狭い画面・印刷 ---------------------------------------------------------- */
+@media screen and (max-width: 59.9375em) {
+  .md-typeset .ei-hero { grid-template-columns: minmax(0, 1fr); padding: 0.9rem 0.8rem; }
+  .md-typeset .ei-hero h1 { font-size: 1.7rem; }
+  .md-typeset .ei-s, .md-typeset .ei-chatgpt-prompt { width: calc(100% - 1.6rem); }
+}
+@media print {
+  .ei-bar, .ei-focus-end, .ei-step-note { display: none !important; }
+  .md-typeset .ei-hero { display: block; color: #000; background: none; padding: 0; }
+  .md-typeset .ei-hero :is(h1, h2, a, .md-tag) { color: #000; }
+  .md-typeset .ei-s { width: auto; }
+  .ei-ring { display: none; }
+  /* 「今ここ」の印は紙に残さない */
+  .md-typeset .ei-page--procedure li:has(> .ei-step[aria-pressed="true"]) { background: none; box-shadow: none; border-color: #999; }
+  .md-typeset .ei-page--procedure li:has(> .ei-step[aria-pressed="true"])::after { display: none; }
+  .md-typeset .ei-page .ei-step { color: #000; background: none; border: 1px solid #000; }
+}

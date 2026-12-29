@@ -136,6 +136,7 @@ extra_css:
   - stylesheets/portal-nav.css
   - stylesheets/color-switcher.css
   - stylesheets/ui-polish.css
+  - stylesheets/page-layout.css
 
 extra_javascript:
   - javascripts/cable-calc.js
@@ -143,6 +144,11 @@ extra_javascript:
   - javascripts/color-switcher.js
   - javascripts/a11y-fixups.js
   - javascripts/table-filter.js
+  - javascripts/page-layout.js
+
+# frontmatter に page_layout を書いたページだけ、本文の見せ方を記事の種類で変える（書き方はファイル冒頭）
+hooks:
+  - scripts/layout_hook.py
 
 extra:
   # OGP メタデータ（ChatGPT・SNS共有用）
