@@ -249,6 +249,7 @@ audience:
 
 ## 関連記事
 
+- [chief-engineer-work.md](chief-engineer-work.md) — 電気主任技術者の仕事（場面ごとの分担・選任の形）
 - [koji-tetsuzuki.md](koji-tetsuzuki.md) — 電気計装工事の法令手続きガイド（工事フェーズ×法令の逆引きハブ）
 - [hoan-kisoku.md](hoan-kisoku.md) — 保安規程の管理
 - [denryoku-toiawase.md](denryoku-toiawase.md) — 電力会社との手続き

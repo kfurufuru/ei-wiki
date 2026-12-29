@@ -17,6 +17,7 @@ audience:
 
 | 記事 | ファイル | 対象業務 |
 |------|---------|---------|
+| 電気主任技術者の仕事 | [chief-engineer-work.md](chief-engineer-work.md) | 仕事の全体像・場面ごとの分担・選任の形・選任前の確認 |
 | 法定業務一覧 | [legal-duties.md](legal-duties.md) | 電気事業法の義務・法定点検・事故報告 |
 | 工事の法令手続き | [koji-tetsuzuki.md](koji-tetsuzuki.md) | 工事フェーズ×法令の時系列マップ（逆引きハブ） |
 | 保安規程の管理 | [hoan-kisoku.md](hoan-kisoku.md) | 保安規程の作成・変更届出・実態整合 |
@@ -25,6 +26,7 @@ audience:
 
 ## このセクションの使い方
 
+- **主任技術者の仕事の全体像を知りたい・選任される予定がある** → [chief-engineer-work.md](chief-engineer-work.md) で場面ごとの分担と選任前の確認項目を見る
 - **工事をやることになった** → [koji-tetsuzuki.md](koji-tetsuzuki.md) で工事フェーズ別の法令手続きを俯瞰
 - **何を届け出ればいいか分からない** → [legal-duties.md](legal-duties.md) で工事計画届出の要否を確認
 - **保安規程を変更したい** → [hoan-kisoku.md](hoan-kisoku.md) の変更届出区分を確認

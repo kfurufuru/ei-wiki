@@ -295,6 +295,7 @@ nav:
       - 制御セキュリティのガイドラインと体制: 10-safety/ot-security-guideline.md
     - 主任技術者業務:
       - 09-hoantokei/index.md
+      - 電気主任技術者の仕事: 09-hoantokei/chief-engineer-work.md
       - 法定業務一覧: 09-hoantokei/legal-duties.md
       - 工事の法令手続き: 09-hoantokei/koji-tetsuzuki.md
       - 保安規程の管理: 09-hoantokei/hoan-kisoku.md
