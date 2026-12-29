@@ -165,6 +165,7 @@ flowchart TD
 
 ## 関連ページ
 
+- [工程表の見かた](../03-koji-kenshu/schedule-review.md) — 停電の時間割に、引き返す時刻を入れる
 - [他部門調整ノウハウ](coordination.md) — 停電承認取得・製造課への影響説明・事前連絡のタイムライン
 - [定期点検](periodic-inspection.md) — 停電作業中に実施する年次点検項目と記録方法
 - [絶縁管理](insulation-management.md) — 停電後に実施するケーブル・電動機の絶縁抵抗測定
