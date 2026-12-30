@@ -71,6 +71,7 @@ body:has(.ei-page) .md-top { top: calc(var(--ei-top) + var(--ei-bar) + 0.6rem); 
 .ei-bar__pages > summary { font-weight: 700; padding-left: 0; border-right: 1px solid var(--md-default-fg-color--lighter); }
 .ei-bar__list { display: flex; flex: 1 1 0; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .ei-bar__list li { flex: none; }
+.ei-bar .ei-bar__list a { display: block; max-width: 11rem; line-height: calc(var(--ei-bar) - 3px); overflow: hidden; text-overflow: ellipsis; }
 .ei-bar [hidden] { display: none; }
 /* 手順のページでは「済んだ」と読まれるので、通り過ぎた節に線を引かない */
 body:not(:has(.ei-page--procedure)) .ei-bar__list a.is-done { border-color: color-mix(in srgb, var(--md-typeset-a-color) 40%, transparent); }
@@ -91,6 +92,7 @@ body:not(:has(.ei-page--procedure)) .ei-bar__list a.is-done { border-color: colo
 /* 目次 ▾: 大きな見出しと小見出しの一覧。広い画面では2列にして、送らずに見渡せるようにする */
 .ei-bar__menu { left: auto; right: 0; width: min(36rem, 100vw - 1.6rem); box-sizing: border-box; }
 .ei-bar__menu > ul { columns: 2; column-gap: 0.6rem; }
+.ei-bar li:not(.ei-bar__group) + .ei-bar__group { border-top: 1px solid var(--md-default-fg-color--lighter); }
 .ei-bar .ei-bar__menu > ul a { height: auto; min-height: 1.5rem; padding-block: 0.15rem; white-space: normal; line-height: 1.4; }
 .ei-bar .ei-bar__menu > ul > li { break-inside: avoid; }
 .ei-bar .ei-bar__menu > ul > li > a { font-weight: 700; }
@@ -133,7 +135,7 @@ body:not(:has(.ei-page--procedure)) .ei-bar__list a.is-done { border-color: colo
 .md-typeset .ei-s > h2 { margin-top: 1.8rem; }
 .md-typeset .ei-s :is(h2, h3, h4), .md-typeset .ei-hero h2 { scroll-margin-top: calc(var(--ei-top) + var(--ei-bar) + 0.6rem); }
 .md-typeset .ei-s table:not([class]) { font-size: 0.74rem; }
-.md-typeset .ei-s .admonition { font-size: 0.8rem; }
+.md-typeset .ei-s .admonition, .md-typeset .ei-s pre { font-size: 0.8rem; }
 
 /* ---- 5. figure 型: 図を左に固定し、右の説明だけ動かす -------------------------- */
 .ei-ring rect { fill: color-mix(in srgb, var(--ei-fig-ring) 12%, transparent); stroke: var(--ei-fig-ring); stroke-width: 2.4; }
@@ -207,7 +209,9 @@ body.ei-focus .md-typeset .ei-s:not(.ei-split) > :is(p, ul, ol, h3, h4) { max-wi
 /* ---- 9. 狭い画面・印刷 ---------------------------------------------------------- */
 @media screen and (max-width: 59.9375em) {
   .md-typeset .ei-hero { grid-template-columns: minmax(0, 1fr); padding: 0.9rem 0.8rem; }
-  .md-typeset .ei-hero--title { padding-inline: 0.8rem; }
+  .md-typeset .ei-hero--title { padding: 0.6rem 0.8rem; }
+  .md-typeset .ei-hero--title + .ei-s > :first-child { margin-top: 1rem; }
+  .md-typeset .ei-s { font-size: 0.8rem; }
   .md-typeset .ei-hero h1 { font-size: 1.7rem; }
   .md-typeset .ei-s, .md-typeset .ei-chatgpt-prompt { width: calc(100% - 1.6rem); }
 }

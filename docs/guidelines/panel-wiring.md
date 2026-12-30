@@ -7,7 +7,6 @@ tags:
   - 手順書
 audience: [電気担当, 保全担当]
 last_verified: 2026-09-18
-page_layout: procedure
 ---
 
 # 盤内配線作業要領

@@ -7,7 +7,6 @@ tags:
   - チェックリスト
 audience: [電気担当, 保全担当]
 last_verified: 2026-10-22
-page_layout: procedure
 ---
 
 # 接地抵抗測定手順
