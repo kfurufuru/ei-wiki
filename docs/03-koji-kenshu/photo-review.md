@@ -290,6 +290,7 @@ last_verified: 2026-12-29
 
 - [施工管理（発注者側）](sekou-kanri.md) — 立会いポイントと、止めて待つ点
 - [施工要領書・試験要領書の見かた](procedure-review.md) — 記録の様式を、着工前に決める
+- [工事中の現場の見回りかた](site-patrol.md) — 見つけた所を、直す前と後で撮る
 - [試験成績書の見かた](test-report-review.md) — 写真で分からないことを、測定値で確かめる
 - [工事完了後の受入実務](../03-keiso/koji-kanryo.md) — 完成図書の回収
 - [低圧屋内配線の工事方法の選び方](../04-sekkei/wiring-method.md) — 隠ぺい場所の見分けかた
