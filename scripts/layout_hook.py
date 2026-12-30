@@ -98,6 +98,8 @@ def on_page_content(html, page, config, files):
         title = _plain(re.sub(r'<a class="headerlink".*?</a>', "", m.group(2), flags=re.S))
         sub = [{"id": i, "title": _plain(re.sub(r'<a class="headerlink".*?</a>', "", t, flags=re.S))}
                for i, t in re.findall(r'<h3\b[^>]*?\bid="([^"]+)"[^>]*>(.*?)</h3>', s, re.S)]
+        if title.startswith("根拠"):
+            sub = []  # 照合や是正の記録は、学ぶときに選ばないので目次に出さない（本文には残る）
         bar.append({"id": m.group(1), "title": title, "label": labels.pop(title, title), "sub": sub})
     if labels:
         _fail(page, f"page_layout_labels に、本文に無い見出しがある: {list(labels)}")
