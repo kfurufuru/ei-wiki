@@ -27,7 +27,7 @@ met:{n:'V・A',j:'電圧計・電流計',e:'Volt / Ammeter',v:'lv',r:'低圧側�
 earth:{n:'接地',j:'接地線・接地端子',e:'Earthing',v:'t3',r:'漏電や混触のとき、金属箱や低圧側の電位が上がるのを抑えます。避雷器の電流の逃げ道にもなります。',l:'緑色の線と、盤の底の銅の棒（接地端子）です。',t:'高圧機器の金属箱は A 種、変圧器の低圧側は B 種です。目的が違うので混ぜて覚えないでください。'}};
 const V={all:{n:'全体',t:[-.75,1.75,0],w:8.7,h:4.6,az:.16,el:.16},pole:{n:'電柱の引込み',t:[-4.6,2.55,0],w:2.6,h:5.5,az:.2,el:.08},in:{n:'引込み・計量',t:[-2.75,1.15,0],w:1.35,h:2.5,az:.18,el:.1},rx:{n:'受電盤',t:[-1.75,1.15,0],w:1.5,h:2.5,az:.18,el:.1},sc:{n:'コンデンサ盤',t:[-.7,1.15,0],w:1.4,h:2.5,az:.2,el:.12},t3:{n:'三相変圧器',t:[.45,1.15,0],w:1.6,h:2.5,az:.2,el:.14},t1:{n:'単相変圧器',t:[1.65,1.15,0],w:1.5,h:2.5,az:.2,el:.14},lv:{n:'低圧配電盤',t:[2.7,1.15,0],w:1.4,h:2.5,az:-.15,el:.1}};
 /* ---------- 状態 ---------- */
-let S,mode='look',view='all',sel=null,note=null,fq=0,fdone=null,qz=null,doorsOpen=true,G=null;
+let S,mode='look',view='all',sel=null,note=null,fq=0,fdone=null,qz=null,doorsOpen=true,G=null,F2=null,lost=0,sp=null,spT=0;
 const G_l={};
 const fresh=()=>({grid:1,pas:1,ds:1,vcb:1,lbs:1,pc3:1,pc1:1,m3:1,m1:1,test:0,dis:0,gnd:0,lock:0,re:0,done:0,qc:1,qs:1});S=fresh();
 const live=()=>{const a=S.grid,b=a&&S.pas,c=b&&S.ds,d=c&&S.vcb,e=d&&S.pc3,f=d&&S.pc1;return{src:a,cab:b,ds2:c,bus:d,scl:d&&S.lbs,h3:e,h1:f,l3:e,l1:f,o3:e&&S.m3,o1:f&&S.m1}};
@@ -37,30 +37,35 @@ const DN={pas:'cab',ds:'ds2',vcb:'bus',lbs:'scl',pc3:'h3',pc1:'h1',m3:'o3',m1:'o
 const SW={pas:[90,30],ds:[90,152],vcb:[90,262],lbs:[62,378],pc3:[190,378],pc1:[312,378],m3:[190,490],m1:[312,490]};
 const sw=(k,m)=>{const[x,y]=SW[k];return`<path class="s" data-sw="${k}"/>`+(m=='o'?`<circle class="k" cx="${x}" cy="${y-1}" r="4"/>`:m=='x'?`<path class="k" d="M${x-5} ${y-5}l10 10m0-10l-10 10"/>`:m=='-'?`<path class="k" d="M${x-7} ${y}h14"/>`:'')+(k=='lbs'||k=='pc3'||k=='pc1'?`<rect class="k" data-fz="${k}" x="${x-4}" y="${y+7}" width="8" height="14"/>`:'')};
 const L=(s,d)=>`<path class="s" data-s="${s}" d="${d}"/>`,T=(x,y,t,a='start')=>`<text x="${x}" y="${y}" text-anchor="${a}">${t}</text>`,
-B=(id,x,y,w,h,inn)=>`<g data-id="${id}" tabindex="0" role="button" aria-label="${D[id].n} ${D[id].j}"><rect class="hl" x="${x}" y="${y}" width="${w}" height="${h}" rx="5"/>${inn}</g>`;
-$('#sld').innerHTML=`<svg viewBox="0 0 400 570" role="group" aria-label="単線結線図">
+BX={},B=(id,x,y,w,h,inn)=>(BX[id]=[x,y,w,h],`<g data-id="${id}" tabindex="0" role="button" aria-label="${D[id].n} ${D[id].j}"><rect class="hl" x="${x}" y="${y}" width="${w}" height="${h}" rx="5"/>${inn}</g>`);
+$('#sld').innerHTML=`<svg viewBox="0 0 400 570" role="group" aria-label="単線結線図"><rect id="zone" rx="8"/>
 ${L('src','M90 6V30')}${L('cab','M90 56V152')}${L('ds2','M90 178V262M90 198H34V212M90 222H150')}${L('bus','M90 288V356M36 356H336M62 356V378M190 356V378M312 356V378')}
 ${L('scl','M62 404V420M62 442V464')}${L('h3','M190 404V420')}${L('h1','M312 404V420')}${L('l3','M190 456V490')}${L('l1','M312 456V490')}${L('o3','M190 516V540l-5-7m5 7l5-7')}${L('o1','M312 516V540l-5-7m5 7l5-7')}
+<g id="flow">${Object.entries({src:'M90 6V30',cab:'M90 56V152',ds2:'M90 178V262',bus:'M90 288V356H62V378M90 356H190V378M190 356H312V378',scl:'M62 404V420M62 442V464',h3:'M190 404V420',h1:'M312 404V420',l3:'M190 456V490',l1:'M312 456V490',o3:'M190 516V540',o1:'M312 516V540'}).map(([k,d])=>`<path data-fl="${k}" d="${d}"/>`).join('')}</g>
 ${B('pas',66,20,200,32,sw('pas','o')+`<circle class="k" cx="90" cy="65" r="7"/>`+T(106,44,'PAS（ZCT・ZPD 内蔵）'))}
 ${B('dgr',208,52,60,26,`<path class="det" d="M97 65H212"/><path class="cmd" d="M250 55V24H97"/><path class="det" d="M104 20l-7 4l7 4"/><rect class="k" x="212" y="55" width="48" height="20"/>`+T(236,70,'DGR','middle'))}
 ${B('cable',36,76,48,24,T(80,92,'CVT','end'))}${B('ch',76,78,62,20,`<path class="k" d="M83 84h14l-7 10z"/>`+T(106,95,'CH'))}
-${B('vct',66,106,84,32,`<rect class="k" x="76" y="110" width="28" height="24"/>`+T(112,127,'VCT'))}${B('whm',168,108,62,28,`<path class="k" d="M150 122H174"/><rect class="k" x="174" y="112" width="48" height="20"/>`+T(198,127,'WHM','middle'))}
+${B('vct',66,106,84,32,`<rect class="k" x="76" y="110" width="28" height="24"/>`+T(112,127,'VCT'))}${B('whm',168,108,62,28,`<path class="k ex" d="M104 122H150"/><path class="k" d="M150 122H174"/><rect class="k" x="174" y="112" width="48" height="20"/>`+T(198,127,'WHM','middle'))}
 ${B('ds',66,146,66,36,sw('ds','-')+T(106,170,'DS'))}
 ${B('la',2,206,56,62,`<rect class="k" x="26" y="212" width="16" height="26"/><path class="k" d="M34 216v14m-4-5l4 6l4-6M34 238v8M25 246h18m-15 4h12m-9 4h6"/>`+T(22,232,'LA','end'))}
 ${B('vt',144,208,64,28,`<circle class="k" cx="157" cy="222" r="7"/><circle class="k" cx="167" cy="222" r="7"/>`+T(180,227,'VT'))}
 ${B('vcb',66,254,74,38,sw('vcb','x')+T(106,282,'VCB'))}
-${B('ct',66,308,58,36,`<circle class="k" cx="90" cy="322" r="8"/>`+T(103,341,'CT'))}${B('ocr',156,306,66,32,`<path class="det" d="M98 322H164"/><path class="cmd" d="M188 312V276H142"/><path class="det" d="M149 272l-7 4l7 4"/><rect class="k" x="164" y="312" width="48" height="20"/>`+T(188,327,'OCR','middle'))}
+${B('ct',66,308,58,36,`<circle class="k" cx="90" cy="322" r="8"/>`+T(103,341,'CT'))}${B('ocr',156,306,66,32,`<path class="det" d="M98 322H164"/><path class="cmd" d="M188 312V276H142"/><path class="cmd ex" d="M142 276H98"/><path class="det" d="M149 272l-7 4l7 4"/><rect class="k" x="164" y="312" width="48" height="20"/>`+T(188,327,'OCR','middle'))}
 ${B('bus',338,346,58,20,T(342,361,'母線'))}
 ${B('lbs',40,370,82,44,sw('lbs','o')+T(74,394,'LBS')+T(74,409,'＋PF'))}
 ${B('sr',18,416,64,28,`<path class="k" d="M62 420a6 5.5 0 0 1 0 11a6 5.5 0 0 1 0 11"/>`+T(42,436,'SR','end'))}${B('sc',18,458,64,34,`<path class="k" d="M50 464h24M50 471h24M62 471v8M53 479h18m-15 4h12"/>`+T(42,476,'SC','end'))}
 ${B('pc3',166,370,62,38,sw('pc3','')+T(204,398,'PC'))}${B('pc1',288,370,62,38,sw('pc1','')+T(326,398,'PC'))}
 ${B('t3',172,416,86,44,`<circle class="k" cx="190" cy="431" r="11"/><circle class="k" cx="190" cy="445" r="11"/>`+T(206,443,'三相 T'))}${B('t1',294,416,86,44,`<circle class="k" cx="312" cy="431" r="11"/><circle class="k" cx="312" cy="445" r="11"/>`+T(328,443,'単相 T'))}
 ${B('mccb',166,480,166,42,sw('m3','x')+sw('m1','x')+T(248,508,'MCCB','middle'))}
-<g id="sldgnd" style="display:none"><path class="g" d="M90 143H44v7M34 150h20m-16 5h12m-8 5h4"/>${T(44,176,'短絡接地','middle')}</g>${T(190,560,'動力 200 V','middle')}${T(318,560,'電灯 100/200 V','middle')}</svg>`;
+<g id="sldgnd" style="display:none"><path class="g" d="M90 143H44v7M34 150h20m-16 5h12m-8 5h4"/>${T(44,176,'短絡接地','middle')}</g>${T(190,560,'動力 200 V','middle')}${T(318,560,'電灯 100/200 V','middle')}<g id="mk"></g></svg>`;
 function drawSld(){const l=live(),c=chg();document.querySelectorAll('#sld [data-s]').forEach(p=>{p.classList.toggle('live',!!l[p.dataset.s]);p.classList.toggle('chg',!!c[p.dataset.s])});$('#sldgnd').style.display=S.gnd?'':'none';$('#kchg').hidden=mode!='op';
 document.querySelectorAll('#sld [data-sw]').forEach(p=>{const k=p.dataset.sw,[x,y]=SW[k];p.setAttribute('d',S[k]?`M${x} ${y}V${y+26}`:`M${x} ${y+26}L${x-14} ${y+5}`);p.classList.toggle('live',!!l[DN[k]]);p.classList.toggle('chg',!!c[DN[k]])});
 document.querySelectorAll('#sld [data-fz]').forEach(r=>{const[x,y]=SW[r.dataset.fz];r.setAttribute('transform',S[r.dataset.fz]?'':`rotate(-34 ${x} ${y+26})`)});
-document.querySelectorAll('#sld [data-id]').forEach(g=>g.classList.toggle('on',g.dataset.id===sel))}
+document.querySelectorAll('#sld [data-id]').forEach(g=>g.classList.toggle('on',g.dataset.id===sel));
+const ask=asking();
+ $('#sld svg').classList.toggle('ask',ask);
+ document.querySelectorAll('#sld g[data-id]').forEach((g,i)=>g.setAttribute('aria-label',ask&&g.dataset.id!=sel?`記号 ${i+1}`:`${D[g.dataset.id].n} ${D[g.dataset.id].j}`));
+if(F2)flat2()}
 /* ---------- 操作 ---------- */
 const NG='ng',OK='ok';
 const OPS={
@@ -85,15 +90,15 @@ const F=[
 const P=$('#panel');
 function dev(id){const d=D[id];return`<h2>${d.n}　${d.j}</h2><div class="en">${d.e}</div><p>${d.r}</p><dl><dt>見分け方</dt><dd>${d.l}</dd></dl><div class="trap"><b>つまずきやすい点</b><br>${d.t}</div>`}
 function panel(){
- if(mode=='look'){P.innerHTML=sel?dev(sel):`<h2>左から右へ、電気の順に並びます</h2><p>電柱で受け、<b>計る → 守る → 分ける → 下げる → 配る</b>の順に進みます。機器をタップするか、上のボタンで盤を選んでください。3D はドラッグで回ります。</p>`;return}
+ if(mode=='look'){P.innerHTML=sel?dev(sel):`<h2>${F2?'上から下へ':'左から右へ'}、電気の順に並びます</h2><p>電柱で受け、<b>計る → 守る → 分ける → 下げる → 配る</b>の順に進みます。機器をタップするか、上のボタンで盤を選んでください。${F2?'':'3D はドラッグで回ります。'}</p>`;return}
  if(mode=='op'){P.innerHTML=`<h2>順番を考えて操作する</h2><p>${S.gnd?'次は復電です。作業が終わったら、何から始めますか？':S.m3?'受電点を停電させ、短絡接地を付けるところまで進めてください。':'次の一手を選んでください。赤い線が、まだ生きている所です。黄色と灰色の線にも、作業する場所の検電・放電・短絡接地が済むまで触りません。'}</p>${note?`<div class="say ${note[0]}"><b>${note[1]}</b><br>${note[2]}</div>`:'<div class="say">間違えても大丈夫です。なぜ危ないかが出ます。</div>'}<div class="btns">${['test','vcb','pas','gnd','mccb','lock','dis','ds'].map(k=>`<button data-op="${k}">${OPS[k].n()}</button>`).join('')}<button data-op="reset">最初に戻す</button></div>`;return}
- if(mode=='fault'){const f=F[fq];P.innerHTML=`<h2>${f.q}</h2><p class="en">${fq+1} / ${F.length} 問。故障点は 3D の赤い球です。</p>${fdone?`<div class="say ${fdone==f.a?OK:NG}"><b>${fdone==f.a?'正解':'正解は「'+CH[f.a]+'」'}</b><br>${f.x}<br><span class="en">${f.c}</span></div><button data-nx="1">${fq<F.length-1?'次の事故へ':'最初の事故へ'}</button>`:''}<div class="btns">${Object.keys(CH).map(k=>`<button data-an="${k}" ${fdone?'disabled':''} class="${fdone?(k==f.a?'good':k==fdone?'bad':''):''}">${CH[k]}</button>`).join('')}</div>`;return}
+ if(mode=='fault'){const f=F[fq];P.innerHTML=`<h2>${f.q}</h2><p class="en">${fq+1} / ${F.length} 問。故障点は${F2?'図の「！」の印':' 3D の赤い球'}です。</p>${fdone?`<div class="say ${fdone==f.a?OK:NG}"><b>${fdone==f.a?'正解':'正解は「'+CH[f.a]+'」'}</b><br>${f.x}<br><span class="en">${f.c}</span></div><button data-nx="1">${fq<F.length-1?'次の事故へ':'最初の事故へ'}</button>`:''}<div class="btns">${Object.keys(CH).map(k=>`<button data-an="${k}" ${fdone?'disabled':''} class="${fdone?(k==f.a?'good':k==fdone?'bad':''):''}">${CH[k]}</button>`).join('')}</div>`;return}
  if(qz.i>=qz.o.length){P.innerHTML=`<h2>${qz.o.length} 問中 ${qz.ok} 問、1回で正解</h2>${qz.miss.length?`<p>見直す機器を押すと、場所と説明が出ます。</p><div class="btns">${qz.miss.map(k=>`<button data-go="${k}">${D[k].n}　${D[k].j}</button>`).join('')}</div>`:'<p>全部、役割から場所を言えました。次は「事故でどれが開く」へ進みます。</p>'}<button data-qz="1">もう一度</button>`;return}
- const d=D[qz.o[qz.i]];P.innerHTML=`<h2 style="font-size:19px">${d.r}</h2><p class="en">${qz.i+1} / ${qz.o.length} 問。この役目の機器を、3D の中でタップしてください。</p>${qz.msg?`<div class="say ${qz.msg[0]}"><b>${qz.msg[1]}</b><br>${qz.msg[2]}</div>`:''}${qz.done?'<button data-qn="1">次へ</button>':'<button data-qh="1">答えを見る</button>'}`;
+ const d=D[qz.o[qz.i]];P.innerHTML=`<h2 style="font-size:19px">${d.r}</h2><p class="en">${qz.i+1} / ${qz.o.length} 問。この役目の機器を、${F2?'図の中でタップしてください。名前は隠してあります。図記号と、つながり方から探します。<span class="nar">図は上下に動かせます。</span>':'3D の中でタップしてください。'}</p>${qz.msg?`<div class="say ${qz.msg[0]}"><b>${qz.msg[1]}</b><br>${qz.msg[2]}</div>`:''}${qz.done?'<button data-qn="1">次へ</button>':'<button data-qh="1">答えを見る</button>'}`;
 }
 function newQuiz(){const a=['vct','ds','vcb','la','ct','vt','lbs','sr','sc','pc3','t1','mccb','pas','ocr'];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}qz={o:a.slice(0,8),i:0,ok:0,miss:[],tried:0,done:0,msg:null}}
 const asking=()=>mode=='quiz'&&qz.i<qz.o.length;
-function all(){panel();drawSld();document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m==mode));document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==view));$('#sldbox').hidden=asking();$('#door').textContent=doorsOpen?'扉を閉める':'扉を開ける';G&&G.sync()}
+function all(){panel();drawSld();document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m==mode));document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==view));$('#sldbox').hidden=asking()||!!F2;$('#door').textContent=doorsOpen?'扉を閉める':'扉を開ける';G&&G.sync();aim()}
 function go(v){view=v;G&&G.look(V[v])}
 function pick(id){
  if(asking()){if(qz.done)return;const w=qz.o[qz.i];if(id==w||(w=='pc3'&&id=='pc1')){qz.done=1;if(!qz.tried)qz.ok++;sel=w;qz.msg=[OK,`正解：${D[w].n}（${D[w].j}）`,D[w].l]}else{if(!qz.tried)qz.miss.push(w);qz.tried=1;qz.msg=[NG,`それは ${D[id].n}（${D[id].j}）`,D[id].r]}all();return}
@@ -102,10 +107,10 @@ function pick(id){
 function setMode(m){mode=m;S=fresh();sel=null;note=null;fdone=null;if(m=='quiz')newQuiz();if(m=='fault'){fq=0;go(F[0].v)}else go('all');all()}
 $('#views').innerHTML=Object.entries(V).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('');
 $('#tabs').onclick=e=>{const b=e.target.closest('button');b&&setMode(b.dataset.m)};
-$('#views').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(mode=='look')sel=null;go(b.dataset.v);all()};
+$('#views').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(mode=='look')sel=null;go(b.dataset.v);all();aim(1)};
 P.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.op=='reset'){S=fresh();note=null;sel=null}
- else if(d.op){note=OPS[d.op].f();sel=D[d.op]?d.op:null;go({mccb:'lv',vcb:'rx',ds:'rx',pas:'pole',test:'rx',dis:'sc',gnd:'rx',lock:'pole'}[d.op]);G&&G.spark(/^(アーク|三相短絡)/.test(note[1])?d.op:null)}
+ else if(d.op){note=OPS[d.op].f();sel=D[d.op]?d.op:null;go({mccb:'lv',vcb:'rx',ds:'rx',pas:'pole',test:'rx',dis:'sc',gnd:'rx',lock:'pole'}[d.op]);const k=/^(アーク|三相短絡)/.test(note[1])?d.op:null;G&&!F2&&G.spark(k);clearTimeout(spT);sp=k;if(k)spT=setTimeout(()=>{sp=null;F2&&flat2()},1600)}
  else if(d.an){fdone=d.an;Object.assign(S,F[fq].set);sel=F[fq].s}
  else if(d.nx){fq=(fq+1)%F.length;fdone=null;sel=null;S=fresh();go(F[fq].v)}
  else if(d.qn){qz.i++;qz.done=qz.tried=0;qz.msg=null;sel=null}
@@ -116,10 +121,35 @@ P.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
 $('#sld').onclick=e=>{const g=e.target.closest('[data-id]');g&&pick(g.dataset.id)};
 $('#sld').onkeydown=e=>{const g=e.target.closest('[data-id]');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();pick(g.dataset.id)}};
 $('#door').onclick=()=>{doorsOpen=!doorsOpen;all()};
+/* ---------- 2D の系統図: 3D を出せない時は自動で、出せる時は釦で切り替わる ----------
+   単線結線図（#sld）を 3D の場所へ移し、故障点・火花・禁止札・流れの向きを足して使う。状態 S・問題・採点は 3D と同じ物 */
+const FP=[[190,530],[62,412],[126,356],[90,78],[30,12],[90,122]];
+const zone=v=>{const b=Object.keys(BX).filter(k=>k!='bus'&&D[k].v==v).map(k=>BX[k]);if(!b.length)return null;const x=Math.min(...b.map(r=>r[0])),y=Math.min(...b.map(r=>r[1]));return[x,y,Math.max(...b.map(r=>r[0]+r[2]))-x,Math.max(...b.map(r=>r[1]+r[3]))-y]};
+function flat2(){const l=live(),z=(mode!='fault'||view!=F[fq].v)&&view!='all'&&zone(view),Z=$('#zone');
+ document.querySelectorAll('#flow path').forEach(p=>p.style.display=l[p.dataset.fl]?'':'none');
+ Z.style.display=z?'':'none';if(z)['x','y','width','height'].forEach((a,i)=>Z.setAttribute(a,z[i]));
+ const f=mode=='fault'&&FP[fq],s=sp&&(sp=='pas'?[90,43]:[90,165]);
+ $('#mk').innerHTML=(S.lock?`<g class="ban"><rect x="1" y="34" width="62" height="19" rx="2"/>${T(32,48,'投入禁止','middle')}</g>`:'')+(f?(fq==4?`<path class="s live" d="M90 12H30"/>${T(2,34,'近所の工場')}`:'')+`<g class="pt" transform="translate(${f})"><circle class="ring" r="8"/><circle r="8"/><path d="M0-4.5V1M0 4.2V4.3"/></g>`:'')+(s?`<path class="arc" transform="translate(${s})" d="M0-22L5-7L20-10L9 2L18 15L3 9L-5 22L-7 7L-21 6L-9-3L-15-17L-3-9Z"/>`:'');
+ $('#more').hidden=mode!='look';document.querySelectorAll('#more button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id==sel))}
+/* 狭い画面では図が枠より長い。いま見る所が枠の外にあれば、そこまで送る */
+let was='';
+function aim(byView){if(!F2)return;const f=$('#flat'),at=mode+view,r=byView?zone(view):mode=='fault'&&!fdone?[0,FP[fq][1]-20,0,40]:sel&&BX[sel]||zone(view),moved=at!=was;was=at;if(!r){if(moved)f.scrollTop=0;return}if(asking()&&!sel&&!moved)return;
+ const b=$('#sld svg').getBoundingClientRect(),k=b.width/400,y=b.top-f.getBoundingClientRect().top+f.scrollTop+r[1]*k,h=r[3]*k;
+ if(y<f.scrollTop+4||y+h>f.scrollTop+f.clientHeight-4)f.scrollTo({top:y+h/2-f.clientHeight/2,behavior:still?'auto':'smooth'})}
+$('#more').innerHTML=Object.keys(D).filter(k=>!BX[k]).map(k=>`<button data-id="${k}">${D[k].n}　${D[k].j}</button>`).join('');
+$('#more').onclick=e=>{const b=e.target.closest('button');b&&pick(b.dataset.id)};
+function flatOn(why,auto){$('#why').textContent=why;$('#to3').hidden=!G||!!lost;if(F2)return;const a=document.activeElement;F2={auto,used:0};was='';G&&G.spark(null);
+ $('#fs').append($('#sldbox h3'),$('.key'),$('#sld'));$('#stage').classList.add('f2');$('#flat').hidden=false;all();if(a.id=='to2')$('#flat').focus({preventScroll:true});else if($('#sld').contains(a))a.focus({preventScroll:true})}
+function flatOff(){if(!F2)return;const a=document.activeElement;F2=null;$('#sldbox').append($('#fs h3'),$('.key'),$('#sld'));$('#stage').classList.remove('f2');$('#flat').hidden=true;go(view);all();if(a.id=='to3'||a.id=='flat')$('#to2').focus({preventScroll:true});else if($('#sld').contains(a))a.focus({preventScroll:true})}
+/* 3D が使えるようになった時。自動で 2D にした人が、まだ何も押していなければ戻す。それ以外は釦だけ出す */
+function back(){if(!F2)return;if(F2.auto&&!F2.used)return flatOff();$('#to3').hidden=false;$('#why').textContent='3D の用意ができました。釦で切り替わります。'}
+$('#to2').onclick=()=>flatOn('2D の系統図です。3D と同じ計算で動きます。',0);$('#to3').onclick=flatOff;
+['click','pointerdown','keydown','wheel'].forEach(t=>document.addEventListener(t,e=>{if(F2&&e.target.closest&&e.target.closest('#side,#flat,#tabs,#views')&&!e.target.closest('#to3'))F2.used=1},{capture:true,passive:true}));
 /* ---------- 3D ---------- */
 function build(){
 const T3=THREE,scene=new T3.Scene(),cam=new T3.PerspectiveCamera(34,1,.05,80),st=$('#stage'),rn=new T3.WebGLRenderer({antialias:true,alpha:true});
 rn.setPixelRatio(Math.min(devicePixelRatio||1,2));rn.outputEncoding=T3.sRGBEncoding;st.insertBefore(rn.domElement,$('#labs'));$('#wait').remove();
+rn.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=1;flatOn('3D の表示が止まったので、2D の系統図に切り替えました。続きから進められます。',1)});rn.domElement.addEventListener('webglcontextrestored',()=>{lost=0;back()});
 scene.add(new T3.HemisphereLight(0xffffff,0x9a9a8a,1.05));const sun=new T3.DirectionalLight(0xffffff,.75);sun.position.set(-3,6,8);scene.add(sun);
 const mats={},M=(c,o={})=>{const k=c+JSON.stringify(o);return mats[k]||(mats[k]=new T3.MeshStandardMaterial({color:c,roughness:.6,metalness:.05,...o}))};
 const add=(g,geo,m,x,y,z)=>{const o=new T3.Mesh(geo,m);o.position.set(x,y,z);g.add(o);return o};
@@ -243,7 +273,7 @@ function labels(){const put=[],order=Object.keys(LB).sort((a,b)=>(b==sel)-(a==se
  if(!doorsOpen&&!isV&&D[k].v!='pole')show=false;
  if(show){v3.copy(o.p).project(cam);const w=o.w;let x=(v3.x+1)/2*W-w/2,y=(1-v3.y)/2*H-11;if(x<-w||x>W||y<-12||y>H)show=false;else{x=Math.max(4,Math.min(W-w-4,x));y=Math.max(4,y);for(let i=0;i<6;i++){const c=put.find(p=>x<p[0]+p[2]+3&&x+w+3>p[0]&&Math.abs(y-p[1])<23);if(!c)break;y=c[1]+(isV?-24:24)}put.push([x,y,w]);o.b.style.transform=`translate(${x}px,${y}px)`}}
  o.b.hidden=!show;o.b.classList.toggle('on',k==sel)}}
-function frame(t){requestAnimationFrame(frame);const dt=Math.min(.05,(t-t0)/1000||0);t0=t;const k=still?1:1-Math.exp(-dt*5);for(const i in cur)cur[i]+=(tgt[i]-cur[i])*k;da+=((doorsOpen?1.9:0)-da)*k;doors.forEach(([h,s])=>h.rotation.y=-s*da);const q=da/1.9;doorM.opacity=ventM.opacity=1-q*.9;shell.opacity=1-q*.75;doorM.depthWrite=ventM.depthWrite=shell.depthWrite=q<.3;
+function frame(t){requestAnimationFrame(frame);if(F2){t0=t;return}const dt=Math.min(.05,(t-t0)/1000||0);t0=t;const k=still?1:1-Math.exp(-dt*5);for(const i in cur)cur[i]+=(tgt[i]-cur[i])*k;da+=((doorsOpen?1.9:0)-da)*k;doors.forEach(([h,s])=>h.rotation.y=-s*da);const q=da/1.9;doorM.opacity=ventM.opacity=1-q*.9;shell.opacity=1-q*.75;doorM.depthWrite=ventM.depthWrite=shell.depthWrite=q<.3;
  cam.position.set(cur.x+cur.d*Math.sin(cur.az)*Math.cos(cur.el),cur.y+cur.d*Math.sin(cur.el),cur.z+cur.d*Math.cos(cur.az)*Math.cos(cur.el));cam.lookAt(cur.x,cur.y,cur.z);
  dots.forEach(d=>{d.o.visible=d.on&&!still;if(d.o.visible){d.p=(d.p+d.v*dt)%1;d.c.getPointAt(d.p,d.o.position);d.o.position.z+=.008}});
  if(arcT>0){arcT-=dt;arc.visible=arcT>0;arc.rotation.set(t*.02,t*.03,0);arc.scale.setScalar(still?1:.7+Math.random()*.8)}
@@ -253,5 +283,12 @@ G={look,sync,spark(k){if(!k){arcT=0;arc.visible=false;return}arc.position.set(..
  where(id){const p=boxOf(id).getCenter(v3).clone().project(cam);return[(p.x+1)/2*W,(1-p.y)/2*H]}};window.cubicle3d=G;
 }
 setMode('look');
-try{build();all()}catch(e){console.error(e);G=null;let w=$('#wait');if(!w){w=document.createElement('div');w.id='wait';$('#stage').append(w)}w.textContent='この端末では 3D を表示できません。単線結線図の記号を押すと、同じ説明が読めます。';$('#tools').hidden=true}
+{const same='操作と採点は同じです。',dead=(e,why)=>{console.error(e);G=null;document.querySelectorAll('#stage>canvas').forEach(c=>c.remove());flatOn(why+same,0)};
+let gl=null;try{const c=document.createElement('canvas');gl=c.getContext('webgl2')||c.getContext('webgl');const x=gl&&gl.getExtension('WEBGL_lose_context');x&&x.loseContext()}catch(e){}
+if(!gl)flatOn('この端末では 3D を表示できないので、2D の図に切り替えました。'+same,0);
+else{const s=document.createElement('script'),w=setTimeout(()=>{if(!F2)flatOn('3D の読み込みに時間がかかっています。それまで 2D の系統図で進められます。',1)},8000);
+s.src='three-r128.min.js';
+s.onerror=e=>{clearTimeout(w);dead(e,'3D の部品を読み込めないので、2D の系統図に切り替えました。')};
+s.onload=()=>{clearTimeout(w);try{build();all()}catch(e){return dead(e,'この端末では 3D を表示できないので、2D の系統図に切り替えました。')}['#door','#zin','#zout'].forEach(k=>$(k).hidden=false);back()};
+document.head.append(s)}}
 }
