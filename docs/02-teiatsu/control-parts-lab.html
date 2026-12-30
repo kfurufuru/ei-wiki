@@ -1,195 +1,110 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>さわる制御部品</title>
-<meta name="description" content="リレー・SR命令・扉の安全スイッチの動きを、予想してから操作して確かめる教材"><meta name="robots" content="noindex, nofollow">
+<meta name="description" content="リレー・SR命令・扉の安全スイッチの動きを、立体の制御盤で予想してから操作して確かめる教材"><meta name="robots" content="noindex, nofollow">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#15171a);--ink:light-dark(#15181b,#f2f3f4);--sub:light-dark(#4b5258,#b9bfc5);--zone:light-dark(#eceae4,#202327);--card:light-dark(#fff,#15171a);--line:light-dark(#a9a69c,#565c63);--blue:light-dark(#0b5c94,#86c5f2);--bf:#0b5c94;--sock:#2d82bd;--yel:#ffd21a;--red:light-dark(#c01722,#ff9292);--on:light-dark(#0d7d2c,#5fdc82);--off:light-dark(#3d4db0,#a5b2ff);--metal:light-dark(#8b9298,#a9b0b6);--cop:#c8732f}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+:root{color-scheme:dark;--bg:#0f1114;--pn:#181b20;--ink:#f3f4f5;--sub:#b4bac1;--line:#3b4149;--blue:#7cc4f5;--bf:#1268a8;--yel:#ffd21a;--red:#ff8b8b}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;overflow-x:clip}
-header,section{padding:clamp(28px,4.5vw,60px) max(5vw,16px)}
-header>*,section>*{max-width:1160px;margin-inline:auto}header>p,section>ul.l{padding-right:max(0px,calc(100% - 46em))}
-header{overflow:clip;background:var(--yel);color:#15181b;padding-bottom:0}
-h1{font-size:clamp(34px,6vw,52px);line-height:1.1;font-weight:800;margin-block:0 12px}
-h2{font-size:clamp(25px,3.4vw,36px);line-height:1.25;font-weight:800;margin-block:0 8px}
-h3{font-size:18px;margin-block:20px 6px}
-p{margin-block:0 12px}h2{text-wrap:balance}
-section:nth-of-type(even){background:var(--zone)}
-.rail{list-style:none;margin-block:24px 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.4vw,16px)}
-.rail a{display:block;color:#15181b;text-decoration:none;font-weight:800;text-align:center;line-height:1.3}
-.rail svg{display:block;width:100%;max-height:250px}
-.rail span{display:grid;place-items:center;background:#fff;border:5px solid var(--sock);border-radius:4px;min-height:62px;padding:4px;margin-top:-4px}
-.rail a:hover span{background:#fff3b0}
-.din{height:30px;margin-top:-2px;max-width:none;margin-inline:-6vw;background:linear-gradient(#d9dcde,#8f969b)}
-.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,52px);align-items:start}
-.ask{border-top:3px solid var(--blue);margin-top:18px;padding-top:12px}
-.ask strong{display:block;margin-bottom:10px;font-size:17px;line-height:1.55}
-.opts{display:flex;flex-wrap:wrap;gap:8px}
-button{font-family:inherit;font-weight:700;font-size:16px;line-height:1.35;color:var(--blue);background:var(--card);border:2px solid var(--blue);border-radius:6px;min-height:44px;padding:8px 14px;cursor:pointer;text-align:left}
-button:hover:enabled{background:light-dark(#dcecf8,#123a58)}
-button[aria-pressed=true],button.main,button.ok{background:var(--bf);color:#fff;border-color:var(--bf)}
-button[aria-pressed=true]:hover,button.main:hover:enabled{background:#084a78}
-button:disabled{opacity:.5;cursor:default}button.ok:disabled{opacity:1}
-button.ng:disabled{opacity:1;color:var(--red);border-color:var(--red);text-decoration:line-through}
+main{display:grid;grid-template-columns:minmax(0,1fr) 430px;height:100dvh}
+#top{display:flex;flex-direction:column;background:#0a0b0d}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:pan-y;cursor:grab}
+#stage canvas{display:block;position:absolute;inset:0}
+h1{position:absolute;left:22px;top:16px;margin:0;font-size:clamp(20px,2.6vw,34px);line-height:1.1;font-weight:800;pointer-events:none;text-shadow:0 2px 12px #000}
+#rst{position:absolute;right:14px;top:12px;background:#181b20cc}
+#tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#tags b{position:absolute;left:0;top:0;font-size:13px;line-height:1.3;padding:2px 7px;border-radius:4px;background:#0f1114d9;color:#fff;white-space:nowrap;will-change:transform}
+#tags b.y{background:var(--yel);color:#15181b}#tags b.r{background:#c01722}#tags b.g{background:#0d7d2c}
+#say{margin:0;padding:12px 22px;min-height:5.6em;font-size:17px;font-weight:700;line-height:1.55;background:var(--pn);border-top:3px solid var(--yel);display:flex;align-items:center}
+aside{overflow-y:auto;background:var(--pn);border-left:1px solid var(--line);padding:16px 20px 32px}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:18px}
+button{font-family:inherit;font-weight:700;font-size:16px;line-height:1.35;color:var(--blue);background:none;border:2px solid #3d7299;border-radius:6px;min-height:44px;padding:8px 13px;cursor:pointer;text-align:left}
+.back{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+nav button{font-size:14px;padding:6px 2px;text-align:center}
+button:hover:enabled{background:#15354b}button[aria-pressed=true],button[aria-current],button.main,button.ok{background:var(--bf);border-color:var(--bf);color:#fff}
+button:disabled{opacity:.5;cursor:default}button.ok:disabled{opacity:1}button.ng:disabled{opacity:1;color:var(--red);border-color:var(--red);text-decoration:line-through}
 button.red{background:#c01722;border-color:#c01722;color:#fff}button.red:hover:enabled{background:#93101a}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.why{margin-top:12px}.why:empty{display:none}
-.lab{background:var(--card);border:2px solid var(--line);border-radius:8px;padding:clamp(12px,2.4vw,26px)}
-.lab svg{display:block;width:100%;max-width:600px;margin-inline:auto}
-.lab text{fill:var(--ink);font-weight:700}
-.g{margin-top:14px}.g>b{display:block;margin-bottom:6px}
-input[type=range]{width:100%;height:44px;accent-color:var(--bf);margin:0;display:block}
-.say{font-size:18px;font-weight:700;line-height:1.55;margin-block:14px 0;min-height:4.7em}
-.note{font-size:14px;color:var(--sub)}
-.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0}
-.read div{border-top:3px solid var(--line);padding-top:4px;font-size:14px;line-height:1.4}.read b{display:block;font-size:19px}
-.rot{transition:transform .16s}
-.chain{list-style:none;padding:0;margin:0}
-.chain li{display:grid;grid-template-columns:minmax(0,1fr) 7em;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0;line-height:1.4;font-weight:700}
-.chain small{display:block;font-weight:400;font-size:14px;color:var(--sub)}
-.chain button{text-align:center;padding-inline:4px}
-.chain output{display:grid;place-items:center;min-height:44px;font-weight:800;font-size:18px;background:var(--zone);border-radius:6px}
-ul.l{padding-left:1.2em;margin-block:0 12px}ul.l li{margin-bottom:8px}
-section.must{background:#c01722;color:#fff}.must a{color:#fff}
-a{color:var(--blue)}
-@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:430px){.lab{padding:10px 6px}.rail a{font-size:13px}.rail span{border-width:3px;min-height:58px;padding:2px}}
-@media(prefers-reduced-motion:reduce){.rot{transition:none}}
-.back{display:block;color:#15181b;font-weight:700;padding:10px 0}
-</style></head><body>
-<header><a class="back" href="control-circuit/">← 制御回路（解説と根拠）へ戻る</a><h1>さわる制御部品</h1>
-<p>制御盤のリレー、PLCのSR命令、扉の安全スイッチは、つながって1つの設備を動かします。先に予想し、動かして確かめ、最後にテスターで故障を探してください。</p>
-<ol class="rail" id="rail"></ol><div class="din" aria-hidden="true"></div></header>
-
-<section id="relay"><div class="two"><div><h2>リレー：LEDが点いても、接点が動いたとは限らない</h2>
-<p>コイル（A1・A2）に電圧をかけると電磁石になり、鉄片を引き寄せます。鉄片が接点を押し、共通端子11のつなぎ先が12から14へ変わります。</p>
-<p>コイル側と接点側は電気的に別の回路です。だから、PLCの小さな出力で別の電源の負荷を動かせます。</p>
-<p>緑のLEDはコイルと並列に付きます。LEDが教えるのは「コイルの端子に電圧が来ている」ことだけです。</p>
-<div class="ask" data-q="0"></div></div>
-<div class="lab"><svg id="rs" viewBox="0 0 520 300" role="img" aria-label="リレーの内部。コイル、鉄片、接点11・12・14"></svg>
-<label class="g" for="v"><b>コイルにかける電圧　<span id="vv"></span></b></label><input type="range" id="v" min="0" max="24" step="0.5" value="24">
-<div class="g"><b>部品の状態</b><div class="opts" id="rf"></div></div>
-<div class="read" id="rr"></div><p class="say" id="rsay" aria-live="polite"></p></div></div></section>
-
-<section id="sr"><div class="two"><div><h2>SR命令：止める側の配線が、断線したときの結果を決める</h2>
-<p>SRは、S（セット）が一度オンになると、Sが切れても出力Qを保つ命令です。R1（リセット）がオンになるとQが切れます。</p>
-<p>Siemensでは、名前に1が付く入力が勝ちます。SRはR1が勝つ「リセット優先」、RSはS1が勝つ「セット優先」です。IEC 61131-3の命名では、SRがS1の勝つ「セット優先」で、<b>同じ名前で逆</b>になります。メーカーが変わったら、箱の中の「1」を見てください。</p>
-<p>画面の緑の実線はオン、青の破線はオフを表します。</p>
-<div class="ask" data-q="1"></div></div>
-<div class="lab"><svg id="ss" viewBox="0 0 440 290" role="img" aria-label="SR命令のラダー図のモニタ画面"></svg>
-<div class="g"><b>現場で操作する</b><div class="opts" id="sb"></div></div>
-<div class="g"><b>停止ボタンの配線</b><div class="opts" id="sw"></div></div>
-<div class="g"><b>ラダーの I0.7 の接点</b><div class="opts" id="sp"></div></div>
-<div class="g"><b>命令の箱</b><div class="opts" id="sx"></div></div>
-<p class="say" id="ssay" aria-live="polite"></p></div></div></section>
-
-<section id="gate"><div class="two"><div><h2>扉と安全リレー：1か所壊れても止まり、壊れたままでは動かさない</h2>
-<p>安全リレーは、扉スイッチの信号を2本の線で別々に受け取り、2台の電磁接触器K1・K2を直列に切ります。片方が溶着しても、もう片方で止まります。</p>
-<p>さらにリセットのとき、K1とK2が本当に離れたかを補助接点で確かめます。離れていなければ、次の起動を許しません。</p>
-<p>リセットは「動かしてよい」に戻すだけです。起動は別のボタンで行います。</p>
-<div class="ask" data-q="2"></div></div>
-<div class="lab"><div class="g" style="margin-top:0"><b>回路の組み方</b><div class="opts" id="gm"></div></div>
-<svg id="gs" viewBox="-24 0 460 312" role="img" aria-label="扉、安全リレー、接触器、モーターの状態"></svg>
-<div class="g"><b>操作</b><div class="opts" id="gb"></div></div>
-<div class="g"><b>故障を仕込む</b><div class="opts" id="gf"></div></div>
-<p class="say" id="gsay" aria-live="polite"></p></div></div></section>
-
-<section id="find"><div class="two"><div><h2>故障探し：どこまで電気が来ているかを測る</h2>
-<p>起動ボタンを押し続けているのに、表示灯が点きません。故障は1か所です。測る所を選び、原因を当ててください。少ない回数で絞るほど上達しています。</p>
-<ul class="l"><li>端から順に測らず、真ん中のリレーから測ると、1回で前半と後半に分けられます。</li><li>この例はコイル側と負荷側の0 Vが共通です。黒の棒を0 Vに当て、赤の棒を動かします。A1−A2間だけは両端に当てます。</li><li>実機で電源が別なら、黒の棒も測る回路の0 Vへ移します。移さないと正しく測れず、電気が来ている端子を「0 V」と読み違えることがあります。</li><li>LEDが点いて音がしないならコイル、音がして14に出ないなら接点か11の電源を疑います。</li></ul>
-<div class="g"><b>原因はどれですか</b><div class="opts" id="fa"></div></div><p class="say" id="fsay" aria-live="polite"></p><button class="main" id="fn">別の故障を出す</button></div>
-<div class="lab"><ul class="chain" id="fc"></ul><p class="note" style="margin:12px 0 0">測った回数：<b id="fk">0</b>　電源はすべてDC 24 Vの例です。</p></div></div></section>
-
-<section class="must"><h2>実機でさわる前に、必ず守ること</h2>
-<ul class="l"><li>扉が開いて機械が止まっても、点検や修理の停電の代わりにはなりません。電源を切り、施錠し、検電してから入ります。手順は<a href="../10-safety/lockout-tagout/">LOTOのページ</a>にあります。</li>
-<li>通電したままの測定は、職場で認められた人が、決められた保護具と手順で行います。リレーの接点側にはAC 100 Vや200 Vが来ていることがあります。</li>
-<li>安全リレーの端子を短絡して動かさないでください。扉が開いても止まらなくなります。</li>
-<li>人を守る停止を、普通のPLCのSR命令だけに任せないでください。</li></ul></section>
-
-<section><h2>この教材の前提と、確かめた範囲</h2>
-<ul class="l"><li>SRとRSの優先は、Siemensの公式文書（<a href="https://docs.tia.siemens.cloud/r/en-us/v20/fbd-s7-1200-s7-1500/bit-logic-operations-s7-1200-s7-1500/rs-reset/set-flip-flop-s7-1200-s7-1500">S7-1200/1500のRS</a>と、STEP 7 SafetyのSR）を検索結果の要約で確かめました。原文は開けていません。IEC 61131-3の原本は未照合です。</li>
-<li>リレーの電圧の境目は、Finder 40シリーズ標準コイルの資料にある割合（動作0.73倍、保持0.4倍、復帰0.1倍）を24 Vに掛けた値です。検索結果の抜粋で読んだ値なので、実機は型番のデータシートで確かめてください。</li>
-<li>保持と復帰の間は、いつ離れるかが決まっていません。この教材では6 Vで離し、LEDは6 V以上で点くことにしています。</li>
-<li>リレーの絵は、動きが見えるように簡略化しています。LEDモジュールの回路は製品によって違います。</li>
-<li>安全リレーは一般的な動きのモデルで、特定の製品の再現ではありません。非常停止と扉の信号を同じ入力にまとめています。この組み方は故障を隠すことがあり、教材の中でも再現できます。「扉の線1が短絡」を選び、非常停止、入室を要求、止まってから扉を開ける、の順に押します。そのまま扉を閉めて非常停止を戻すと、故障があるのにリセットと起動ができてしまいます。必要な二重化や監視の程度は、機械ごとのリスクアセスメントで決めます。</li></ul></section>
-
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+h2{font-size:23px;line-height:1.35;margin:0 0 12px;font-weight:800;text-wrap:balance}p{margin:0 0 12px}
+.g{margin-bottom:14px}.g>b{display:block;margin-bottom:6px}.opts{display:flex;flex-wrap:wrap;gap:8px}
+.ask{border-top:2px solid var(--line);margin-top:18px;padding-top:14px}.ask strong{display:block;margin-bottom:10px;line-height:1.55}.why{margin-top:10px}.why:empty{display:none}
+.tx{border-top:2px solid var(--line);margin-top:18px;padding-top:14px}
+input[type=range]{width:100%;height:44px;accent-color:#3b9fe0;margin:0;display:block}
+.chain{list-style:none;padding:0;margin:0 0 8px}.chain li{display:grid;grid-template-columns:minmax(0,1fr) 5.6em;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:5px 0;line-height:1.4;font-weight:700}
+.chain small{display:block;font-weight:400;font-size:14px;color:var(--sub)}.chain button{width:100%;text-align:center;padding-inline:4px}
+.chain output{display:grid;place-items:center;min-height:44px;font-size:18px;font-weight:800;background:#0a0b0d;border-radius:6px}
+ul.l{padding-left:1.2em;margin:0 0 12px}ul.l li{margin-bottom:8px}
+.must{background:#c01722;margin:22px -20px 0;padding:18px 20px 8px}.must h3{margin:0 0 8px;font-size:18px}.must a{color:#fff}
+details{margin-top:18px;color:var(--sub);font-size:14px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--ink);font-weight:700;font-size:16px}a{color:var(--blue)}
+#msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;pointer-events:none}#msg a{pointer-events:auto}
+@media(max-width:899px){main{display:block;height:auto}#top{position:sticky;top:0;z-index:2;height:56dvh;max-height:620px}#say{font-size:15px;padding:8px 16px;min-height:6.4em}aside{border:0;overflow:visible;padding:14px 16px 32px}.must{margin-inline:-16px;padding-inline:16px}h1{left:16px;top:12px}#rst{right:8px;top:6px;font-size:14px}}
+@media(max-width:899px) and (max-height:500px) and (min-width:600px){main{display:grid;grid-template-columns:minmax(0,1fr) 340px;height:100dvh}#top{position:static;height:auto;max-height:none}aside{overflow-y:auto}#say{min-height:4.6em;font-size:14px}}
+</style></head><body><main><div id="top"><div id="stage"><div id="msg">立体の盤を準備しています…</div><div id="tags" aria-hidden="true"></div><h1>さわる制御部品</h1><button id="rst">視点を戻す</button></div><p id="say" aria-live="polite"></p></div>
+<aside><a class="back" href="control-circuit/">← 電気計装Wiki「制御回路」へ戻る</a><nav id="nav" aria-label="場面"></nav>
+<section data-c="0"><h2>リレー：LEDが点いても、接点が動いたとは限らない</h2>
+<label class="g" for="v" style="display:block"><b>コイルにかける電圧　<span id="vv"></span></b><input type="range" id="v" min="0" max="24" step="0.5" value="24"></label>
+<div class="g"><b>部品の状態</b><div class="opts" id="rf"></div></div><div class="ask" data-q="0"></div>
+<div class="tx"><p>コイル（A1・A2）に電圧をかけると電磁石になり、鉄片を引き寄せます。鉄片が接点を押し、共通端子11のつなぎ先が12から14へ変わります。</p><p>コイル側と接点側は電気的に別の回路です。だから、PLCの小さな出力で別の電源の負荷を動かせます。</p><p>緑のLEDはコイルと並列に付きます。LEDが教えるのは「コイルの端子に電圧が来ている」ことだけです。</p></div></section>
+<section data-c="1" hidden><h2>SR命令：止める側の配線が、断線したときの結果を決める</h2>
+<div class="g"><b>現場で操作する</b><div class="opts" id="sb"></div></div><div class="g"><b>停止ボタンの配線</b><div class="opts" id="sw"></div></div><div class="g"><b>ラダーの I0.7 の接点</b><div class="opts" id="sp"></div></div><div class="g"><b>命令の箱</b><div class="opts" id="sx"></div></div><div class="ask" data-q="1"></div>
+<div class="tx"><p>SRは、S（セット）が一度オンになると、Sが切れても出力Qを保つ命令です。R1（リセット）がオンになるとQが切れます。</p><p>Siemensでは、名前に1が付く入力が勝ちます。SRはR1が勝つ「リセット優先」、RSはS1が勝つ「セット優先」です。IEC 61131-3の命名では、SRがS1の勝つ「セット優先」で、<b>同じ名前で逆</b>になります。メーカーが変わったら、箱の中の「1」を見てください。</p><p>画面の緑の実線はオン、青の破線はオフを表します。</p></div></section>
+<section data-c="2" hidden><h2>扉と安全リレー：1か所壊れても止まり、壊れたままでは動かさない</h2>
+<div class="g"><b>操作</b><div class="opts" id="gb"></div></div><div class="g"><b>故障を仕込む</b><div class="opts" id="gf"></div></div><div class="g"><b>回路の組み方</b><div class="opts" id="gm"></div></div><div class="ask" data-q="2"></div>
+<div class="tx"><p>安全リレーは、扉スイッチの信号を2本の線で別々に受け取り、2台の電磁接触器K1・K2を直列に切ります。片方が溶着しても、もう片方で止まります。</p><p>さらにリセットのとき、K1とK2が本当に離れたかを補助接点で確かめます。離れていなければ、次の起動を許しません。</p><p>リセットは「動かしてよい」に戻すだけです。起動は別のボタンで行います。</p></div></section>
+<section data-c="3" hidden><h2>故障探し：どこまで電気が来ているかを測る</h2>
+<p>起動ボタンを押し続けているのに、表示灯が点きません。故障は1か所です。盤の光る点か、下の一覧から測ってください。</p>
+<ul class="chain" id="fc"></ul><p>測った回数：<b id="fk">0</b></p>
+<div class="g"><b>原因はどれですか</b><div class="opts" id="fa"></div></div><button class="main" id="fn">別の故障を出す</button>
+<div class="tx"><ul class="l"><li>端から順に測らず、真ん中のリレーから測ると、1回で前半と後半に分けられます。</li><li>この例はコイル側と負荷側の0 Vが共通です。黒の棒を0 Vに当て、赤の棒を動かします。A1−A2間だけは両端に当てます。</li><li>実機で電源が別なら、黒の棒も測る回路の0 Vへ移します。移さないと正しく測れず、電気が来ている端子を「0 V」と読み違えることがあります。</li><li>LEDが点いて音がしないならコイル、音がして14に出ないなら接点か11の電源を疑います。</li></ul></div></section>
+<div class="must"><h3>実機でさわる前に、必ず守ること</h3><ul class="l"><li>扉が開いて機械が止まっても、点検や修理の停電の代わりにはなりません。電源を切り、施錠し、検電してから入ります。手順は<a href="../10-safety/lockout-tagout/">LOTOのページ</a>にあります。</li><li>通電したままの測定は、職場で認められた人が、決められた保護具と手順で行います。リレーの接点側にはAC 100 Vや200 Vが来ていることがあります。</li><li>安全リレーの端子を短絡して動かさないでください。扉が開いても止まらなくなります。</li><li>人を守る停止を、普通のPLCのSR命令だけに任せないでください。</li></ul></div>
+<details><summary>この教材の前提と、確かめた範囲</summary><ul class="l"><li>SRとRSの優先は、Siemensの公式文書を検索結果の要約で確かめました。原文は開けていません。IEC 61131-3の原本は未照合です。</li><li>リレーの電圧の境目は、Finder 40シリーズ標準コイルの資料にある割合（動作0.73倍、保持0.4倍、復帰0.1倍）を24 Vに掛けた値です。検索結果の抜粋で読んだ値なので、実機は型番のデータシートで確かめてください。</li><li>保持と復帰の間は、いつ離れるかが決まっていません。この教材では6 Vで離し、LEDは6 V以上で点くことにしています。</li><li>立体の形は、動きが見えるように簡略化しています。特定の製品の再現ではありません。光の粒は電気が流れている所を示す目印で、実際の電子の速さや向きではありません。</li><li>安全リレーは一般的な動きのモデルです。非常停止と扉の信号を同じ入力にまとめています。この組み方は故障を隠すことがあり、再現できます。「扉の線1が短絡」を選び、非常停止、入室を要求、止まってから扉を開ける、の順に押します。そのまま扉を閉めて非常停止を戻すと、故障があるのにリセットと起動ができてしまいます。</li><li>必要な二重化や監視の程度は、機械ごとのリスクアセスメントで決めます。</li></ul></details>
+</aside></main>
+<script src="../01-koatsu/cubicle-3d/three-r128.min.js"></script>
 <script>{
-const $=i=>document.getElementById(i),L=(x1,y1,x2,y2,c,w=4,d='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''}/>`,
-T=(x,y,s,t=18,a='middle',f='')=>`<text x="${x}" y="${y}" font-size="${t}" text-anchor="${a}" ${f?`style="fill:${f}"`:''}>${s}</text>`,
-R=(x,y,w,h,f,s='none',r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="3"/>`,
-C=(x,y,r,f,s='none')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="3"/>`;
-// ボタン列。作り直さず属性だけ更新し、フォーカスを保つ
+const $=i=>document.getElementById(i),says=['','','',''];let ch=0;
+const say=(i,t)=>{says[i]=t;if(i===ch&&$('say').textContent!==t)$('say').textContent=t};
 const btns=(id,list,fn)=>{const e=$(id),h=JSON.stringify(list.map(b=>b.k));if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=list.map(b=>`<button data-k="${b.k}"></button>`).join('')}
  e.onclick=v=>{const b=v.target.closest('button');if(b&&!b.disabled)fn(b.dataset.k)};
  list.forEach((b,i)=>{const n=e.children[i];if(n.textContent!==b.t)n.textContent=b.t;n.className=b.c||'';n.disabled=!!b.d;b.p===undefined?n.removeAttribute('aria-pressed'):n.setAttribute('aria-pressed',b.p)})};
-
-$('rail').innerHTML=[['relay','リレー',1],['sr','SR命令',0],['gate','扉と安全リレー',1],['find','故障探し',0]].map(([h,t,on])=>`<li><a href="#${h}"><svg viewBox="0 0 160 200" aria-hidden="true">${R(14,0,132,96,'#2d82bd','none',5)+R(14,0,14,96,'#56a3d6','none',5)}${[0,1,2].map(r=>[0,1].map(c=>R(38+c*50,10+r*28,36,16,'#123f5e','none',2)+C(56+c*50,18+r*28,4,'#86b9da')).join('')).join('')}${R(24,90,112,108,'#cfe4ef','#1b5f8c',5)}${R(38,102,38,40,'#b9c4ca','none',2)+R(84,102,38,40,'#b9c4ca','none',2)}${[0,1].map(c=>R(43+c*46,on?116:109,28,6,'#c8732f','none',2)+R(52+c*46,on?122:103,10,6,'#e8c25a','none',2)).join('')}${R(44,150,72,34,'#c8732f','#8d4a18',2)+[0,1,2,3,4,5].map(i=>L(54+i*10.5,151,54+i*10.5,183,'#8d4a18',2)).join('')}${C(128,190,9,on?'#3cf06a':'#5d6a70','#fff')}</svg><span>${t}</span></a></li>`).join('');
-
-const Q=[{q:'LEDは点灯しているのに、負荷が動きません。LEDから確実に言えることはどれですか。',o:['接点11−14が閉じている','コイルの端子に電圧が来ている','コイルは断線していない'],a:1,w:'LEDはコイルと並列です。コイルが切れていても、接点が傷んでいてもLEDは点きます。右で「コイル断線」を選ぶと確かめられます。'},
-{q:'停止ボタンをa接点（押すと閉じる）で配線しました。運転中にその線が切れると、どうなりますか。',o:['すぐ止まる','動き続け、停止ボタンも効かない','動き続けるが、停止ボタンは効く'],a:1,w:'線が切れると、押しても信号が届きません。b接点（押すと開く）で配線し、ラダー側も─|/|─にすると、断線した瞬間に止まります。右で両方を試してください。'},
+const Q=[{q:'LEDは点灯しているのに、負荷が動きません。LEDから確実に言えることはどれですか。',o:['接点11−14が閉じている','コイルの端子に電圧が来ている','コイルは断線していない'],a:1,w:'LEDはコイルと並列です。コイルが切れていても、接点が傷んでいてもLEDは点きます。「コイル断線」を選ぶと確かめられます。'},
+{q:'停止ボタンをa接点（押すと閉じる）で配線しました。運転中にその線が切れると、どうなりますか。',o:['すぐ止まる','動き続け、停止ボタンも効かない','動き続けるが、停止ボタンは効く'],a:1,w:'線が切れると、押しても信号が届きません。b接点（押すと開く）で配線し、ラダー側も─|/|─にすると、断線した瞬間に止まります。両方を試してください。'},
 {q:'接触器K1の接点が溶着しました。扉を開けたあと閉めて、リセットを押すとどうなりますか（安全リレーの場合）。',o:['普通に再起動できる','扉を開けても止まらない','K2で止まるが、リセットは受け付けない'],a:2,w:'K2が切れるのでモーターは止まります。K1が離れていないことを補助接点が知らせるため、リセットは効きません。「直るまで動かさない」までが安全リレーの仕事です。'}];
 document.querySelectorAll('[data-q]').forEach(e=>{const q=Q[e.dataset.q];e.innerHTML=`<strong>予想：${q.q}</strong><div class="opts">${q.o.map(o=>`<button>${o}</button>`).join('')}</div><p class="why" aria-live="polite"></p>`;const b=[...e.querySelectorAll('button')];b.forEach((n,i)=>n.onclick=()=>{b.forEach((m,j)=>{m.disabled=true;if(j===q.a)m.className='ok';else if(j===i)m.className='ng'});e.querySelector('.why').textContent=(i===q.a?'正解です。':'違います。')+q.w})});
 
-// 1 リレー
+/* ===== 動きの理屈（2D版で監査済みのもの） ===== */
 let rv=24,rf='ok',pulled=true,stuck=false;const PU=17.5,DR=6;
 const relay=()=>{if(rf==='open')pulled=false;else if(rv>=PU)pulled=true;else if(rv<=DR)pulled=false;
- if(rf!=='weld')stuck=false;else if(pulled)stuck=true;
- const on=pulled||stuck,led=rv>=6;
- if(!$('arm')){const m='var(--metal)';$('rs').innerHTML=R(8,8,504,284,'none','var(--sock)',8)+L(70,130,70,268,m,12)+L(64,262,215,262,m,12)+R(145,136,22,130,m)+`<g id="coil"></g>`+
- `<g id="arm" class="rot" style="transform-origin:70px 130px">${L(64,130,262,130,m,11)}${R(258,121,28,18,'#f4f4ee','#777',3)}</g><g id="leaf" class="rot" style="transform-origin:480px 110px">${L(480,110,286,110,'var(--cop)',6)}${C(304,110,8,'#e8c25a')}</g>`+
- L(304,72,480,46,'var(--cop)',6)+C(304,74,8,'#e8c25a')+L(304,148,480,174,'var(--cop)',6)+C(304,146,8,'#e8c25a')+T(498,52,'12',20)+T(498,117,'11',20)+T(498,181,'14',20)+T(130,84,'鉄片',20,'start')+T(222,205,'コイル',20,'start')+L(212,166,246,166,'var(--cop)')+L(212,230,246,230,'var(--cop)')+T(252,173,'A1',20,'start')+T(252,237,'A2',20,'start')+`<g id="rl"></g>`}
- $('arm').style.transform=`rotate(${on?0:-11.3}deg)`;$('leaf').style.transform=`rotate(${on?-5.9:5.9}deg)`;
- $('coil').innerHTML=R(100,152,112,92,rf!=='open'&&rv>0?'#e08a3c':'#9a7a62','#8d4a18')+[...Array(9)].map((_,i)=>L(111+i*11.5,154,111+i*11.5,242,'#8d4a18',2)).join('')+(rf==='open'?L(120,170,192,228,'#c01722',7)+L(192,170,120,228,'#c01722',7):'');
- $('rl').innerHTML=C(330,250,12,led?'#22d655':'#5d6a70','var(--ink)')+T(350,257,'LED '+(led?'点灯':'消灯'),20,'start');
+ if(rf!=='weld')stuck=false;else if(pulled)stuck=true;const on=pulled||stuck,led=rv>=6;
  $('vv').textContent=rv.toFixed(1)+' V';$('v').setAttribute('aria-valuetext',rv+'ボルト');
  btns('rf',[['ok','正常'],['open','コイル断線'],['weld','接点が溶着']].map(([k,t])=>({k,t,p:rf===k})),k=>{rf=k;relay()});
- $('rr').innerHTML=[['LED',led?'点灯':'消灯'],['11−14（a接点）',on?'閉':'開'],['11−12（b接点）',on?'開':'閉']].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('');
- $('rsay').textContent=rf==='open'?(led?'LEDは点いていますが、コイルに電流が流れず、鉄片は動きません。「カチッ」という音もしません。':'電圧が足りず、LEDも点きません。'):
+ say(0,rf==='open'?(led?'LEDは点いていますが、コイルに電流が流れず、鉄片は動きません。「カチッ」という音もしません。':'電圧が足りず、LEDも点きません。'):
  rf==='weld'?(stuck&&!pulled?'電圧を下げても接点14が離れません。'+(led?'LEDは点いていますが、鉄片を引き付けられる電圧ではありません。閉じているのは溶着のせいです。':'LEDは消えたのに、負荷は動き続けます。'):'いまは正常に見えます。溶着は、電圧を下げて切ろうとしたときに初めて分かります。'):
  rv>=PU?'鉄片が確実に引き寄せられる電圧です。11のつなぎ先は14です。':
  rv>=9.6?(on?'17.5 Vを下回っても、いちど引き付いた鉄片は保たれます。離すのに必要な電圧は、引き付ける電圧より低いからです。':'LEDは点いていますが、鉄片を引き付ける保証がない電圧です。配線が長いときの電圧降下で起きます。'):
- rv>2.4?(on?'保持が保証されない電圧です。振動や温度で、いつ離れてもおかしくありません。':'鉄片を引き付けるには足りません。'+(led?'それでもLEDは点いています。':'')):'鉄片はばねで戻り、11のつなぎ先は12です。'};
+ rv>2.4?(on?'保持が保証されない電圧です。振動や温度で、いつ離れてもおかしくありません。':'鉄片を引き付けるには足りません。'+(led?'それでもLEDは点いています。':'')):'鉄片はばねで戻り、11のつなぎ先は12です。')};
 $('v').oninput=e=>{rv=+e.target.value;relay()};relay();
 
-// 2 SR
-const s={go:false,st:false,wire:'a',prog:'a',box:'SR',cut:false,m:false};
+const s={go:false,st:false,wire:'a',prog:'a',box:'SR',cut:false,m:false,i6:0,r:0};let srDirty=true;
 const sr=()=>{const i6=s.go,i7=!s.cut&&(s.wire==='a'?s.st:!s.st),r=s.prog==='a'?i7:!i7;
- if(s.box==='SR'){if(i6)s.m=true;if(r)s.m=false}else{if(r)s.m=false;if(i6)s.m=true}
- const w=(x1,y1,x2,o)=>L(x1,y1,x2,y1,o?'var(--on)':'var(--off)',4,o?'':'10 6'),
- ct=(y,n,on,nc)=>L(24,y,82,y,'var(--on)')+L(84,y-16,84,y+16,on?'var(--on)':'var(--off)',5)+L(108,y-16,108,y+16,on?'var(--on)':'var(--off)',5)+(nc?L(80,y+18,112,y-18,on?'var(--on)':'var(--off)',4):'')+w(110,y,178,on)+T(96,y-28,n,18),
- rows=s.box==='SR'?[['S',i6,0],['R1',r,1]]:[['R',r,1],['S1',i6,0]],q=s.m;
- $('ss').innerHTML=L(24,20,24,270,'var(--on)',5)+rows.map(([p,o,z],i)=>ct(110+i*110,z?'%I0.7 停止':'%I0.6 起動',o,z&&s.prog==='b')+T(190,117+i*110,p,20,'start')).join('')+R(180,70,96,186,'none',q?'var(--on)':'var(--off)',0)+T(228,60,'%M0.0',18)+T(228,95,s.box,20)+T(266,117,'Q',20,'end')+w(278,110,350,q)+T(366,118,'(　)',24)+w(384,110,424,q)+T(370,76,'%Q0.2',18)+C(366,190,24,q?'#22d655':'#5d6a70','var(--ink)')+T(366,240,q?'運転':'停止',20);
+ if(s.box==='SR'){if(i6)s.m=true;if(r)s.m=false}else{if(r)s.m=false;if(i6)s.m=true}s.i6=i6;s.r=r;srDirty=true;const q=s.m;
  btns('sb',[{k:'go',t:s.go?'起動ボタンを離す':'起動ボタンを押す',p:s.go},{k:'st',t:s.st?'停止ボタンを離す':'停止ボタンを押す',p:s.st},{k:'cut',t:s.cut?'停止の線をつなぐ':'停止の線を切る',p:s.cut}],k=>{s[k]=!s[k];sr()});
  btns('sw',[{k:'a',t:'a接点（押すと閉）',p:s.wire==='a'},{k:'b',t:'b接点（押すと開）',p:s.wire==='b'}],k=>{s.wire=k;sr()});
  btns('sp',[{k:'a',t:'─| |─',p:s.prog==='a'},{k:'b',t:'─|/|─',p:s.prog==='b'}],k=>{s.prog=k;sr()});
  btns('sx',[{k:'SR',t:'SR（R1が勝つ）',p:s.box==='SR'},{k:'RS',t:'RS（S1が勝つ）',p:s.box==='RS'}],k=>{s.box=k;sr()});
  const ok=s.wire===s.prog;
- $('ssay').textContent=i6&&r?(s.cut&&s.prog==='b'?(s.box==='SR'?'起動を押しても動きません。停止の線が切れてリセットが入ったままで、R1が勝っています。':'停止の線が切れてリセットが入っているのに、S1が勝って動いています。起動を離すと止まります。'):s.box==='SR'?(ok?'起動と停止が同時に入り、R1が勝って止まっています。':'リセットが入ったままなので、起動を押しても動きません。配線とラダーの接点の組み合わせを見直します。'):!ok?'停止を押していないのにリセットが入ったままです。S1が勝つので、起動を押している間だけ動きます。配線とラダーの接点の組み合わせが合っていません。':'起動と停止が同時に入り、S1が勝って動いています。停止を押しても止まらない組み方なので、停止を優先したい回路には使いません。'):
+ say(1,i6&&r?(s.cut&&s.prog==='b'?(s.box==='SR'?'起動を押しても動きません。停止の線が切れてリセットが入ったままで、R1が勝っています。':'停止の線が切れてリセットが入っているのに、S1が勝って動いています。起動を離すと止まります。'):s.box==='SR'?(ok?'起動と停止が同時に入り、R1が勝って止まっています。':'リセットが入ったままなので、起動を押しても動きません。配線とラダーの接点の組み合わせを見直します。'):!ok?'停止を押していないのにリセットが入ったままです。S1が勝つので、起動を押している間だけ動きます。配線とラダーの接点の組み合わせが合っていません。':'起動と停止が同時に入り、S1が勝って動いています。停止を押しても止まらない組み方なので、停止を優先したい回路には使いません。'):
  s.cut?(ok&&s.wire==='b'?'線が切れると信号が消え、それだけでリセットが入って止まります。断線が安全側に働く組み方です。':ok?(q?'断線しましたが、動き続けています。停止ボタンを押しても信号は届きません。':'止まっていますが、断線に気づけません。起動を押すと動き、停止ボタンでは止められなくなります。'):s.prog==='b'?'線が切れて信号が無いため、リセットが入ったままです。':'線が切れて信号が来ないので、停止が効きません。'):
  !ok?(r?'停止を押していないのにリセットが入ったままです。配線とラダーの接点の組み合わせが合っていません。':'停止を押している間だけリセットが外れます。動きが逆です。配線とラダーの接点の組み合わせが合っていません。'):
- r?'リセットが入っているので、Qはオフです。':q?(s.go?'起動が入り、Qがオンになりました。':'起動を離しても、M0.0が記憶しているのでQはオンのままです。'):'停止中です。起動ボタンを押すとSが入ります。'};
-sr();
+ r?'リセットが入っているので、Qはオフです。':q?(s.go?'起動が入り、Qがオンになりました。':'起動を離しても、M0.0が記憶しているのでQはオンのままです。'):'停止中です。起動ボタンを押すとSが入ります。')};sr();
 
-// 3 扉
-const G0={mode:'safe',open:false,lock:true,es:false,en:true,cmd:true,k1:true,k2:true,sp:100,req:false,f:'none',disc:false,msg:''};let g={...G0},ang=0,last=0;
+const G0={mode:'safe',open:false,lock:true,es:false,en:true,cmd:true,k1:true,k2:true,sp:100,req:false,f:'none',disc:false,msg:''};let g={...G0};
 const chans=()=>{const shut=!g.open&&(g.mode==='plain'||g.lock);return[!g.es&&(shut||g.f==='short'),!g.es&&shut]};
-const step=()=>{const[c1,c2]=chans(),sf=g.mode==='safe';if(sf){if(c1!==c2)g.disc=true;if(!c1||!c2){g.en=false;g.cmd=false}}else if(!c1)g.cmd=false;
- g.k1=g.cmd||(g.f==='weld'&&g.k1);g.k2=sf&&g.cmd};
+const step=()=>{const[c1,c2]=chans(),sf=g.mode==='safe';if(sf){if(c1!==c2)g.disc=true;if(!c1||!c2){g.en=false;g.cmd=false}}else if(!c1)g.cmd=false;g.k1=g.cmd||(g.f==='weld'&&g.k1);g.k2=sf&&g.cmd};
 const spin=()=>g.k1&&(g.mode==='plain'||g.k2);
-const draw=()=>{const[c1,c2]=chans(),sf=g.mode==='safe',on='#22d655',of='#5d6a70',W=o=>o?'var(--on)':'var(--off)',run=spin();
- const led=(x,y,o,t)=>C(x,y,7,o?on:of,'#15181b')+T(x+13,y+6,t,16,'start','#15181b');
- $('gs').innerHTML=R(12,30,150,190,'var(--zone)','var(--metal)',2)+[1,2,3,4].map(i=>L(12+i*30,30,12+i*30,220,'var(--metal)',1.5)+L(12,30+i*38,162,30+i*38,'var(--metal)',1.5)).join('')+C(87,125,50,'var(--card)','var(--ink)')+`<g id="fan" transform="rotate(${ang} 87 125)">${[0,120,240].map(a=>`<path transform="rotate(${a} 87 125)" d="M87 125C70 105 74 84 90 80C104 90 100 110 87 125Z" fill="#c01722"/>`).join('')}</g>`+C(87,125,7,'var(--ink)')+T(87,22,'回転 '+Math.round(g.sp)+'%',18)+
- (g.open?`<path d="M12 30L-20 50V240L12 220Z" fill="var(--yel)" stroke="var(--ink)" stroke-width="3"/>`:`<path d="M12 30H162V220H12Z" fill="none" stroke="var(--ink)" stroke-width="5"/>`+R(140,108,44,26,'#ffd21a','#15181b')+C(152,121,8,'#15181b'))+
- T(87,246,g.open?'扉：開':sf?(g.lock?'扉：閉・施錠':'扉：閉・解錠'):'扉：閉',18)+C(87,280,17,'#c01722','#ffd21a')+T(110,286,g.es?'押している':'非常停止',16,'start')+
- L(186,g.open?108:115,222,g.open?70:100,W(c1),4,c1?'':'7 5')+(sf?L(186,130,222,130,W(c2),4,c2?'':'7 5'):'')+
- (sf?R(222,40,118,150,'#ffd21a','#15181b')+T(281,62,'安全リレー',17,'middle','#15181b')+led(238,84,c1,'入力1')+led(238,110,c2,'入力2')+led(238,136,g.en,'許可')+led(238,164,!g.k1&&!g.k2,'離れを確認'):R(222,60,118,84,'var(--zone)','var(--ink)')+T(281,90,'普通の',18)+T(281,114,'リレー回路',18))+
- [['K1',g.k1,g.cmd,262]].concat(sf?[['K2',g.k2,g.cmd,350]]:[]).map(([n,k,c,x])=>R(x-34,216,68,56,'var(--card)',k?'var(--on)':'var(--off)')+T(x,240,n,20)+T(x,262,k?(c?'閉':'溶着'):'開',17,'middle',k&&!c?'var(--red)':'')).join('')+
- (sf?L(212,244,226,244,'var(--ink)')+L(298,244,314,244,'var(--ink)')+L(386,244,424,244,'var(--ink)'):L(212,244,226,244,'var(--ink)')+L(298,244,424,244,'var(--ink)'))+L(340,115,396,115,W(g.cmd),4,g.cmd?'':'7 5')+L(396,115,396,204,W(g.cmd),4,g.cmd?'':'7 5')+L(262,204,396,204,W(g.cmd),4,g.cmd?'':'7 5')+
- T(sf?306:262,302,run?'モーターへ通電中':'モーターへ通電なし',17,'middle',run?'var(--on)':'');
+const gui=()=>{const sf=g.mode==='safe';
  btns('gm',[{k:'safe',t:'安全リレー（2重）',p:sf},{k:'plain',t:'普通のリレー（1重）',p:!sf}],k=>{g={...G0,mode:k,f:g.f};g.msg='運転中です。扉を開ける操作をしてください。';tick()});
  btns('gb',sf?[{k:'req',t:!g.lock&&!g.open?'施錠する':'入室を要求',d:g.open||g.req},{k:'door',t:g.open?'扉を閉めて施錠':'扉を開ける'},{k:'rst',t:'リセット'},{k:'go',t:'起動'},{k:'es',t:g.es?'非常停止を戻す':'非常停止',c:'red'},{k:'ini',t:'最初に戻す'}]:[{k:'door',t:g.open?'扉を閉める':'扉を開ける'},{k:'go',t:'起動'},{k:'es',t:g.es?'非常停止を戻す':'非常停止',c:'red'},{k:'ini',t:'最初に戻す'}],act);
- btns('gf',[['none','故障なし'],['weld','K1が溶着'],['short','扉の線1が短絡']].map(([k,t])=>({k,t,p:g.f===k})),k=>{g={...G0,mode:g.mode,f:k};g.msg=k==='none'?'故障を直し、運転中に戻しました。':'故障を仕込みましたが、運転中は見分けがつきません。扉を開けてみてください。';tick()});
- $('gsay').textContent=g.msg};
+ btns('gf',[['none','故障なし'],['weld','K1が溶着'],['short','扉の線1が短絡']].map(([k,t])=>({k,t,p:g.f===k})),k=>{g={...G0,mode:g.mode,f:k};g.msg=k==='none'?'故障を直し、運転中に戻しました。':'故障を仕込みましたが、運転中は見分けがつきません。扉を開けてみてください。';tick()});say(2,g.msg)};
 const act=k=>{const sf=g.mode==='safe';
  if(k==='ini'){g={...G0,mode:g.mode,f:g.f,msg:'運転中に戻しました。'}}
  else if(k==='req'){if(!g.lock){g.lock=true;g.msg='施錠しました。リセットしてから起動します。'}else{g.req=true;g.cmd=false;g.msg='停止を指令しました。惰性で回っている間は、施錠したままです。'}}
@@ -201,26 +116,169 @@ const act=k=>{const sf=g.mode==='safe';
  else if(k==='go'){const[c1]=chans();g.msg=g.cmd?'もう運転中です。':spin()?'K1が溶着しているため、起動を押す前からモーターは回っています。止まらない状態です。':sf&&!g.en?'起動できません。先にリセットが要ります。':sf&&g.req?'起動できません。入室の要求を受けています。':!c1?'起動できません。'+(g.es?'非常停止が押されています。':'扉が開いています。'):(g.cmd=true,g.mode==='plain'&&g.open?'扉が開いているのに起動しました。短絡した線のせいです。':'起動しました。')}
  else{const was=spin();g.es=!g.es;step();g.msg=g.es?(spin()?'非常停止を押しても止まりません。溶着した接点は、制御回路では切れません。上位の遮断器で切る必要があります。':was?"非常停止で切れました。":g.sp>0?"通電はすでに切れていますが、まだ惰性で回っています。非常停止は、回っている物をその場で止めるとは限りません。":"すでに止まっています。非常停止が押されている間は、起動もリセットもできません。"):(spin()?'ボタンを戻しましたが、K1が溶着しているため、モーターは回り続けています。':'ボタンを戻しました。戻しただけでは動きません。')}
  step();tick()};
-const still=matchMedia('(prefers-reduced-motion:reduce)');let alive=false;
-const tick=()=>{step();draw();if(!alive){alive=true;last=performance.now();requestAnimationFrame(loop)}};
-const loop=t=>{const d=Math.min(.1,(t-last)/1000);last=t;const r=spin(),p=Math.round(g.sp);g.sp=Math.max(0,Math.min(100,g.sp+(r?80:-33)*d));
- if(g.req&&g.sp===0){g.req=false;g.lock=false;step();g.msg='止まったことを確かめて、解錠しました。扉を開けられます。';draw()}
- else if(g.sp===0&&g.msg.includes('惰性')){g.msg='惰性の回転も止まりました。'+(g.open?'扉は開いています。':'');draw()}
- else if(Math.round(g.sp)!==p)draw();
- if(!still.matches){ang=(ang+g.sp*3.2*d)%360;const f=$('fan');if(f)f.setAttribute('transform',`rotate(${ang} 87 125)`)}
- if(g.sp>0||r)requestAnimationFrame(loop);else alive=false};
+const tick=()=>{step();gui()};
+const coast=d=>{const r=spin();g.sp=Math.max(0,Math.min(100,g.sp+(r?80:-33)*d));if(g.req&&g.sp===0){g.req=false;g.lock=false;step();g.msg='止まったことを確かめて、解錠しました。扉を開けられます。';gui()}else if(g.sp===0&&g.msg.includes('惰性')){g.msg='惰性の回転も止まりました。'+(g.open?'扉は開いています。':'');gui()}};
 g.msg='運転中です。「入室を要求」を押して、止まってから扉が開くまでを見てください。';tick();
 
-// 4 故障探し
 const P=[['pb','入力端子 I0.6','ボタンの信号が届いているか'],['mon','画面の Q0.2','プログラムは出力しているか'],['qt','出力端子 Q0.2','PLCから電圧が出ているか'],['a1','リレーの A1−A2 間','コイルまで電圧が来ているか'],['led','リレーのLED','目で見る'],['ck','リレーの動作音','起動ボタンを押し直して聞く'],['c11','リレーの端子 11','負荷側の電源が来ているか'],['c14','リレーの端子 14','接点を通った後'],['ld','表示灯の端子','負荷まで届いているか']],
 F=[['起動ボタンの線が切れた','0000-n100','入力端子に24 Vが来ていないので、PLCは押されたことを知りません。'],['PLCの出力点が故障した','1100-n100','画面ではオンなのに、端子に電圧が出ません。画面の表示は、実際の電圧ではありません。'],['Q0.2とリレーの間の線が切れた','1110-n100','出力端子には24 V、A1−A2間には0 Vです。間の線か端子の緩みです。'],['リレーのコイルが切れた','1111+n100','LEDは点きますが、音がしません。コイルに電流が流れていません。'],['11への電源が切れた','1111+y000','リレーは動いていますが、送り出す電源がありません。ヒューズや渡り線を見ます。'],['リレーの接点が接触不良','1111+y100','11には24 V、音もするのに、14に出ません。接点が電気を通していません。'],['14と表示灯の間の線が切れた','1111+y110','14まで24 Vが来ています。その先の線です。']];
 const val=(f,i)=>{const c=F[f][1][i];return i===1?(c==='1'?'オン':'オフ'):i===4?(c==='+'?'点灯':'消灯'):i===5?(c==='y'?'あり':'なし'):c==='1'?'24 V':'0 V'};
-let ff=5,seen=new Set,done=-1;
+let ff=5,seen=new Set,done=-1,lastM=-1;const measure=i=>{if(done>=0||seen.has(i))return;seen.add(i);lastM=i;find()};
 const find=()=>{const e=$('fc');if(!e.children.length)e.innerHTML=P.map(p=>`<li><span>${p[1]}<small>${p[2]}</small></span><div></div></li>`).join('');
- P.forEach((p,i)=>{const d=e.children[i].lastChild,o=seen.has(i)||done>=0;if(o)d.innerHTML=`<output>${val(ff,i)}</output>`;else{d.innerHTML=`<button style="width:100%" aria-label="${p[1]}を調べる">${i===1||i===4?'見る':i===5?'聞く':'測る'}</button>`;d.firstChild.onclick=()=>{seen.add(i);find()}}});
- $('fk').textContent=seen.size;
- btns('fa',F.map((f,i)=>({k:i,t:f[0],d:done>=0,c:done<0?'':i===ff?'ok':i===done?'ng':''})),k=>{done=+k;find()});
+ P.forEach((p,i)=>{const d=e.children[i].lastChild,o=seen.has(i)||done>=0;if(o)d.innerHTML=`<output>${val(ff,i)}</output>`;else{d.innerHTML=`<button aria-label="${p[1]}を調べる">${i===1||i===4?'見る':i===5?'聞く':'測る'}</button>`;d.firstChild.onclick=()=>measure(i)}});
+ $('fk').textContent=seen.size;btns('fa',F.map((f,i)=>({k:i,t:f[0],d:done>=0,c:done<0?'':i===ff?'ok':i===done?'ng':''})),k=>{done=+k;find()});
  const left=F.filter((_,j)=>[...seen].every(i=>val(j,i)===val(ff,i)));
- $('fsay').textContent=done<0?(seen.size?'':'まず1か所を測ってください。'):(done===ff?(left.length>1?`当たりですが、測った結果だけでは、ほかに「${left.filter(x=>x!==F[ff]).map(x=>x[0]).join('」「')}」も残ります。実務なら、部品を替える前にもう1か所測ります。`:`正解です。${seen.size}回で1つに絞れました。`):'違います。')+F[ff][2]};
-$('fn').onclick=()=>{let n;do n=Math.floor(Math.random()*F.length);while(n===ff);ff=n;seen=new Set;done=-1;find()};find();
+ say(3,done<0?(lastM<0?'起動ボタンは押したままです。まず1か所を測ってください。':`${P[lastM][1]}：${val(ff,lastM)}`):(done===ff?(left.length>1?`当たりですが、測った結果だけでは、ほかに「${left.filter(x=>x!==F[ff]).map(x=>x[0]).join('」「')}」も残ります。部品を替える前にもう1か所測ります。`:`正解です。${seen.size}回で1つに絞れました。`):'違います。')+F[ff][2])};
+$('fn').onclick=()=>{let n;do n=Math.floor(Math.random()*F.length);while(n===ff);ff=n;seen=new Set;done=-1;lastM=-1;find()};find();
+
+const go=i=>{ch=i;document.querySelectorAll('section[data-c]').forEach((e,j)=>e.hidden=j!==i);[...$('nav').children].forEach((b,j)=>j===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));$('say').textContent=says[i];window.enter3d&&enter3d(i)};
+$('nav').innerHTML=['リレー','SR命令','安全柵','故障探し'].map(t=>`<button>${t}</button>`).join('');[...$('nav').children].forEach((b,i)=>b.onclick=()=>go(i));
+const H=['#relay','#sr','#gate','#find'];go(Math.max(0,H.indexOf(location.hash)));
+
+/* ===== 立体 ===== */
+const fail=()=>{$('msg').innerHTML='<span>この環境では立体を表示できません。右（下）の操作と説明はそのまま使えます。</span>';let l=performance.now();setInterval(()=>{const n=performance.now();coast(Math.min(.1,(n-l)/1000));l=n},50)};
+let rd;try{rd=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){}
+if(!rd)fail();else{
+const V=(x,y,z)=>new THREE.Vector3(x,y,z),st=$('stage'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+st.prepend(rd.domElement);rd.outputEncoding=THREE.sRGBEncoding;rd.toneMapping=THREE.ACESFilmicToneMapping;rd.toneMappingExposure=.82;rd.shadowMap.enabled=true;rd.shadowMap.type=THREE.PCFSoftShadowMap;
+const sc=new THREE.Scene,cam=new THREE.PerspectiveCamera(32,1,.5,400),col=h=>new THREE.Color(h).convertSRGBToLinear();
+sc.background=col('#0c0e11');sc.fog=new THREE.Fog(col('#0c0e11'),70,190);
+{const e=new THREE.Scene,B=(w,h,d,x,y,z,c,k)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({color:col(c).multiplyScalar(k),side:THREE.DoubleSide}));m.position.set(x,y,z);e.add(m)};
+B(40,40,40,0,0,0,'#23272d',1);B(12,.2,5,0,15,6,'#fff6e8',11);B(.2,14,5,-16,3,6,'#cfe4ff',5);B(.2,8,3,16,5,8,'#ffffff',6);B(16,1,.2,0,-6,17,'#9fb6cc',2);
+const p=new THREE.PMREMGenerator(rd);sc.environment=p.fromScene(e,.03).texture}
+const key=new THREE.DirectionalLight('#fff1dd',2.1);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.0006;key.shadow.normalBias=.03;sc.add(key,key.target,new THREE.HemisphereLight('#9db6d0','#1a1512',.25));
+const rim=new THREE.DirectionalLight('#6fb4ff',.7);sc.add(rim,rim.target);
+const M=(c,r=.45,m=0,o={})=>new THREE.MeshPhysicalMaterial({color:col(c),roughness:r,metalness:m,...o}),
+blue=M('#1c78bd',.36,0,{clearcoat:.35}),blueD=M('#0f4d7d',.45),yel=M('#ffb300',.38,0,{clearcoat:.4}),blk=M('#15171a',.5),gry=M('#7c848c',.5),wht=M('#dfe2e4',.42,0,{clearcoat:.2}),steel=M('#b8bec4',.32,.9),galv=M('#8f979e',.52,.75),alu=M('#c9ced3',.38,.85),cop=M('#d0692a',.26,1),brass=M('#e8b84a',.24,1),iron=M('#8d959d',.3,1),duct=M('#59616a',.6),cab=M('#1d4f9e',.4,0,{clearcoat:.3}),cabR=M('#a51c22',.45),floorM=M('#1b1e23',.34,.25),
+glass=new THREE.MeshPhysicalMaterial({color:col('#cfeaff'),roughness:.04,metalness:0,clearcoat:1,transparent:true,opacity:.13,depthWrite:false,side:THREE.DoubleSide,envMapIntensity:1.5});
+const add=(p,geo,mat,x=0,y=0,z=0,sh=true)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=sh&&!mat.transparent;m.receiveShadow=true;p.add(m);return m};
+const gc={},rb=(w,h,d,r=.12)=>{const k=[w,h,d,r]+'';if(gc[k])return gc[k];const b=Math.min(r,d/2.2),a=w/2-b,c=h/2-b,q=new THREE.Shape(),R=Math.max(.001,r-b+.02);q.moveTo(-a+R,-c);q.lineTo(a-R,-c);q.quadraticCurveTo(a,-c,a,-c+R);q.lineTo(a,c-R);q.quadraticCurveTo(a,c,a-R,c);q.lineTo(-a+R,c);q.quadraticCurveTo(-a,c,-a,c-R);q.lineTo(-a,-c+R);q.quadraticCurveTo(-a,-c,-a+R,-c);
+ const e=new THREE.ExtrudeGeometry(q,{depth:Math.max(.001,d-2*b),bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:3,curveSegments:4});e.translate(0,0,-(d-2*b)/2);return gc[k]=e};
+const bx=(p,w,h,d,m,x,y,z,r)=>add(p,rb(w,h,d,r),m,x,y,z),cy=(p,r,h,m,x,y,z,ax='y',r2=r)=>{const o=add(p,new THREE.CylinderGeometry(r2,r,h,36),m,x,y,z);if(ax==='z')o.rotation.x=Math.PI/2;if(ax==='x')o.rotation.z=Math.PI/2;return o};
+const tube=(p,pts,r,m)=>add(p,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(a=>V(...a)),false,'catmullrom',.35),Math.max(24,pts.length*14),r,10),m);
+const tex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;t.redraw=g=>{g(x,w,h);t.needsUpdate=true};t.redraw(f);return t};
+const lab=(p,t,w,h,x,y,z,bg='#ffd21a',fg='#15181b',fs=.62)=>{const k=tex(Math.round(160*w/h),160,(c,W,H)=>{c.fillStyle=bg;c.fillRect(0,0,W,H);c.fillStyle=fg;c.font=`800 ${H*fs}px "Hiragino Sans","Noto Sans JP",Arial,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(t,W/2,H*.54,W*.92)});return add(p,new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:k,roughness:.5}),x,y,z,false)};
+const gt=tex(128,128,(c)=>{const q=c.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,'rgba(255,255,255,1)');q.addColorStop(.25,'rgba(255,255,255,.45)');q.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=q;c.fillRect(0,0,128,128)});
+const glow=(p,c,s,x,y,z)=>{const m=new THREE.Sprite(new THREE.SpriteMaterial({map:gt,color:col(c),blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}));m.scale.set(s,s,1);m.position.set(x,y,z);p.add(m);return m};
+const led=(p,c,r,x,y,z,gs=r*9)=>{const m=new THREE.MeshStandardMaterial({color:col('#33393f'),emissive:col(c),emissiveIntensity:0,roughness:.3}),o=add(p,new THREE.SphereGeometry(r,20,14),m,x,y,z,false),w=glow(p,c,gs,x,y,z+r);w.visible=false;return{o,set(v){m.emissiveIntensity=v?2.6:0;w.visible=!!v;w.material.opacity=typeof v==='number'?v:.9}}};
+const flows=[],flow=(p,pts,c='#ffb52e',n=10,r=.07,sp=2.2)=>{const v=pts.map(a=>V(...a)),L=[0];for(let i=1;i<v.length;i++)L.push(L[i-1]+v[i].distanceTo(v[i-1]));const im=new THREE.InstancedMesh(new THREE.SphereGeometry(r,10,8),new THREE.MeshBasicMaterial({color:col(c).multiplyScalar(1.6),toneMapped:false}),n);im.frustumCulled=false;p.add(im);const f={on:false,v,L,im,n,sp,t:0};flows.push(f);return f};
+const m4=new THREE.Matrix4,tmp=V(0,0,0),runFlow=(f,d)=>{f.im.visible=f.on;if(!f.on)return;if(!still)f.t+=d*f.sp;const T=f.L[f.L.length-1];for(let i=0;i<f.n;i++){const q=(f.t+i*T/f.n)%T;let k=1;while(f.L[k]<q)k++;tmp.lerpVectors(f.v[k-1],f.v[k],(q-f.L[k-1])/(f.L[k]-f.L[k-1]));m4.setPosition(tmp);f.im.setMatrixAt(i,m4)}f.im.instanceMatrix.needsUpdate=true};
+const A=new THREE.Group,B=new THREE.Group,C=new THREE.Group;B.position.x=300;C.position.x=600;sc.add(A,B,C);
+const screw=(p,x,y,z,r=.16)=>{cy(p,r,.12,steel,x,y,z,'z');add(p,new THREE.BoxGeometry(r*1.5,r*.28,.03),blk,x,y,z+.065,false)};
+
+/* --- 盤 --- */
+bx(A,46,34,.5,galv,0,1,-.3,.2);
+const rail=(p,y,w,x=0)=>{bx(p,w,3.4,.25,steel,x,y,.35,.06);bx(p,w,.35,.8,steel,x,y+1.65,.6,.06);bx(p,w,.35,.8,steel,x,y-1.65,.6,.06)};rail(A,9,42);rail(A,-5,42);
+const ductF=y=>{bx(A,43,2.4,3,duct,0,y,1.3,.1);const n=58,im=new THREE.InstancedMesh(new THREE.BoxGeometry(.28,1.5,.1),blk,n);for(let i=0;i<n;i++){m4.identity();m4.setPosition(-20.8+i*.73,y,2.82);im.setMatrixAt(i,m4)}A.add(im);m4.identity()};ductF(2.4);ductF(-13);ductF(16);
+const S=.0068,mx=x=>(x-272)*S,my=y=>-(y-157)*S;
+const mkRelay=(x,name,main)=>{const g=new THREE.Group;g.position.set(x,-5,.6);A.add(g);
+ bx(g,3.2,10.4,1.8,blue,0,0,.9,.14);[[4.4,1.1],[3.2,1.7],[2,2.3]].forEach(([y,d],r)=>{bx(g,3.2,1.12,d,blue,0,y,1.7+d/2,.1);[-.75,.75].forEach(c=>{bx(g,1.05,.5,.12,blk,c,y-.12,1.7+d,.05);screw(g,c,y-.12,1.76+d,.17)});lab(g,['21      11','24      14','22      12'][r],2.7,.27,0,y+.36,1.72+d,'#1c78bd','#fff',.9)});
+ bx(g,3.2,1.1,1.5,blue,0,-4.3,2.4,.1);[-.75,.75].forEach(c=>{bx(g,1.05,.5,.12,blk,c,-4.3,3.16,.05);screw(g,c,-4.3,3.22,.17)});
+ bx(g,3.3,.98,.5,blue,0,-2.75,4.5,.1);lab(g,name,2.95,.72,0,-2.75,4.77);bx(g,3.0,1,2,wht,0,-3,3.1,.1);
+ const l=led(g,'#35ff6a',.15,1.15,-2.02,4.55,1.9);
+ const z=3.5,base=bx(g,3.05,.2,1.7,blk,0,-1.52,3.3,.06),cv=add(g,rb(3.05,2.9,2.1,.16),main?glass:glass,0,.02,3.5);cv.renderOrder=5;
+ bx(g,.12,1.5,1,iron,mx(66),my(200),z,.03);bx(g,1.1,.12,1,iron,mx(140),my(266),z,.03);cy(g,.17,1,iron,mx(155),my(205),z);
+ const cm=cop.clone();cm.emissive=col('#ff6a1a');cm.emissiveIntensity=0;const coil=new THREE.Group;g.add(coil);cy(coil,.42,.66,cm,mx(155),my(202),z);for(let i=0;i<9;i++){const t=add(coil,new THREE.TorusGeometry(.43,.04,8,32),cm,mx(155),my(202)-.32+i*.08,z);t.rotation.x=Math.PI/2}
+ [.36,-.36].forEach(d=>cy(coil,.52,.06,wht,mx(155),my(202)+d,z));
+ const arm=new THREE.Group;arm.position.set(mx(70),my(130),z);g.add(arm);bx(arm,190*S,.1,.95,iron,95*S,0,0,.03);bx(arm,.2,.24,.6,wht,203*S,0,0,.04);
+ const leaf=new THREE.Group;leaf.position.set(mx(480),my(110),z);g.add(leaf);bx(leaf,195*S,.05,.4,cop,-97*S,0,0,.02);cy(leaf,.1,.13,brass,-176*S,0,0);
+ bx(g,170*S,.05,.4,cop,mx(389),my(70),z,.02);cy(g,.1,.1,brass,mx(304),my(75),z);bx(g,170*S,.05,.4,cop,mx(389),my(150),z,.02);cy(g,.1,.1,brass,mx(304),my(145),z);
+ return{g,l,arm,leaf,cm,cv,z,set(on,led,cur){arm.tg=on?0:.197;leaf.tg=on?.103:-.103;l.set(led);cm.emissiveIntensity=cur?.22:0}}};
+const names=['K1012','K1087','K2168','K2201','K2202'].map((_,i)=>'K'+(i+1)),RL=names.map((n,i)=>mkRelay(-10.4+i*3.75,n,i===2)),K=RL[2],kx=-2.9;
+RL.forEach((r,i)=>{r.set(i>2||i===0,i>2||i===0,i>2||i===0)});
+const wm=[cab,cab,cab];RL.forEach((r,i)=>{const x=r.g.position.x;[[-.75,-.1],[.75,.15]].forEach(([c,o],j)=>{tube(A,[[x+c,-9.3,3.9],[x+c,-10.4,4.1],[x+c+o,-11.6,3],[x+c+o,-12.6,2]],.17,cab);bx(A,.5,.95,.42,yel,x+c,-10.35,4.15,.05);tube(A,[[x+c,-.6+(j?0:-.1),3.4],[x+c,.4,3.7],[x+c+o,1.6,3.1],[x+c+o,2.4,2]],.17,cab)});});
+/* PLC */
+const PL=new THREE.Group;PL.position.set(-2.9,9,.6);A.add(PL);bx(PL,11,8.4,4.2,M('#3a4149',.42,0,{clearcoat:.2}),0,0,2.1,.2);bx(PL,11,1.7,3.2,blk,0,3.3,2.9,.1);bx(PL,11,1.7,3.2,blk,0,-3.3,2.9,.1);for(let i=0;i<12;i++){[3.3,-3.3].forEach(y=>{bx(PL,.66,.9,.1,gry,-4.6+i*.835,y,4.5,.04);screw(PL,-4.6+i*.835,y+.1,4.58,.17)})}
+lab(PL,'PLC',2.4,.8,-3.9,1.6,4.24,'#3a4149','#fff',.75);const scr=tex(640,300,()=>{}),scM=add(PL,new THREE.PlaneGeometry(6.2,2.9),new THREE.MeshBasicMaterial({map:scr,toneMapped:false}),1.6,.1,4.26,false);bx(PL,6.7,3.3,.2,blk,1.6,.1,4.14,.08);
+const pls=[...Array(6)].map((_,i)=>{const l=led(PL,'#35ff6a',.1,-4.9+i*.36,.4,4.24,.9);l.set(i<3);return l});
+/* 電源・空気の飾り */
+bx(A,5.4,8,5.4,M('#a9afb5',.4,.6),-14.6,9,3.2,.15);for(let i=0;i<9;i++)bx(A,4.2,.16,.1,blk,-14.6,11.6-i*.42,5.95,.02);lab(A,'DC 24 V 電源',4.2,.8,-14.6,6.7,5.95,'#a9afb5','#15181b',.62);
+const mc=(x,n)=>{const q=new THREE.Group;q.position.set(x,9,.6);A.add(q);bx(q,4.4,7.6,4,wht,0,0,2,.18);bx(q,3.2,3.2,1.4,blk,0,.2,4.4,.14);[-1.4,0,1.4].forEach(c=>[3,-3].forEach(y=>{bx(q,1.05,1,.1,blk,c,y,4.05,.04);screw(q,c,y,4.12,.24)}));lab(q,n,2,.6,0,.2,5.12)};mc(8.2,'MC1');mc(13.2,'MC2');
+/* 表示灯 */
+const LP=new THREE.Group;LP.position.set(13.2,-5,.6);A.add(LP);bx(LP,7,8.4,2.2,M('#c4c9cd',.42,.1),0,0,1.1,.2);cy(LP,2.1,.8,steel,0,.6,2.5,'z');const lampM=new THREE.MeshPhysicalMaterial({color:col('#2c7a45'),roughness:.12,clearcoat:1,emissive:col('#35ff6a'),emissiveIntensity:0});const dm=add(LP,new THREE.SphereGeometry(1.75,36,20,0,7,0,1.45),lampM,0,.6,2.5);dm.rotation.x=Math.PI/2;const lampG=glow(LP,'#35ff6a',11,0,.6,4);lab(LP,'運転',2.4,.8,0,-2.6,2.25);screw(LP,-2.6,3.2,2.3,.25);
+/* 故障探しの配線 */
+tube(A,[[-2.9+(-.45),5.1,5.2],[-3.4,3.9,5.4],[-3.75,2.4,4.6],[-6.2,1.2,4.7],[-6.4,-5,6],[-5.4,-10.6,5.4],[-3.65,-10.4,4.6],[-3.65,-9.3,4]],.13,M('#e07b1a',.4));
+tube(A,[[-2.15,-1.7,4.4],[-1.7,-.4,5.4],[1,1.2,5.2],[8,1.3,5],[10,0,4.4],[10.6,-1.8,3]],.13,M('#e9e9e4',.4));
+/* テスター */
+const TM=new THREE.Group;TM.position.set(8.4,-9.6,5);TM.rotation.set(-.15,-.25,.05);TM.scale.setScalar(1.15);A.add(TM);bx(TM,5,8,1.8,yel,0,0,0,.5);bx(TM,4.3,7.2,1.9,blk,0,0,.1,.35);const dt=tex(512,220,()=>{});add(TM,new THREE.PlaneGeometry(3.7,1.6),new THREE.MeshBasicMaterial({map:dt,toneMapped:false}),0,2.35,1.07,false);cy(TM,1.15,.5,gry,0,-.6,1.2,'z');bx(TM,.25,1.5,.3,wht,.0,-.45,1.6,.05);[-1,1].forEach((c,i)=>cy(TM,.35,.3,i?cabR:blk,c,-2.9,1.15,'z'));
+const probe=m=>{const q=new THREE.Group;A.add(q);const b=new THREE.Group;b.rotation.x=1.05;b.rotation.z=.35*(m===blk?1:-1);q.add(b);cy(b,.02,.9,steel,0,.45,0,'y',.07);cy(b,.22,2.6,m,0,2.1,0,'y',.3);cy(b,.42,.12,m,0,.95,0);q.b=b;return q};const pR=probe(cabR),pB=probe(blk);let cR,cB;const home={r:V(11,-6.4,8.4),b:V(6.2,-6.2,8)};pR.position.copy(home.r);pB.position.copy(home.b);
+const PT=[[-2.49,12.4,5.4],[-1.3,9.1,5],[-3.32,5.8,5.4],[-3.65,-9.3,4],[-1.75,-7.02,5.4],[-2.9,-4.7,5.4],[-2.15,-.72,3.6],[-2.15,-1.92,4.2],[10.6,-1.8,3.1]],pts=PT.map((p,i)=>{const m=add(A,new THREE.TorusGeometry(.38,.06,10,30),new THREE.MeshBasicMaterial({color:col('#ffffff').multiplyScalar(1.3),toneMapped:false,depthTest:false,transparent:true}),...p,false);m.renderOrder=9;return m});
+/* リレーの電流 */
+const z0=K.z+.6-.05,P0=(x,y)=>[kx+mx(x),-5+my(y),z0+.24];
+const fl14=flow(A,[P0(480,110),P0(304,129),P0(304,140),P0(400,147),P0(474,150)],'#ffb52e',9,.035,.9),fl12=flow(A,[P0(480,110),P0(304,91),P0(304,80),P0(400,73),P0(474,70)],'#ffb52e',9,.035,.9);
+const flC=flow(A,[...Array(40)].map((_,i)=>[kx+mx(155)+Math.cos(i*.98)*.5,-5+my(202)-.3+i*.0155,K.z+.6+Math.sin(i*.98)*.5]),'#ffd27a',16,.032,2);
+const spark=glow(A,'#ff3a20',1.1,kx+mx(304),-5+my(137),K.z+1.1);
+
+const wall=(p,z)=>{const t=tex(1024,512,(c,W,H)=>{const q=c.createLinearGradient(0,0,0,H);q.addColorStop(0,'#14181d');q.addColorStop(.62,'#39424c');q.addColorStop(1,'#1b2026');c.fillStyle=q;c.fillRect(0,0,W,H);c.fillStyle='rgba(0,0,0,.28)';for(let i=0;i<32;i++)c.fillRect(i*32,0,3,H)});const m=new THREE.Mesh(new THREE.PlaneGeometry(300,90),new THREE.MeshBasicMaterial({map:t,fog:false}));m.position.set(0,33,z);p.add(m)};wall(B,-60);wall(C,-60);
+/* --- SRの操作卓 --- */
+add(B,new THREE.PlaneGeometry(400,300),floorM,0,-12,0,false).rotation.x=-Math.PI/2;
+bx(B,34,1.2,18,M('#30363d',.4,.3),0,-8,0,.3);bx(B,3,4,3,blk,0,-6,-4,.2);bx(B,29,19.2,1.6,blk,0,5.2,-4,.4);const lad=tex(1408,896,()=>{});add(B,new THREE.PlaneGeometry(27.4,17.4),new THREE.MeshBasicMaterial({map:lad,toneMapped:false}),0,5.2,-3.17,false);
+const BP=new THREE.Group;BP.position.set(-9.6,-6.2,4.4);BP.rotation.x=-.5;B.add(BP);bx(BP,11,5.4,3,M('#c97f00',.5),0,0,0,.35);const pbtn=(x,c,t)=>{cy(BP,1.25,.5,steel,x,.4,1.6,'z');const b=cy(BP,.95,.9,c,x,.4,2.15,'z');lab(BP,t,2.6,.75,x,-1.75,1.53,'#15181b','#fff',.68);return b};
+const bG=pbtn(-2.7,M('#17a34a',.25,0,{clearcoat:1,emissive:col('#17a34a'),emissiveIntensity:.15}),'起動'),bR=pbtn(2.7,M('#d3202a',.25,0,{clearcoat:1,emissive:col('#d3202a'),emissiveIntensity:.15}),'停止');bG.userData.k='go';bR.userData.k='st';
+const P2=new THREE.Group;P2.position.set(9.4,-5.4,4);P2.rotation.x=-.25;B.add(P2);bx(P2,8.6,4.8,2.6,M('#3a4149',.42),0,0,0,.2);lab(P2,'PLC',2.2,.8,2.6,.9,1.33,'#3a4149','#fff',.75);const li=['I0.6','I0.7','Q0.2'].map((t,i)=>{const x=-2.9+i*1.9;lab(P2,t,1.6,.55,x,-.2,1.33,'#3a4149','#fff',.8);return led(P2,'#35ff6a',.2,x,.75,1.35,1.9)});
+tube(B,[[-5,-6.6,7],[-2,-7.2,9],[2,-7.2,9],[5.6,-6.4,6.6]],.2,M('#19894a',.4));
+const wire1=tube(B,[[-4.6,-6.9,7.6],[-2,-7.25,10.4],[2,-7.25,10.4],[5.8,-6.7,7]],.2,cabR),wc=new THREE.Group;B.add(wc);tube(wc,[[-4.6,-6.9,7.6],[-2.6,-7.25,10],[-1.1,-7,10.7]],.2,cabR);tube(wc,[[5.8,-6.7,7],[2.6,-7.25,10],[1.1,-6.9,10.2]],.2,cabR);[[-1,-6.97,10.75],[1,-6.88,10.15]].forEach(p=>add(wc,new THREE.SphereGeometry(.16,12,10),cop,...p));const cg=glow(wc,'#ff3a20',4,0,-6.8,10.6);
+const tw=new THREE.Group;tw.position.set(14.6,-7.4,-1);B.add(tw);cy(tw,.35,5,steel,0,2,0);const tl=[['#e02a2a',5.4],['#ffb01a',7.5],['#22d655',9.6]].map(([c,y])=>{const m=new THREE.MeshPhysicalMaterial({color:col(c).multiplyScalar(.45),roughness:.15,clearcoat:1,emissive:col(c),emissiveIntensity:0,transparent:true,opacity:.92});cy(tw,1.15,1.95,m,0,y,0);const w=glow(tw,c,7,0,y,1.3);return{set(v){m.emissiveIntensity=v?.75:0;w.visible=!!v}}});cy(tw,1.2,.4,blk,0,10.8,0);
+const drawLad=()=>lad.redraw((c,W,H)=>{const k=2.7,on='#0a9a35',of='#3c4dc4';c.setTransform(1,0,0,1,0,0);c.fillStyle='#eef0f2';c.fillRect(0,0,W,H);c.fillStyle='#c9ced4';c.fillRect(0,0,W,64);c.fillStyle='#dfe3e7';c.fillRect(0,64,W,52);c.fillStyle='#1d2227';c.font='700 32px "Hiragino Sans","Noto Sans JP",sans-serif';c.textAlign='left';c.textBaseline='middle';c.fillText('Main [OB1]　オンラインモニタ中',26,34);c.fillText('▼ ネットワーク 1：起動と停止',26,92);c.setTransform(k,0,0,k,96,96);
+ const L=(x1,y1,x2,y2,o,w=3.4)=>{c.strokeStyle=o?on:of;c.lineWidth=w;c.setLineDash(o?[]:[9,6]);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.setLineDash([])},T=(t,x,y,z=17,a='center')=>{c.font=`700 ${z}px "Hiragino Sans","Noto Sans JP",sans-serif`;c.textAlign=a;c.fillText(t,x,y)};c.fillStyle='#1d2227';L(24,30,24,270,1,5);
+ (s.box==='SR'?[['S',s.i6,0],['R1',s.r,1]]:[['R',s.r,1],['S1',s.i6,0]]).forEach(([p,o,z],i)=>{const y=110+i*110;L(24,y,82,y,1);const e=(a,b,d,f)=>{c.strokeStyle=o?on:of;c.lineWidth=4.5;c.beginPath();c.moveTo(a,b);c.lineTo(d,f);c.stroke()};e(84,y-16,84,y+16);e(108,y-16,108,y+16);if(z&&s.prog==='b')e(80,y+18,112,y-18);L(110,y,178,y,o);T(z?'%I0.7 停止':'%I0.6 起動',96,y-32);T(p,190,y+1,20,'left')});
+ c.strokeStyle=s.m?on:of;c.lineWidth=4;c.strokeRect(180,70,96,186);T('%M0.0',228,56);T(s.box,228,88,20);T('Q',266,111,20,'right');L(278,110,350,110,s.m);T('(　)',366,111,24);L(384,110,424,110,s.m);T('%Q0.2',368,78);c.fillStyle=s.m?'#0a9a35':'#8a929b';c.beginPath();c.arc(366,196,30,0,7);c.fill();c.fillStyle='#fff';T(s.m?'運転':'停止',366,197,17)});
+
+/* --- 安全柵 --- */
+add(C,new THREE.PlaneGeometry(400,300),floorM,0,0,0,false).rotation.x=-Math.PI/2;for(let i=0;i<14;i++){const m=add(C,new THREE.PlaneGeometry(1.6,1.1),i%2?yel:blk,-14.8+i*1.6,.03,3.4,false);m.rotation.x=-Math.PI/2}
+const post=(p,x,h=21,z=0,w=1.1)=>bx(p,w,h,1.1,alu,x,h/2,z,.1);[-16,4.6,8.4].forEach(x=>post(C,x));bx(C,25.4,1,1,alu,-3.8,21,0,.1);[-16,8.4].forEach(x=>{post(C,x,21,-17);bx(C,1,1,16,alu,x,21,-8.5,.1)});bx(C,25.4,1,1,alu,-3.8,21,-17,.1);
+const meshP=(p,w,h,x,y,z,ry=0)=>{const q=new THREE.Group;q.position.set(x,y,z);q.rotation.y=ry;p.add(q);const nx=Math.round(w/1.15),ny=Math.round(h/1.15),m=blk,a=new THREE.InstancedMesh(new THREE.BoxGeometry(.09,h,.09),m,nx+1),b=new THREE.InstancedMesh(new THREE.BoxGeometry(w,.09,.09),m,ny+1);for(let i=0;i<=nx;i++){m4.identity();m4.setPosition(-w/2+i*w/nx,0,0);a.setMatrixAt(i,m4)}for(let i=0;i<=ny;i++){m4.setPosition(0,-h/2+i*h/ny,.05);b.setMatrixAt(i,m4)}m4.identity();a.castShadow=b.castShadow=true;q.add(a,b)};
+meshP(C,2.8,19,6.5,11,0);meshP(C,16,19,-16,11,-8.5,Math.PI/2);meshP(C,16,19,8.4,11,-8.5,Math.PI/2);meshP(C,24,19,-3.8,11,-17);
+const door=new THREE.Group;door.position.set(-15.2,0,0);C.add(door);const yf=yel;[[.6,10.9],[18.4,10.9]].forEach(([x,y])=>bx(door,1.1,18.6,1,yf,x,y,0,.12));[[9.5,1.7],[9.5,20]].forEach(([x,y])=>bx(door,18.8,1,1,yf,x,y,0,.12));bx(door,17,.7,.8,yf,9.5,10.6,0,.1);meshP(door,17,8,9.5,6.2,0);meshP(door,17,8.6,9.5,15.3,0);bx(door,4.6,2.6,1.2,yel,16.6,10.8,1,.3);cy(door,.35,1.6,steel,15.8,10.8,2.2,'z');add(door,new THREE.SphereGeometry(.95,24,18),blk,15.8,10.8,3.4);
+const bolt=bx(C,2.4,.8,.7,steel,3,10.8,1.1,.1);
+const GL=new THREE.Group;GL.position.set(4.6,10.8,1.3);C.add(GL);bx(GL,2.8,15,1.6,yel,0,0,0,.4);cy(GL,1.15,.35,steel,0,5.6,.95,'z');const mush=new THREE.Group;mush.position.set(0,5.6,1.5);GL.add(mush);cy(mush,.5,1,M('#8d1218'),0,0,-.1,'z');const mh=cy(mush,1.15,.65,M('#d3202a',.28,0,{clearcoat:1}),0,0,.65,'z',.95);mh.userData.k='es';lab(GL,'非常停止',2.2,.6,0,3.95,.83,'#c01722','#fff',.62);const rq=cy(GL,.68,.5,M('#2f8fe0',.25,0,{clearcoat:1,emissive:col('#2f8fe0'),emissiveIntensity:.4}),0,2.4,1,'z');rq.userData.k='req';lab(GL,'入室要求',2.2,.55,0,1.25,.83,'#15181b','#fff',.62);const lk=led(GL,'#ffb01a',.3,0,-3.2,.85,3.2);lab(GL,'施錠',1.5,.55,0,-4.2,.83,'#15181b','#fff',.62);
+/* 羽根車 */
+const FN=new THREE.Group;FN.position.set(-5.8,11,-9.5);C.add(FN);add(FN,new THREE.TorusGeometry(8,.45,16,80),M('#4d565f',.35,.7),0,0,0);bx(FN,3,9,4,M('#30363d',.4,.4),0,-7,-3.4,.3);cy(FN,2.6,6,M('#2d6d8f',.4,.3,{clearcoat:.4}),0,0,-4.5,'z');for(let i=0;i<14;i++){const f=add(FN,new THREE.BoxGeometry(.18,.55,5),M('#2d6d8f',.4,.3),Math.cos(i*.449)*2.75,Math.sin(i*.449)*2.75,-4.5);f.rotation.z=i*.449-Math.PI/2}
+const rot=new THREE.Group;FN.add(rot);const bl=new THREE.Shape;bl.moveTo(-.7,1);bl.bezierCurveTo(-2.6,3.5,-2.4,6.6,-1,7.4);bl.bezierCurveTo(1,7.7,2.3,7,2.3,6.2);bl.bezierCurveTo(1.7,4,.9,2.4,.7,1);const bg=new THREE.ExtrudeGeometry(bl,{depth:.16,bevelEnabled:true,bevelSize:.06,bevelThickness:.06,bevelSegments:2});const red=M('#d8322a',.3,.2,{clearcoat:.7});for(let i=0;i<5;i++){const q=new THREE.Group;q.rotation.z=i*Math.PI*.4;rot.add(q);const m=add(q,bg,red,0,0,0);m.rotation.y=.42}cy(rot,1.7,1.5,steel,0,0,.2,'z',1.4);cy(rot,.5,.5,brass,0,0,1.1,'z');
+/* 操作柱 */
+const CP=new THREE.Group;CP.position.set(15.2,0,1.5);C.add(CP);bx(CP,9.6,22,1,M('#a9b0b6',.45,.5),0,11.6,0,.25);cy(CP,.6,2,steel,0,.6,0);
+const SR=new THREE.Group;SR.position.set(0,18,1.6);CP.add(SR);bx(SR,7.4,7.2,2.4,yel,0,0,0,.25);bx(SR,7.4,.9,2.7,blk,0,3.5,0,.08);bx(SR,7.4,.9,2.7,blk,0,-3.5,0,.08);lab(SR,'安全リレー',4.8,.95,-.4,2.4,1.22,'#ffb300','#15181b',.72);const sl=['入力1','入力2','許可','離れを確認'].map((t,i)=>{const y=1.15-i*1.12;lab(SR,t,i===3?4.4:2.6,.78,i===3?1:.1,y,1.22,'#ffb300','#15181b',.72);return led(SR,'#35ff6a',.27,-2.3,y,1.24,2.3)});
+const OR=new THREE.Group;OR.position.copy(SR.position);CP.add(OR);bx(OR,5.4,5,2.4,gry,0,0,0,.2);lab(OR,'普通のリレー',4.6,.9,0,.6,1.22,'#7c848c','#fff',.62);const ol=led(OR,'#35ff6a',.27,0,-.8,1.24,2.3);
+const con=(y,n)=>{const q=new THREE.Group;q.position.set(0,y,1.4);CP.add(q);bx(q,7,4.7,1.4,wht,0,0,-.1,.2);bx(q,4.2,3.9,.2,blk,.9,0,.62,.08);lab(q,n,1.5,1,-2.4,.9,.62);[1.35,-1.35].forEach(v=>{bx(q,.9,.8,.6,cop,.5,v,.95,.06);cy(q,.3,.2,brass,.95,v,1.05,'x')});const mv=new THREE.Group;q.add(mv);bx(mv,.35,3.3,.6,cop,0,0,.95,.06);[1.35,-1.35].forEach(v=>cy(mv,.3,.2,brass,-.25,v,1.05,'x'));bx(mv,1.2,.8,.5,M('#2f8fe0',.4),.7,0,.95,.06);const gg=add(q,rb(4.3,4,1.5,.15),glass,.9,0,1);gg.renderOrder=5;const w=glow(q,'#ff3a20',4,1.1,0,1.9);return{q,mv,w}};const k1=con(11.4,'K1'),k2=con(5.9,'K2');
+const sig=c=>new THREE.MeshStandardMaterial({color:col('#24303a'),emissive:col(c),emissiveIntensity:0,roughness:.4}),s1=sig('#22ff66'),s2=sig('#22ff66');tube(C,[[6,13.6,2.2],[8.6,14.6,3.4],[10,18.6,3.6],[11.6,19.2,3.4]],.16,s1);const s2t=tube(C,[[6,12.6,2.2],[8.9,13.4,3.6],[10.4,17.4,3.8],[11.6,18,3.4]],.16,s2);const shortG=glow(C,'#ff3a20',4,8.8,14.7,4);
+const fk=flow(C,[[15.7,13.6,3.5],[15.7,12.7,3.3],[16.15,12.7,3.3],[16.15,10.1,3.3],[15.7,10.1,3.3],[15.7,8.1,3.3]],'#ffb52e',7,.13,3),fk2=flow(C,[[15.7,8.1,3.3],[15.7,7.2,3.3],[16.15,7.2,3.3],[16.15,4.6,3.3],[15.7,4.6,3.3],[15.7,2.4,3.3]],'#ffb52e',7,.13,3);
+tube(C,[[15.2,1.6,1.4],[14,.4,-1],[9,.4,-4],[0,.4,-8],[-5.8,1.4,-11],[-5.8,3,-13]],.35,blk);const ff2=flow(C,[[15.2,2,1.6],[14,.95,-1],[9,.95,-4],[0,.95,-8],[-5.6,1.6,-11]],'#ffb52e',22,.17,6);
+
+/* --- 視点 --- */
+const VW=[{g:A,c:[-2.9,-5.55,4.1],w:5.2,h:6.3,d:[.2,.07,1]},{g:B,c:[.6,3.1,0],w:37,h:29,d:[.1,.2,1]},{g:C,c:[2,12.6,0],w:41,h:29,d:[.2,.1,1]},{g:A,c:[1.6,1.7,3],w:26,h:31,d:[.1,.05,1]}];
+let yaw=0,pit=0,zm=1,cp=V(0,0,60),ct=V(0,0,0),first=true;
+const goal=()=>{const v=VW[ch],t=Math.tan(cam.fov*Math.PI/360),D=Math.max(v.h/2/t,v.w/2/(t*cam.aspect))*zm,d=V(...v.d).normalize(),a=Math.atan2(d.x,d.z)+yaw,b=Math.max(-.1,Math.min(1.1,Math.asin(d.y)+pit)),c=V(...v.c).add(v.g.position);return[c.clone().add(V(Math.sin(a)*Math.cos(b),Math.sin(b),Math.cos(a)*Math.cos(b)).multiplyScalar(D)),c,D]};
+window.enter3d=i=>{yaw=pit=0;zm=1;const v=VW[i],c=V(...v.c).add(v.g.position),far=ct.distanceTo(c)>100;A.visible=i===0||i===3;B.visible=i===1;C.visible=i===2;if(far)first=true;const k=Math.max(v.w,v.h);
+ key.position.copy(c).add(V(-.5,.9,1.1).multiplyScalar(k*(i===0?2:1.2)));key.target.position.copy(c);const o=key.shadow.camera,e=k*(i===0?1.4:.8);o.left=o.bottom=-e;o.right=o.top=e;o.near=.1;o.far=k*5;o.updateProjectionMatrix();rim.position.copy(c).add(V(k,k*.4,-k*.3));rim.target.position.copy(c)};
+const size=()=>{const w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;rd.setPixelRatio(Math.min(devicePixelRatio,2));rd.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};const ro=new ResizeObserver(size);ro.observe(st);size();
+let dn=null;st.onpointerdown=e=>{if(e.target.closest('button,a'))return;dn={x:e.clientX,y:e.clientY,yaw,pit,m:0};st.setPointerCapture(e.pointerId)};st.onpointermove=e=>{if(!dn)return;const dx=e.clientX-dn.x,dy=e.clientY-dn.y;dn.m=Math.max(dn.m,Math.hypot(dx,dy));yaw=Math.max(-.9,Math.min(.9,dn.yaw-dx*.006));if(e.pointerType==='mouse')pit=Math.max(-.4,Math.min(.8,dn.pit+dy*.005))};st.onpointercancel=()=>dn=null;
+const ray=new THREE.Raycaster;st.onpointerup=e=>{const d=dn;dn=null;if(!d||d.m>6)return;const r=st.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ if(ch===3){let b=-1,bd=26;pts.forEach((p,i)=>{const q=p.getWorldPosition(V(0,0,0)).project(cam),h=Math.hypot((q.x+1)/2*r.width-x,(1-q.y)/2*r.height-y);if(!seen.has(i)&&h<bd){bd=h;b=i}});if(b>=0)measure(b);return}
+ ray.setFromCamera({x:x/r.width*2-1,y:1-y/r.height*2},cam);const h=ray.intersectObjects(ch===1?[bG,bR]:ch===2?[mh,rq]:[])[0],k=h&&h.object.userData.k;if(ch===1&&k){s[k]=!s[k];sr()}if(ch===2&&k){if(k==='es')act('es');else if(g.mode==='safe'&&!g.open&&!g.req)act('req')}};
+st.addEventListener('wheel',e=>{e.preventDefault();zm=Math.max(.45,Math.min(1.6,zm*(1+e.deltaY*.001)))},{passive:false});$('rst').onclick=()=>{yaw=pit=0;zm=1};
+const frost=M('#8fb0c6',.6,0,{clearcoat:.3});
+/* 札 */
+const tagE={},tg=(id,t,o,x,y,z,c='')=>({id,t,p:V(x,y,z).add(o.position),c});
+const drawTags=L=>{const w=st.clientWidth,h=st.clientHeight,k=new Set;L.forEach(a=>{k.add(a.id);let e=tagE[a.id];if(!e){e=tagE[a.id]=document.createElement('b');$('tags').append(e)}if(e.textContent!==a.t)e.textContent=a.t;e.className=a.c;const q=a.p.project(cam);e.style.transform=`translate(${((q.x+1)/2*w).toFixed(1)}px,${((1-q.y)/2*h).toFixed(1)}px) translate(-50%,-50%)`});for(const i in tagE)if(!k.has(i)){tagE[i].remove();delete tagE[i]}};
+const ap=(o,k,t,q)=>o[k]+=(t-o[k])*q,meter=t=>dt.redraw((c,W,H)=>{c.fillStyle='#b9c9b4';c.fillRect(0,0,W,H);c.fillStyle='#101410';c.font='800 128px "Hiragino Sans",Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(t,W/2,H*.55,W*.9)});let mt='';
+const plcS=v=>scr.redraw((c,W,H)=>{c.fillStyle='#0d2233';c.fillRect(0,0,W,H);c.fillStyle='#9fd4ff';c.font='700 46px "Hiragino Sans","Noto Sans JP",sans-serif';c.textAlign='left';c.textBaseline='middle';c.fillText('モニタ',30,60);c.font='800 88px Arial,"Hiragino Sans",sans-serif';c.fillStyle=v==='オン'?'#45ff84':'#fff';c.fillText('Q0.2  '+v,30,190)});let ps='';
+let last=performance.now(),T=0,ready=false;
+const cablePts=(a,b)=>{const m=a.clone().lerp(b,.5);m.y-=2.2;m.z+=2;return new THREE.CatmullRomCurve3([a,m,b])},mkC=m=>{const o=new THREE.Mesh(new THREE.BufferGeometry,m);A.add(o);return o};cR=mkC(cabR);cB=mkC(blk);let ck='';
+const frame=t=>{requestAnimationFrame(frame);const el=Math.max(0,(t-last)/1000),d=Math.min(.05,el);last=t;T+=d;coast(Math.min(.5,el));if(document.hidden)return;const e=still?1:1-Math.exp(-d*5),q=still?1:1-Math.exp(-d*26),L=[];
+ const[gp,gt2,D]=goal();if(first){cp.copy(gt2).add(gp.clone().sub(gt2).multiplyScalar(still?1:1.35));ct.copy(gt2);first=false}cp.lerp(gp,e);ct.lerp(gt2,e);cam.position.copy(cp);cam.lookAt(ct);cam.updateMatrixWorld();sc.fog.near=D*1.6;sc.fog.far=D*4.5;
+ if(ch===0||ch===3){const f=ch===3,rev=!f||done>=0;let on,lv,cur;K.cv.material=f&&!rev&&!seen.has(5)?frost:glass;if(f){on=(rev||seen.has(5))&&F[ff][1][5]==='y';lv=(rev||seen.has(4))&&F[ff][1][4]==='+';cur=on}else{on=pulled||stuck;lv=rv>=6?.35+.55*(rv-6)/18:0;cur=rf!=='open'&&rv>0}
+  K.set(on,lv,cur);RL.forEach(r=>{ap(r.arm.rotation,'z',r.arm.tg,q);ap(r.leaf.rotation,'z',r.leaf.tg,q)});fl14.on=!f&&on;fl12.on=!f&&!on;flC.on=!f&&cur;flC.sp=.4+rv/12;spark.visible=!f&&rf==='weld';
+  lampM.emissiveIntensity=!f&&on?1.6:0;lampG.visible=!f&&on;pls[3].set(!f);const s3=f?(rev||seen.has(1)?val(ff,1):'？'):'オン';if(s3!==ps){ps=s3;plcS(s3)}
+  pts.forEach((p,i)=>{p.visible=f&&!seen.has(i)&&done<0;const k=1+(still?0:.18*Math.sin(T*4+i));p.scale.set(k,k,k);p.quaternion.copy(cam.quaternion)});[TM,pR,pB,cR,cB].forEach(o=>o.visible=f);
+  if(f){const mm=lastM>=0&&![1,4,5].includes(lastM),v=mm?val(ff,lastM):'- - -';if(v!==mt){mt=v;meter(v)}const tr=mm?V(...PT[lastM]):home.r,tb=lastM===3&&mm?V(-2.15,-9.3,4):mm?V(-7.5,5.8,5.4):home.b;pR.position.lerp(tr,e*1.2>1?1:e*1.2);pB.position.lerp(tb,e);
+   const key2=pR.position.toArray().concat(pB.position.toArray()).map(x=>x.toFixed(1))+'';if(key2!==ck){ck=key2;[[cR,pR,V(9.7,-12.6,6.6)],[cB,pB,V(7.3,-12.8,6)]].forEach(([c,p,h])=>{p.updateMatrixWorld(true);const a=p.b.localToWorld(V(0,3.4,0));c.geometry.dispose();c.geometry=new THREE.TubeGeometry(cablePts(a,h),30,.13,8)})}
+   if(mm&&lastM!==3)L.push(tg('com','黒：0 V端子',A,-7.5,7.1,5.4));if(!rev&&!seen.has(4))L.push(tg('q4','LED ？',A,-2.9,-5.9,5.4));
+   P.forEach((p,i)=>{if(seen.has(i)||done>=0)L.push(tg('m'+i,['','','','K3のA1−A2：','LED ','音 ','K3の11：','K3の14：',''][i]+val(ff,i),A,PT[i][0]+[0,0,0,.75,-1.15,0,2.9,2.9,0][i],PT[i][1]+[1.2,2.1,0,-1.7,1.12,1.3,1.3,0,0][i],PT[i][2],['24 V','オン','点灯','あり'].includes(val(ff,i))?'g':'r'))})}
+  else{const X=(id,t,x,y,c)=>L.push(tg(id,t,A,kx+mx(x),-5+my(y),K.z+.7,c));X('11','11',497,110,'y');X('12','12',497,60,on?'':'y');X('14','14',497,160,on?'y':'');X('ar','鉄片',70,64);X('co',rf==='open'?'コイル（断線）':'コイル',155,292,rf==='open'?'r':'');if(rf==='weld')X('we','溶着',300,196,'r')}}
+ if(ch===1){if(srDirty){srDirty=false;drawLad()}const t0=2.15;ap(bG.position,'z',s.go?t0-.45:t0,q);ap(bR.position,'z',s.st?t0-.45:t0,q);li[0].set(s.i6);li[1].set(!s.cut&&(s.wire==='a'?s.st:!s.st));li[2].set(s.m);wire1.visible=!s.cut;wc.visible=s.cut;tl[2].set(s.m);tl[0].set(!s.m);tl[1].set(false);if(s.cut)L.push(tg('cut','停止の線が断線',B,0,-9.1,11,'r'))}
+ if(ch===2){const[c1,c2]=chans(),sf=g.mode==='safe',r=spin();if(!still)rot.rotation.z-=g.sp*.055*d*2.2;ap(door.rotation,'y',g.open?-1.75:0,still?1:1-Math.exp(-d*4));const lk1=sf&&g.lock&&!g.open;ap(bolt.position,'x',lk1?3:4.6,q);lk.set(lk1);ap(mush.position,'z',g.es?1.15:1.5,q);SR.visible=sf;OR.visible=!sf;ol.set(g.cmd);[c1,c2,g.en,!g.k1&&!g.k2].forEach((v,i)=>sl[i].set(v));k2.q.visible=sf;s2t.visible=sf;s1.emissiveIntensity=c1?1.3:0;s2.emissiveIntensity=c2?1.3:0;
+  const we=g.k1&&!g.cmd;ap(k1.mv.position,'x',g.k1?1.4:2.2,q);ap(k2.mv.position,'x',g.k2?1.4:2.2,q);k1.w.visible=we;k2.w.visible=false;shortG.visible=g.f==='short';fk.on=r;fk2.on=r&&sf;ff2.on=r;
+  L.push(tg('sp','回転 '+Math.round(g.sp)+'%',C,-5.8,19.4,-1,g.sp>0?(g.open?'r':'g'):''));L.push(tg('k1','K1 '+(g.k1?(we?'溶着':'閉'):'開'),C,12.8,10.4,3,we?'r':g.k1?'g':''));if(sf)L.push(tg('k2','K2 '+(g.k2?'閉':'開'),C,12.8,4.9,3,g.k2?'g':''));if(g.f==='short')L.push(tg('sh','短絡',C,8.8,16.6,4,'r'))}
+ flows.forEach(f=>runFlow(f,d));rd.render(sc,cam);drawTags(L);if(!ready){ready=true;$('msg').remove()}};
+enter3d(ch);requestAnimationFrame(frame);}
 }</script></body></html>
