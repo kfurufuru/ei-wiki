@@ -34,7 +34,7 @@ dl{margin:0}dt{font-weight:900;font-size:14px;color:var(--blue);margin-top:10px}
 .btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
 .good{border-color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}.bad{border-color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
 .key{display:flex;gap:16px;font-size:13px;color:var(--sub);flex-wrap:wrap}.key i{display:inline-block;width:22px;height:5px;margin-right:5px;vertical-align:middle;border-radius:2px}
-.key .ln{height:0;border-top:2px solid var(--blue);border-radius:0}.key .da{border-top-style:dashed}#sldbox h3{font-size:16px;margin:16px 0 4px}
+.key .ln{height:0;border-top:2px solid var(--blue);border-radius:0}.key .da{border-top-style:dashed}#sldbox>h3{font-size:16px;margin:16px 0 4px}
 svg{display:block;width:100%;max-width:400px;margin:auto}
 svg text{font:700 13px "Hiragino Sans","Noto Sans JP",sans-serif;fill:var(--ink);stroke:none}
 svg g[data-id]{cursor:pointer}.hl{fill:transparent;stroke:none}svg g.on text{fill:var(--red)}svg g.on .hl{fill:var(--red);opacity:.16}
@@ -49,7 +49,7 @@ section h2{font-size:clamp(22px,2.6vw,29px);margin-bottom:10px}section>p{max-wid
 #flat .key{gap:2px 14px}#flat svg{max-width:420px}#more{max-width:420px;margin:8px auto 0}
 #zone,#flow,#mk{display:none}#flat #flow,#flat #mk{display:inline;pointer-events:none}#flat #zone{display:inline;fill:var(--blue);fill-opacity:.08;stroke:var(--blue);stroke-dasharray:3 4}
 #flow path{fill:none;stroke:var(--live);stroke-width:6;stroke-linecap:round;stroke-dasharray:0 16;animation:fl .9s linear infinite}@keyframes fl{from{stroke-dashoffset:16}to{stroke-dashoffset:0}}
-.pt circle{fill:#d10f1b;stroke:#fff;stroke-width:1.5}.pt path{stroke:#fff;stroke-width:2.6;stroke-linecap:round}.pt .ring{fill:none;stroke:#d10f1b;stroke-width:2.5;animation:rg 1.2s ease-out infinite}@keyframes rg{to{r:19px;opacity:0}}svg g[data-id]:focus:not(:focus-visible){outline:none}.nar{display:none}.arc{fill:#ffd21f;stroke:#c4161f;stroke-width:2}.ban rect{fill:#c4161f}#mk .ban text{fill:#fff}svg.ask g[data-id]:not(.on) text{display:none}
+.pt circle{fill:#d10f1b;stroke:#fff;stroke-width:1.5}.pt path{stroke:#fff;stroke-width:2.6;stroke-linecap:round}.pt .ring{fill:none;stroke:#d10f1b;stroke-width:2.5;animation:rg 1.2s ease-out infinite}@keyframes rg{to{r:19px;opacity:0}}svg g[data-id]:focus:not(:focus-visible){outline:none}.nar{display:none}.arc{fill:#ffd21f;stroke:#c4161f;stroke-width:2}.ban rect{fill:#c4161f}#mk .ban text{fill:#fff}svg.ask g[data-id]:not(.on) text,svg:not(.ask) .ex{display:none}.ex{pointer-events:none}#fs h3{font-size:14px;margin:0 0 2px}
 @media(prefers-reduced-motion:reduce){#flat #flow{display:none}.pt .ring{animation:none;r:12px}}
 @media(max-width:900px){.nar{display:inline}#fs{display:flex;flex-direction:column}#fs .key{order:1;margin-top:8px}#app{grid-template-columns:minmax(0,1fr)}#stage{height:44vh;min-height:270px;z-index:2;border-bottom:1.5px solid var(--line)}#side{border:0}.cols{grid-template-columns:minmax(0,1fr);gap:16px}}
 </style></head><body>
