@@ -32,3 +32,9 @@ lint はブラックリスト方式で「既知の誤り値」しか止められ
 - [ ] `python scripts/check_content_rules.py --self-test` → `python scripts/check_content_rules.py` が FAIL 0
 - [ ] `mkdocs build --strict` が通る
 - [ ] 残件台帳 `RENOVATION-PLAN-2026-07.md` を更新した（消化した行を「済」、新たに分かった課題を追加）
+
+## 公開の判定（`CLAUDE.md` の「公開（main へのマージ）の委任」）
+
+- 判定: 委任でマージする／確認を取る（理由）
+- 監査: 回数・誤りの指摘の数・反映と見送りの内訳・最後に監査した commit（回答の全文は PR コメントに貼る。個人情報・工場固有の情報・手元のパスは伏せる）
+- 「原本未照合・二次資料」の記述が1件でもあれば、委任でマージしない

@@ -80,6 +80,7 @@ gh run list --limit 3
 
 - **コミット前確認必須**: 承認なしでgit commitしない
 - **push前確認**: mainブランチへのpushは必ず確認を取る
+- **PR 経由の公開は別扱い**: 作業ブランチへの commit・push は確認不要。PR のマージは `CLAUDE.md` の「公開（main へのマージ）の委任」に従う。このとき Step 4 の `git push origin main` は実行しない
 - **build --strict**: 警告をエラーとして扱い、警告ゼロを目標とする
 
 ## 完了宣言
