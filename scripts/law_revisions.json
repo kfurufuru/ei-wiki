@@ -15,6 +15,7 @@
     "docs/02-teiatsu/insulation-monitoring.md",
     "docs/02-teiatsu/motor-control.md",
     "docs/03-keiso/explosion-proof.md",
+    "docs/04-sekkei/cable-route.md",
     "docs/04-sekkei/fault-current.md",
     "docs/04-sekkei/wiring-method.md",
     "docs/05-hozen/insulation-management.md",
@@ -33,6 +34,8 @@
     "Mp-Ch_1-Se_3-Ss_1-At_11",
     "Mp-Ch_1-Se_3-Ss_2-At_14",
     "Mp-Ch_1-Se_3-Ss_2-At_15",
+    "Mp-Ch_2-Se_1-At_21",
+    "Mp-Ch_2-Se_7-At_47",
     "Mp-Ch_3-Se_1-At_57",
     "Mp-Ch_3-Se_1-At_58",
     "Mp-Ch_3-Se_3-At_65",
@@ -47,6 +50,7 @@
    "pages": [
     "docs/01-koatsu/juhenden.md",
     "docs/03-keiso/koji-kanryo.md",
+    "docs/03-koji-kenshu/asbuilt-review.md",
     "docs/03-koji-kenshu/schedule-review.md",
     "docs/03-koji-kenshu/test-report-review.md",
     "docs/04-sekkei/investment-flow.md",
@@ -82,6 +86,7 @@
    "amendment_enforcement_date": "2026-12-02",
    "pages": [
     "docs/03-keiso/lightning-surge.md",
+    "docs/03-koji-kenshu/asbuilt-review.md",
     "docs/03-koji-kenshu/test-report-review.md",
     "docs/04-sekkei/renovation-design.md",
     "docs/04-sekkei/standards.md",
@@ -115,6 +120,7 @@
     "docs/02-teiatsu/inverter.md",
     "docs/03-keiso/explosion-proof.md",
     "docs/03-keiso/level.md",
+    "docs/03-koji-kenshu/asbuilt-review.md",
     "docs/03-koji-kenshu/procedure-review.md",
     "docs/03-koji-kenshu/sekou-kanri.md",
     "docs/03-koji-kenshu/site-patrol.md",
@@ -137,6 +143,7 @@
    ],
    "anchors": [
     "Mp-Pa_1-Ch_2_4-At_24_11",
+    "Mp-Pa_1-Ch_2_4-At_24_13",
     "Mp-Pa_1-Ch_3-Se_2-At_34_2_7",
     "Mp-Pa_1-Ch_4-At_36",
     "Mp-Pa_1-Ch_4-At_38",
@@ -409,6 +416,7 @@
    "revision_id": "324AC0000000100_20261218_508AC0000000098",
    "amendment_enforcement_date": "2026-12-18",
    "pages": [
+    "docs/03-koji-kenshu/asbuilt-review.md",
     "docs/03-koji-kenshu/material-receiving.md",
     "docs/03-koji-kenshu/schedule-review.md",
     "docs/03-koji-kenshu/sekou-kanri.md",
@@ -426,7 +434,8 @@
     "Mp-Ch_3-Se_1-At_22",
     "Mp-Ch_3-Se_2-At_24_8",
     "Mp-Ch_4-At_26",
-    "Mp-Ch_4-At_26_4"
+    "Mp-Ch_4-At_26_4",
+    "Mp-Ch_7-At_40_3"
    ]
   },
   "331CO0000000273": {
@@ -452,12 +461,15 @@
    "revision_id": "324M50004000014_20261001_508M60000800082",
    "amendment_enforcement_date": "2026-10-01",
    "pages": [
+    "docs/03-koji-kenshu/asbuilt-review.md",
     "docs/03-koji-kenshu/schedule-review.md",
     "docs/04-sekkei/quote-review.md"
    ],
    "anchors": [
     "Mp-At_13_12",
-    "Mp-At_13_16"
+    "Mp-At_13_16",
+    "Mp-At_26",
+    "Mp-At_28"
    ]
   },
   "331AC0000000120": {
