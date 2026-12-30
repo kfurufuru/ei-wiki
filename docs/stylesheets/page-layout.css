@@ -81,15 +81,23 @@ body:not(:has(.ei-page--procedure)) .ei-bar__list a.is-done { border-color: colo
   padding: 0.3rem; border-radius: 0 0 0.4rem 0.4rem;
   background: var(--md-default-bg-color); box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.3);
 }
-.ei-bar__more > ul { left: auto !important; right: 0; }
 .ei-bar details > ul a { min-height: 2.2rem; border: 0; border-radius: 0.2rem; }
+/* 目次 ▾: 大きな見出しと小見出しの一覧。広い画面では2列にして、送らずに見渡せるようにする */
+.ei-bar .ei-bar__more > ul { left: auto; right: 0; width: min(36rem, 100vw - 1.6rem); columns: 2; column-gap: 0.6rem; box-sizing: border-box; }
+.ei-bar .ei-bar__more > ul a { height: auto; min-height: 1.5rem; padding-block: 0.15rem; white-space: normal; line-height: 1.4; }
+.ei-bar .ei-bar__more > ul > li { break-inside: avoid; }
+.ei-bar .ei-bar__more > ul > li > a { font-weight: 700; }
+.ei-bar .ei-bar__more > ul ul { margin-left: 0.6rem; border-left: 1px solid var(--md-default-fg-color--lighter); }
 .ei-bar details > ul a[aria-current] { background: color-mix(in srgb, var(--md-typeset-a-color) 14%, transparent); }
 .ei-focus-end { display: none; }
 @media screen and (max-width: 44.9em) {
   .ei-bar { padding: 0 0.4rem; }
   .ei-bar__pages > summary { max-width: 42vw; overflow: hidden; }
-  /* 半端に見せず「今の節 ▾」だけにする。JS が無ければ、横に送れる列のまま */
-  .ei-bar__list:has(~ .ei-bar__more:not([hidden])) { visibility: hidden; }
+  /* 半端に見せず「今の節 ▾」だけにする */
+  .ei-bar__list { visibility: hidden; }
+  .ei-bar .ei-bar__more { position: static; }
+  .ei-bar .ei-bar__more > ul { left: 0.4rem; right: 0.4rem; width: auto; columns: auto; }
+  .ei-bar .ei-bar__more > ul a { min-height: 2.2rem; }
 }
 
 /* ---- 3. 題名の扉 -------------------------------------------------------------- */

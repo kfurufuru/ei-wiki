@@ -69,7 +69,16 @@
         <li><a href="#{{ h.id }}" title="{{ h.title | e }}">{{ h.label | e }}</a></li>
       {% endfor %}
     </ul>
-    <details class="ei-bar__more" hidden><summary>ほか ▾</summary><ul></ul></details>
+    <details class="ei-bar__more">
+      <summary>目次 ▾</summary>
+      <ul>
+        {% for h in page.meta.ei_bar %}
+          <li><a href="#{{ h.id }}">{{ h.title | e }}</a>
+            {% if h.sub %}<ul>{% for s in h.sub %}<li><a href="#{{ s.id }}">{{ s.title | e }}</a></li>{% endfor %}</ul>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </details>
     <input type="checkbox" id="ei-portal-toggle" class="ei-bar__toggle">
     <label class="ei-bar__portal" for="ei-portal-toggle">他のWiki ▾</label>
     <button type="button" class="ei-bar__focus" hidden>集中</button>
