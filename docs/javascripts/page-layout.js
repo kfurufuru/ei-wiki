@@ -19,8 +19,8 @@
   function bar(root, on) {
     var list = root.querySelector('.ei-bar__list');
     var more = root.querySelector('.ei-bar__more');
-    var label = more.querySelector('summary');
-    var menu = more.querySelector('ul');
+    var label = more.querySelector('summary > span');
+    var menu = more.querySelector('.ei-bar__menu');
     var items = Array.prototype.slice.call(list.children);
     function target(a) { return document.getElementById(decodeURIComponent(a.hash.slice(1))); }
     var heads = items.map(function (li) { return target(li.firstElementChild); });
@@ -39,7 +39,7 @@
     }
     function paint() {
       var inMenu = current >= 0 && items[current].hidden;
-      label.textContent = inMenu ? items[current].textContent.trim() + ' ▾' : '目次 ▾';
+      label.textContent = inMenu ? items[current].textContent.trim() : '目次';
       more.classList.toggle('is-current', inMenu);
       function set(a, v) { if (v) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); } }
       items.forEach(function (li, i) {
@@ -188,7 +188,7 @@
     page.querySelectorAll('.ei-step, .ei-step-note').forEach(function (x) { x.remove(); });
     page.querySelectorAll('.ei-s > ol').forEach(function (ol) {
       var n = ol.start || 1;
-      ol.before(el('p', 'ei-step-note', '番号を押すと「今ここ」の印が付きます（ページ全体で1か所だけ）。印はページを離れると消えます。作業の記録にはなりません。'));
+      if (!all.length) { ol.before(el('p', 'ei-step-note', '番号を押すと「今ここ」の印が付きます（ページ全体で1か所だけ）。印はページを離れると消えます。作業の記録にはなりません。')); }
       ol.classList.add('is-ready');
       Array.prototype.forEach.call(ol.children, function (li, i) {
         var b = el('button', 'ei-step', String(n + i));
