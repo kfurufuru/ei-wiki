@@ -44,7 +44,14 @@ section{padding:clamp(28px,4vw,52px) max(16px,2.5vw);max-width:1240px;margin:aut
 section h2{font-size:clamp(22px,2.6vw,29px);margin-bottom:10px}section>p{max-width:70ch}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.cols h3{font-size:18px;margin-bottom:4px}
 .cols p{max-width:44ch}.src{font-size:14px;color:var(--sub)}a{color:var(--blue)}
-@media(max-width:900px){#app{grid-template-columns:minmax(0,1fr)}#stage{height:44vh;min-height:270px;z-index:2;border-bottom:1.5px solid var(--line)}#side{border:0}.cols{grid-template-columns:minmax(0,1fr);gap:16px}}
+#flat{position:absolute;inset:0;z-index:3;overflow:auto;background:var(--bg);padding:8px 12px 12px}.f2 #labs,.f2 #tools,.f2 #wait{visibility:hidden}
+#flat .fb{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:6px}#why{font-size:14px;line-height:1.5}#to3{flex:none}
+#flat .key{gap:2px 14px}#flat svg{max-width:420px}#more{max-width:420px;margin:8px auto 0}
+#zone,#flow,#mk{display:none}#flat #flow,#flat #mk{display:inline;pointer-events:none}#flat #zone{display:inline;fill:var(--blue);fill-opacity:.08;stroke:var(--blue);stroke-dasharray:3 4}
+#flow path{fill:none;stroke:var(--live);stroke-width:6;stroke-linecap:round;stroke-dasharray:0 16;animation:fl .9s linear infinite}@keyframes fl{from{stroke-dashoffset:16}to{stroke-dashoffset:0}}
+.pt circle{fill:#d10f1b;stroke:#fff;stroke-width:1.5}.pt path{stroke:#fff;stroke-width:2.6;stroke-linecap:round}.pt .ring{fill:none;stroke:#d10f1b;stroke-width:2.5;animation:rg 1.2s ease-out infinite}@keyframes rg{to{r:19px;opacity:0}}svg g[data-id]:focus:not(:focus-visible){outline:none}.nar{display:none}.arc{fill:#ffd21f;stroke:#c4161f;stroke-width:2}.ban rect{fill:#c4161f}#mk .ban text{fill:#fff}svg.ask g[data-id]:not(.on) text{display:none}
+@media(prefers-reduced-motion:reduce){#flat #flow{display:none}.pt .ring{animation:none;r:12px}}
+@media(max-width:900px){.nar{display:inline}#fs{display:flex;flex-direction:column}#fs .key{order:1;margin-top:8px}#app{grid-template-columns:minmax(0,1fr)}#stage{height:44vh;min-height:270px;z-index:2;border-bottom:1.5px solid var(--line)}#side{border:0}.cols{grid-template-columns:minmax(0,1fr);gap:16px}}
 </style></head><body>
 <header><a href="../juhenden/#tansen-kessenzu">← 受変電設備概論（解説と根拠）へ戻る</a><h1>キュービクルの中を歩く</h1>
 <p>6,600 V で受けた電気を 100 V・200 V に下げる箱です。機器をタップすると、役割と単線結線図での位置が分かります。</p></header>
@@ -53,7 +60,8 @@ section h2{font-size:clamp(22px,2.6vw,29px);margin-bottom:10px}section>p{max-wid
 <div class="row" id="views" aria-label="見る場所"></div>
 <div id="app">
  <div id="stage"><div id="wait">3D を読み込んでいます。先に単線結線図と説明を使えます。<noscript>この教材は JavaScript で動きます。同じ内容は受変電設備概論で読めます。</noscript></div><div id="labs"></div>
- <div id="tools"><button id="door">扉を閉める</button><button id="zin" aria-label="近づく">＋</button><button id="zout" aria-label="離れる">−</button></div></div>
+ <div id="tools"><button id="to2">2D で見る</button><button id="door" hidden>扉を閉める</button><button id="zin" aria-label="近づく" hidden>＋</button><button id="zout" aria-label="離れる" hidden>−</button></div>
+ <div id="flat" tabindex="0" role="region" aria-label="2D の系統図" hidden><div class="fb"><span id="why" role="status"></span><button id="to3">3D で見る</button></div><div id="fs"></div><div id="more" class="btns"></div></div></div>
  <div id="side"><div id="panel" aria-live="polite"></div>
  <div id="sldbox"><h3>単線結線図（上が電源、下が負荷）</h3><div class="key"><span><i style="background:var(--live)"></i>電圧がかかっている</span><span><i style="background:var(--dead)"></i>電源から切り離されている</span><span id="kchg"><i style="background:var(--chg)"></i>切り離したが、電荷が残るおそれ</span><span><i class="ln"></i>検出</span><span><i class="ln da"></i>「開け」の命令</span></div><div id="sld"></div></div></div>
 </div>
@@ -67,8 +75,8 @@ section h2{font-size:clamp(22px,2.6vw,29px);margin-bottom:10px}section>p{max-wid
 </div></section>
 <section style="padding-top:0"><h2>この模型の前提</h2>
 <p>CB 形（遮断器と継電器で守る形式）の屋外キュービクルを、一例として組み立てた説明用の模型です。機器の並び・寸法・色は設備ごとに違います。電柱は低く縮め、制御線と、一部の機器の接地線は省きました。接地は A 種を緑、B 種を青緑で描き分け、別々に大地へ落としています。変圧器から MCCB までは、主幹の遮断器を省いています。光る点は電力が送られる向きを表し、交流の電子の動きではありません。低圧側に発電機や太陽光発電設備はない、という前提です。</p>
+<p>3D を出せない端末では、2D の系統図に切り替わります。開閉・問題・採点は同じ物です。部品当てだけは手がかりが変わり、実物の形ではなく、図記号とつながり方から探します。実物の見分け方は、上の「実物の写真で見分ける目印」で補ってください。</p>
 <p><b>操作の練習は、順序の理屈を学ぶためのものです。</b>実際の停電作業は、その事業場の保安規程と作業手順書に従い、事業者が定めた作業の指揮者（<a href="https://laws.e-gov.go.jp/law/347M50002000032#Mp-Pa_2-Ch_5-Se_5-At_350">労働安全衛生規則 第350条</a>）の直接の指揮で行います。電気主任技術者は、保安を監督する立場です。開いた開閉器への施錠・表示・監視人のどれかを置くこと、放電、検電、短絡接地、送電前の安全確認は、<a href="https://laws.e-gov.go.jp/law/347M50002000032#Mp-Pa_2-Ch_5-Se_3-At_339">同 第339条</a>が事業者に求めています。施錠を検電より先にする順序と、放電の後の再検電は、条文ではなく実務の手順です（<a href="../../05-hozen/outage-work/">停電作業</a>）。</p>
 <p class="src">機器の役割・保護の分担・断路器の操作順は、<a href="../juhenden/">受変電設備概論</a>と<a href="../breaker/">遮断器・断路器</a>に合わせています。接地抵抗値は<a href="../../guidelines/grounding-inspection/">接地点検ガイドライン</a>を参照してください。PC の適用上限（変圧器 300 kVA・コンデンサ 50 kvar）と PF・S 形の上限（300 kVA）は、高圧受電設備規程などによるとされる実務値で、<b>原本未照合</b>です。</p></section>
-<script src="three-r128.min.js"></script>
 <script src="app.js"></script>
 </body></html>
