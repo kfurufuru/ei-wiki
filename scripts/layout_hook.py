@@ -1,10 +1,11 @@
 """記事の種類（page_layout）で本文の見せ方を変える MkDocs hook。
 
-mkdocs.yml の `hooks:` から読まれる。frontmatter に `page_layout` を書いたページだけに効き、
-書いていないページの HTML は 1 文字も変えない。
+mkdocs.yml の `hooks:` から読まれる。最初の ## が「30秒まとめ」の記事は、何も書かなくても reading になる。
+索引（index.md）と、「30秒まとめ」の無いページ（用語集・計算ツールなど）の HTML は 1 文字も変えない。
 
-frontmatter:
-  page_layout: figure | procedure | reading
+frontmatter（自動で決まるものと変えたいときだけ書く）:
+  page_layout: figure | procedure | reading | none   # none は元の見た目のまま
+    procedure は、本文の番号つきの列がすべて「順に行う手順」のページだけに書く（番号に「今ここ」の印が付くため）
   page_layout_labels:        # 上の目次バーに出す短い名前（見出しの全文: 短い名前）
     単線結線図の読み方（…）: 単線結線図
   page_layout_figure:        # figure 型だけ。左に固定する図
@@ -14,15 +15,22 @@ frontmatter:
     regions:                 # 表の「記号」列の先頭の語: 図の中の範囲 [[x, y, 幅, 高さ], …]（SVG の座標）
       VCB: [[4, 546, 84, 47]]
 
-見出しや表が変わって対応が外れたら、黙って壊れずにビルドを止める。
+題名の扉に入れるのは、まとめの短い文だけ。危険・注意の箱、箇条書き、表、長いまとめは、元の順のまま本文に置く。
+
+frontmatter に書いた指定が見出しや表と合わなくなったら、黙って壊れずにビルドを止める。
+自動の記事が節に分けられないときは、元の見た目のまま出し、ビルドの記録に残す。
 """
 import html as html_lib
 import json
+import logging
 import re
+from html.parser import HTMLParser
 
 from mkdocs.exceptions import PluginError
 
+log = logging.getLogger("mkdocs.hooks.layout")
 LAYOUTS = ("figure", "procedure", "reading")
+LEAD_MAX = 220  # 扉に入れるまとめの字数の上限
 META_SLOT = "<!--ei-meta-->"
 KEYS = {"page_layout", "page_layout_labels", "page_layout_figure"}
 DANGER = re.compile(r'<(?:div|details) class="[^"]*\b(?:danger|warning|failure|error|caution|attention)\b')
@@ -43,6 +51,68 @@ def _balanced(fragment):
         len(re.findall(rf"<{t}[\s>]", fragment)) == len(re.findall(rf"</{t}>", fragment))
         for t in ("div", "details", "figure", "table", "ul", "ol", "section", "blockquote")
     )
+
+
+class _Blocks(HTMLParser):
+    """いちばん外側の要素を (タグ, HTML) の列にする。"""
+    VOID = {"hr", "br", "img", "input", "source", "wbr", "col"}
+
+    def __init__(self, fragment):
+        super().__init__(convert_charrefs=False)
+        self.src, self.out, self.depth, self.tag, self.start = fragment, [], 0, "", 0
+        self.lines = [0]
+        for m in re.finditer("\n", fragment):
+            self.lines.append(m.end())
+        self.feed(fragment)
+
+    def _pos(self):
+        line, col = self.getpos()
+        return self.lines[line - 1] + col
+
+    def handle_starttag(self, tag, attrs):
+        if not self.depth:
+            self.tag, self.start = tag, self._pos()
+        if tag not in self.VOID:
+            self.depth += 1
+        elif not self.depth:
+            self.out.append((tag, self.src[self.start:self._pos() + len(self.get_starttag_text())]))
+
+    def handle_startendtag(self, tag, attrs):
+        if not self.depth:
+            self.out.append((tag, self.get_starttag_text()))
+
+    def handle_endtag(self, tag):
+        self.depth -= 1
+        if not self.depth:
+            self.out.append((self.tag, self.src[self.start:self.src.index(">", self._pos()) + 1]))
+
+
+def _short(title):
+    """目次バーに出す名前: 後ろの（…）と「 — 」の後ろ、先頭の「1. 」を省く。"""
+    s = re.sub(r"^\d+\.\s*", "", title)
+    s = re.split(r"\s+—\s+", s)[0]
+    s = re.sub(r"(?:（[^（）]*）|\([^()]*\))\s*$", "", s).strip()
+    return "根拠" if s.startswith("根拠") else s or title
+
+
+def _split_lead(head, lead):
+    """題名の部分と最初の節を (扉の左, 扉の右, 本文に置く残り) に分ける。残りは元の順のまま。"""
+    cut = head.index("</h1>") + len("</h1>")
+    h1, extra = head[:cut], [b for b in _Blocks(head[cut:]).out if b[0] != "hr"]
+    if any(tag != "p" for tag, _ in extra):  # 題名の直後に危険の箱など: まとめより先に読ませる
+        return h1, "", ["".join(b for _, b in extra), lead]
+    h1 += "".join(b for _, b in extra)
+    blocks = [b for b in _Blocks(lead).out if b[0] != "hr"]
+    n = 1
+    while n < len(blocks) and blocks[n][0] == "p":
+        n += 1
+    rest = blocks[n:]
+    text = _plain("".join(b for _, b in blocks[1:n]))
+    if n == 1 or len(text) > LEAD_MAX or DANGER.search("".join(b for _, b in blocks[1:n])):
+        return h1, "", [lead]
+    if rest and not rest[0][1].startswith('<div class="admonition'):
+        return h1, "", [lead]
+    return h1, "".join(b for _, b in blocks[:n]), ["".join(b for _, b in rest)] if rest else []
 
 
 def _attach_regions(page, section, conf):
@@ -76,16 +146,21 @@ def _attach_regions(page, section, conf):
 
 def on_page_content(html, page, config, files):
     used = {k for k in page.meta if str(k).startswith("page_layout")}
-    if not used:
+    first = re.search(r"<h2[\s>].*?</h2>", html, re.S)
+    if page.meta.get("page_layout") == "none" or (not used and (
+            page.file.name == "index" or not first or "30秒" not in _plain(first.group(0)))):
         return html
     if used - KEYS:
         _fail(page, f"知らない項目がある: {sorted(used - KEYS)}")
-    layout = page.meta.get("page_layout")
+    layout = page.meta.get("page_layout", "reading")
     if layout not in LAYOUTS:
         _fail(page, f"{layout!r} は使えない。{LAYOUTS} のどれかにする")
 
     head, *sections = re.split(r"(?=<h2[\s>])", html)
-    if len(sections) < 2 or not all(_balanced(s) for s in [head, *sections]):
+    if len(sections) < 2 or "</h1>" not in head or not all(_balanced(s) for s in [head, *sections]):
+        if not used:
+            log.info("page_layout (%s): 節に分けられないので、元の見た目のまま出す", page.file.src_uri)
+            return html
         _fail(page, "## の見出しで節に分けられない（箱の中に ## がある可能性）")
 
     # 上の目次バー
@@ -100,18 +175,25 @@ def on_page_content(html, page, config, files):
                for i, t in re.findall(r'<h3\b[^>]*?\bid="([^"]+)"[^>]*>(.*?)</h3>', s, re.S)]
         if title.startswith("根拠"):
             sub = []  # 照合や是正の記録は、学ぶときに選ばないので目次に出さない（本文には残る）
-        bar.append({"id": m.group(1), "title": title, "label": labels.pop(title, title), "sub": sub})
+        bar.append({"id": m.group(1), "title": title, "label": labels.pop(title, _short(title)), "sub": sub})
     if labels:
         _fail(page, f"page_layout_labels に、本文に無い見出しがある: {list(labels)}")
+    names = [b["label"] for b in bar]
+    for b in bar:
+        if names.count(b["label"]) > 1:  # 縮めて同じ名前になったら、全文に戻す
+            b["label"] = b["title"]
     page.meta["ei_bar"] = bar
 
     # 題名の扉（H1 と「30秒まとめ」）
-    if not bar[0]["title"].startswith("30秒"):
+    if "30秒" not in bar[0]["title"]:
         _fail(page, "最初の ## が「30秒まとめ」ではない")
-    if DANGER.search(head + sections[0]):
-        _fail(page, "題名の下か30秒まとめに危険・注意の箱がある（扉に入れると目立たなくなるので本文へ出す）")
-    out = [f'<div class="ei-hero"><div class="ei-hero__title">{META_SLOT}{head}</div>'
-           f'<div class="ei-hero__lead">{sections[0]}</div></div>']
+    title, lead, rest = _split_lead(head, sections[0])
+    if lead:
+        out = [f'<div class="ei-hero"><div class="ei-hero__title">{META_SLOT}{title}</div>'
+               f'<div class="ei-hero__lead">{lead}</div></div>']
+    else:
+        out = [f'<div class="ei-hero ei-hero--title"><div class="ei-hero__title">{META_SLOT}{title}</div></div>']
+    out += [f'<section class="ei-s">{s}</section>' for s in rest]
 
     conf = page.meta.get("page_layout_figure")
     if (layout == "figure") != bool(conf):

@@ -57,7 +57,7 @@
 {% if page and page.meta and page.meta.ei_bar %}
   <nav class="ei-bar" aria-label="このページの目次">
     <details class="ei-bar__pages">
-      <summary>{{ page.title }} ▾</summary>
+      <summary><span>{{ page.title }}</span>&nbsp;▾</summary>
       <ul>
         {% for p in (page.parent.children if page.parent else []) if p.is_page %}
           <li><a href="{{ p.url | url }}"{% if p == page %} class="is-here"{% endif %}>{{ p.title or p.file.name }}</a></li>
@@ -70,14 +70,14 @@
       {% endfor %}
     </ul>
     <details class="ei-bar__more">
-      <summary>目次 ▾</summary>
-      <ul>
+      <summary><span>目次</span>&nbsp;▾</summary>
+      <div class="ei-bar__menu"><ul>
         {% for h in page.meta.ei_bar %}
           <li><a href="#{{ h.id }}">{{ h.title | e }}</a>
             {% if h.sub %}<ul>{% for s in h.sub %}<li><a href="#{{ s.id }}">{{ s.title | e }}</a></li>{% endfor %}</ul>{% endif %}
           </li>
         {% endfor %}
-      </ul>
+      </ul></div>
     </details>
     <input type="checkbox" id="ei-portal-toggle" class="ei-bar__toggle">
     <label class="ei-bar__portal" for="ei-portal-toggle">他のWiki ▾</label>

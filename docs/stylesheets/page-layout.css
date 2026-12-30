@@ -1,7 +1,7 @@
 /* ============================================================
-   page-layout.css — frontmatter に page_layout を書いたページだけの見せ方（試作）
+   page-layout.css — 「30秒まとめ」のある記事の見せ方（どのページに効くかは scripts/layout_hook.py）
    HTML は scripts/layout_hook.py と overrides/main.html、動きは javascripts/page-layout.js。
-   すべての規則を .ei-page の有無で絞り、書いていないページには効かせない。
+   すべての規則を .ei-page の有無で絞り、索引や用語集には効かせない。
    骨組み（帯・目次バー・扉・危険の注意）は型によらず同じにする。型で変えるのは本文だけ。
    ============================================================ */
 body:has(.ei-page) {
@@ -64,6 +64,10 @@ body:has(.ei-page) .md-top { top: calc(var(--ei-top) + var(--ei-bar) + 0.6rem); 
 .ei-bar a:hover, .ei-bar summary:hover, .ei-bar button:hover, .ei-bar__portal:hover { color: var(--md-typeset-a-color); }
 .ei-bar :focus-visible, .ei-focus-end:focus-visible, .ei-page .ei-step:focus-visible { outline: 2px solid var(--md-typeset-a-color); outline-offset: -2px; }
 .ei-bar details { position: relative; flex: none; }
+/* 長い題名・節の名前は「…」で縮め、バーを画面より広げない */
+.ei-bar summary > span { overflow: hidden; text-overflow: ellipsis; }
+.ei-bar .ei-bar__more { flex: 0 1 auto; min-width: 0; }
+.ei-bar__more > summary { max-width: 14rem; }
 .ei-bar__pages > summary { font-weight: 700; padding-left: 0; border-right: 1px solid var(--md-default-fg-color--lighter); }
 .ei-bar__list { display: flex; flex: 1 1 0; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .ei-bar__list li { flex: none; }
@@ -76,28 +80,32 @@ body:not(:has(.ei-page--procedure)) .ei-bar__list a.is-done { border-color: colo
   border: 1px solid var(--md-default-fg-color--lighter); border-radius: 0.7rem;
 }
 .ei-bar a.is-here { font-weight: 700; color: var(--md-typeset-a-color); }
-.ei-bar details > ul {
+.ei-bar__pages > ul, .ei-bar__menu {
   position: absolute; top: 100%; left: 0; min-width: 11rem; max-height: calc(100vh - 6rem); overflow: auto;
   padding: 0.3rem; border-radius: 0 0 0.4rem 0.4rem;
   background: var(--md-default-bg-color); box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.3);
 }
-.ei-bar details > ul a { min-height: 2.2rem; border: 0; border-radius: 0.2rem; }
+.ei-bar details ul a { min-height: 2.2rem; border: 0; border-radius: 0.2rem; }
+.ei-bar__pages > ul { max-width: calc(100vw - 0.8rem); box-sizing: border-box; }
+.ei-bar .ei-bar__pages > ul a { height: auto; white-space: normal; line-height: 1.4; }
 /* 目次 ▾: 大きな見出しと小見出しの一覧。広い画面では2列にして、送らずに見渡せるようにする */
-.ei-bar .ei-bar__more > ul { left: auto; right: 0; width: min(36rem, 100vw - 1.6rem); columns: 2; column-gap: 0.6rem; box-sizing: border-box; }
-.ei-bar .ei-bar__more > ul a { height: auto; min-height: 1.5rem; padding-block: 0.15rem; white-space: normal; line-height: 1.4; }
-.ei-bar .ei-bar__more > ul > li { break-inside: avoid; }
-.ei-bar .ei-bar__more > ul > li > a { font-weight: 700; }
-.ei-bar .ei-bar__more > ul ul { margin-left: 0.6rem; border-left: 1px solid var(--md-default-fg-color--lighter); }
-.ei-bar details > ul a[aria-current] { background: color-mix(in srgb, var(--md-typeset-a-color) 14%, transparent); }
+.ei-bar__menu { left: auto; right: 0; width: min(36rem, 100vw - 1.6rem); box-sizing: border-box; }
+.ei-bar__menu > ul { columns: 2; column-gap: 0.6rem; }
+.ei-bar .ei-bar__menu > ul a { height: auto; min-height: 1.5rem; padding-block: 0.15rem; white-space: normal; line-height: 1.4; }
+.ei-bar .ei-bar__menu > ul > li { break-inside: avoid; }
+.ei-bar .ei-bar__menu > ul > li > a { font-weight: 700; }
+.ei-bar .ei-bar__menu > ul ul { margin-left: 0.6rem; border-left: 1px solid var(--md-default-fg-color--lighter); }
+.ei-bar details ul a[aria-current] { background: color-mix(in srgb, var(--md-typeset-a-color) 14%, transparent); }
 .ei-focus-end { display: none; }
 @media screen and (max-width: 44.9em) {
   .ei-bar { padding: 0 0.4rem; }
-  .ei-bar__pages > summary { max-width: 42vw; overflow: hidden; }
+  .ei-bar__pages > summary { max-width: 42vw; }
   /* 半端に見せず「今の節 ▾」だけにする */
   .ei-bar__list { visibility: hidden; }
   .ei-bar .ei-bar__more { position: static; }
-  .ei-bar .ei-bar__more > ul { left: 0.4rem; right: 0.4rem; width: auto; columns: auto; }
-  .ei-bar .ei-bar__more > ul a { min-height: 2.2rem; }
+  .ei-bar__menu { left: 0.4rem; right: 0.4rem; width: auto; }
+  .ei-bar__menu > ul { columns: auto; }
+  .ei-bar .ei-bar__menu > ul a { min-height: 2.2rem; }
 }
 
 /* ---- 3. 題名の扉 -------------------------------------------------------------- */
@@ -108,6 +116,7 @@ body:not(:has(.ei-page--procedure)) .ei-bar__list a.is-done { border-color: colo
   color: #fff; font-size: 0.82rem; line-height: 1.75;
 }
 .md-typeset .ei-hero h1 { margin: 0.5rem 0 0; font-size: 2.3rem; color: #fff; }
+.md-typeset .ei-hero--title { grid-template-columns: minmax(0, 1fr); padding-block: 0.8rem; padding-inline: max(1.6rem, calc((100% - 52rem) / 2)); }
 .md-typeset .ei-hero h2 { margin: 0; padding: 0; border: 0; font-size: 0.72rem; color: rgba(255, 255, 255, 0.8); }
 .md-typeset .ei-hero p { margin: 0.2rem 0 0; }
 .md-typeset .ei-hero a { color: #fff; }
@@ -198,6 +207,7 @@ body.ei-focus .md-typeset .ei-s:not(.ei-split) > :is(p, ul, ol, h3, h4) { max-wi
 /* ---- 9. 狭い画面・印刷 ---------------------------------------------------------- */
 @media screen and (max-width: 59.9375em) {
   .md-typeset .ei-hero { grid-template-columns: minmax(0, 1fr); padding: 0.9rem 0.8rem; }
+  .md-typeset .ei-hero--title { padding-inline: 0.8rem; }
   .md-typeset .ei-hero h1 { font-size: 1.7rem; }
   .md-typeset .ei-s, .md-typeset .ei-chatgpt-prompt { width: calc(100% - 1.6rem); }
 }

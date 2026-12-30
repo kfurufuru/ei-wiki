@@ -93,6 +93,10 @@ last_verified: 2026-01-15
 - `template-procedure.md` — 作業手順系
 - `template-trouble.md` — トラブルシューティング系
 
+### 記事の見せ方（目次バー・題名の扉）
+- 最初の `##` が「30秒まとめ」の記事は、`scripts/layout_hook.py` が自動で新しい見せ方にする。索引・用語集・計算ツールは元のまま
+- 番号つきの列がすべて「順に行う手順」のページだけ、frontmatter に `page_layout: procedure` を書く（番号に「今ここ」の印が付く）。元の見た目に戻すページは `page_layout: none`。ほかの指定は `layout_hook.py` の冒頭にある
+
 ### タグ運用ルール（Phase 2-K4 タグ統制で確立）
 - タグは**統制語彙30語のみ**使用。新タグ追加・表記揺れ禁止（定義: `docs/reference/tags.md`）
 - 内訳: 分野11（高圧/低圧/計装/設計/保全/トラブル/工事管理/安全/法規・保安/省エネ/生成AI）＋主題14＋用途5
