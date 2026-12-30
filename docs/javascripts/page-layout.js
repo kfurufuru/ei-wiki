@@ -1,5 +1,5 @@
 /* page_layout を指定したページの動き（scripts/layout_hook.py・stylesheets/page-layout.css と組）。
-   1. 上の目次バー: 現在の節の表示と、入りきらない節の「ほか」への移動
+   1. 上の目次バー: 現在の節の表示と、見出しの一覧「目次 ▾」
    2. 集中モード: 帯を消す
    3. figure 型: 表の行に合わせて、左に固定した図を動かし、機器を枠で囲む
    4. procedure 型: 番号を押すと「今の手順」に印を付ける（保存しない）
@@ -22,48 +22,56 @@
     var label = more.querySelector('summary');
     var menu = more.querySelector('ul');
     var items = Array.prototype.slice.call(list.children);
-    var heads = items.map(function (li) {
-      return document.getElementById(decodeURIComponent(li.firstElementChild.hash.slice(1)));
-    });
+    function target(a) { return document.getElementById(decodeURIComponent(a.hash.slice(1))); }
+    var heads = items.map(function (li) { return target(li.firstElementChild); });
+    var links = Array.prototype.slice.call(menu.querySelectorAll('a')); // 大きな見出しと小見出し（本文の順）
+    var spots = links.map(target);
     var current = -1;
+    var here = -1; // links の中で、いま読んでいる見出し
     var phone = window.matchMedia('(max-width: 44.9em)');
     var portal = document.getElementById('ei-portal-toggle');
 
     function fit() {
-      menu.textContent = '';
-      items.forEach(function (li) { li.hidden = false; });
-      more.hidden = true;
-      if (phone.matches) { // スマホ幅: 全部を「今の節 ▾」の中へ
-        more.hidden = false;
-        items.forEach(function (li) { li.hidden = true; menu.appendChild(li.cloneNode(true)).hidden = false; });
-      } else if (list.scrollWidth > list.clientWidth) {
-        more.hidden = false;
-        // 後ろから順に「ほか」へ移す
-        for (var i = items.length - 1; i >= 0 && list.scrollWidth > list.clientWidth; i--) { items[i].hidden = true; }
-        items.forEach(function (li) { if (li.hidden) { menu.appendChild(li.cloneNode(true)).hidden = false; } });
-      }
+      // 入りきらない節は後ろから隠す（全部の見出しは「目次 ▾」にある）。スマホ幅では全部隠し、「今の節 ▾」だけにする
+      items.forEach(function (li) { li.hidden = phone.matches; });
+      for (var i = items.length - 1; i >= 0 && list.scrollWidth > list.clientWidth; i--) { items[i].hidden = true; }
       paint();
     }
     function paint() {
       var inMenu = current >= 0 && items[current].hidden;
-      label.textContent = inMenu ? items[current].textContent.trim() + ' ▾' : 'ほか ▾';
+      label.textContent = inMenu ? items[current].textContent.trim() + ' ▾' : '目次 ▾';
       more.classList.toggle('is-current', inMenu);
-      root.querySelectorAll('.ei-bar__list a, .ei-bar__more a').forEach(function (a) {
-        var i = items.findIndex(function (li) { return li.firstElementChild.hash === a.hash; });
-        a.classList.toggle('is-done', i < current);
-        if (i === current) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); }
+      function set(a, v) { if (v) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); } }
+      items.forEach(function (li, i) {
+        li.firstElementChild.classList.toggle('is-done', i < current);
+        set(li.firstElementChild, i === current);
       });
+      links.forEach(function (a, i) { set(a, i === here); });
+    }
+    function last(list, line) {
+      var n = 0;
+      list.forEach(function (h, i) { if (h && h.getBoundingClientRect().top <= line) { n = i; } });
+      return n;
     }
     function spy() {
       var line = root.getBoundingClientRect().bottom + 40;
-      var n = 0;
-      heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top <= line) { n = i; } });
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) { n = items.length - 1; }
-      if (n !== current) {
-        current = n;
-        if (items[n].hidden || more.classList.contains('is-current')) { fit(); } else { paint(); }
-      }
+      var end = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      var n = end ? items.length - 1 : last(heads, line);
+      var m = end ? links.length - 1 : last(spots, line);
+      if (n === current && m === here) { return; }
+      var moved = n !== current;
+      current = n;
+      here = m;
+      // 「目次 ▾」が節の名前に変わると幅が変わるので、入る数を測り直す
+      if (moved && (items[n].hidden || more.classList.contains('is-current'))) { fit(); } else { paint(); }
     }
+    // 開いたら、いま読んでいる見出しが見える位置まで一覧を送る
+    on(more, 'toggle', function () {
+      if (!more.open) { return; }
+      menu.style.maxHeight = (window.innerHeight - menu.getBoundingClientRect().top - 8) + 'px'; // 下の端を画面内に収める
+      var a = links[here];
+      if (a) { menu.scrollTop += a.getBoundingClientRect().top - menu.getBoundingClientRect().top - menu.clientHeight / 2; }
+    });
     on(window, 'scroll', spy, { passive: true });
     var ro = new ResizeObserver(fit);
     ro.observe(root);

@@ -96,7 +96,9 @@ def on_page_content(html, page, config, files):
         if not m:
             _fail(page, "## の見出しに ID が無い")
         title = _plain(re.sub(r'<a class="headerlink".*?</a>', "", m.group(2), flags=re.S))
-        bar.append({"id": m.group(1), "title": title, "label": labels.pop(title, title)})
+        sub = [{"id": i, "title": _plain(re.sub(r'<a class="headerlink".*?</a>', "", t, flags=re.S))}
+               for i, t in re.findall(r'<h3\b[^>]*?\bid="([^"]+)"[^>]*>(.*?)</h3>', s, re.S)]
+        bar.append({"id": m.group(1), "title": title, "label": labels.pop(title, title), "sub": sub})
     if labels:
         _fail(page, f"page_layout_labels に、本文に無い見出しがある: {list(labels)}")
     page.meta["ei_bar"] = bar
