@@ -2716,6 +2716,14 @@ CANARIES = [
     ("docs/03-koji-kenshu/asbuilt-review.md", "**通電の前に直す A がある回路には、通電させません**", "危ない食い違いが残る回路に通電しないこと"),
     ("docs/03-koji-kenshu/asbuilt-review.md", "**直した回路の試験もやり直し**", "つなぎ替えた後に試験し直すこと"),
     ("docs/03-koji-kenshu/asbuilt-review.md", "引渡しから**10年間**保存します", "建設業者の完成図の保存期間（建設業法施行規則 第26条第5項第一号・第28条第2項）"),
+    # 2026-12-30: 試運転計画。止める・直す・戻すときの安全の文。
+    ("docs/03-koji-kenshu/commissioning-review.md", "**非常停止を戻しただけでは、また入らない**", "非常停止を戻したときに再起動しないことの確認"),
+    ("docs/03-koji-kenshu/commissioning-review.md", "**原因が分かるまで、入れ直しません**", "保護が働いた後に、原因不明のまま入れ直さないこと"),
+    ("docs/03-koji-kenshu/commissioning-review.md", "**ポンプを空のまま回さない**", "空運転をさせないこと"),
+    ("docs/03-koji-kenshu/commissioning-review.md", "**設備管理者の錠とは別に、触る人が全員、自分の錠と札を掛ける**", "触る人が自分の錠を掛けること"),
+    ("docs/03-koji-kenshu/commissioning-review.md", "危ない所が無くなるまで、非常停止を戻しません**", "非常停止の後の再起動"),
+    ("docs/03-koji-kenshu/commissioning-review.md", "**近づかず、盤を開けず、離れて**", "煙・火花・漏れのときの退避"),
+    ("docs/03-koji-kenshu/commissioning-review.md", "**作業のために付けた短絡接地は、外した**", "動かす前に短絡接地を外すこと"),
     # 2026-11-25: 省エネ法の定期報告の提出方法と期限（省エネポータル・施行規則第36条第1項）。
     ("docs/08-energy/energy-law.md", "| 提出方法 | 原則 **EEGS**（省エネ法・温対法・フロン法電子報告システム）で作成・提出 |", "定期報告の提出方法（原則 EEGS）"),
     ("docs/08-energy/energy-law.md", "| 提出期限 | 毎年度**7月末日**まで（施行規則第36条第1項） |", "定期報告の提出期限と根拠条文"),
