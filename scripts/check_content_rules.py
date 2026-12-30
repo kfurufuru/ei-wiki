@@ -2724,6 +2724,16 @@ CANARIES = [
     ("docs/03-koji-kenshu/commissioning-review.md", "危ない所が無くなるまで、非常停止を戻しません**", "非常停止の後の再起動"),
     ("docs/03-koji-kenshu/commissioning-review.md", "**近づかず、盤を開けず、離れて**", "煙・火花・漏れのときの退避"),
     ("docs/03-koji-kenshu/commissioning-review.md", "**作業のために付けた短絡接地は、外した**", "動かす前に短絡接地を外すこと"),
+    # 2026-12-30: 施工管理5ページの全体像。安全の項目が任意に読めないようにする文と、要の項目。
+    ("docs/03-koji-kenshu/procedure-review.md", "**安全に関わる行は、印が無くても必ず守ります。**", "印の無い安全の行が任意に読めないこと"),
+    ("docs/03-koji-kenshu/schedule-review.md", "**安全に関わる行は、印が無くても必ず守ります。**", "印の無い安全の行が任意に読めないこと"),
+    ("docs/03-koji-kenshu/test-report-review.md", "**安全に関わる行は、印が無くても必ず守ります。**", "印の無い安全の行が任意に読めないこと"),
+    ("docs/03-koji-kenshu/photo-review.md", "**安全に関わる行は、印が無くても必ず守ります。**", "印の無い安全の行が任意に読めないこと"),
+    ("docs/04-sekkei/wiring-method.md", "**安全に関わる行は、印が無くても必ず守ります。**", "印の無い安全の行が任意に読めないこと"),
+    ("docs/03-koji-kenshu/schedule-review.md", "- 🟠 遅れを取り戻すために、試験の日数を削らない", "遅れても試験を削らないこと"),
+    ("docs/03-koji-kenshu/procedure-review.md", 'H --> M["単体の動作<br/>電動機を回す"]', "インターロックの確認が電動機を回す前にあること"),
+    ("docs/03-koji-kenshu/test-report-review.md", "開放・施錠・検電・放電をする。高圧だった電路は、短絡接地も要る", "全体像の測り直しの安全処置"),
+    ("docs/03-koji-kenshu/photo-review.md", "- 🟠 停電できない、または位置を確かめられないときは、始めない", "全体像の掘る前の停止条件"),
     # 2026-11-25: 省エネ法の定期報告の提出方法と期限（省エネポータル・施行規則第36条第1項）。
     ("docs/08-energy/energy-law.md", "| 提出方法 | 原則 **EEGS**（省エネ法・温対法・フロン法電子報告システム）で作成・提出 |", "定期報告の提出方法（原則 EEGS）"),
     ("docs/08-energy/energy-law.md", "| 提出期限 | 毎年度**7月末日**まで（施行規則第36条第1項） |", "定期報告の提出期限と根拠条文"),
