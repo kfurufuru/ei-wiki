@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>さわる制御部品</title>
+<meta name="description" content="リレー・SR命令・扉の安全スイッチの動きを、予想してから操作して確かめる教材"><meta name="robots" content="noindex, nofollow">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15171a);--ink:light-dark(#15181b,#f2f3f4);--sub:light-dark(#4b5258,#b9bfc5);--zone:light-dark(#eceae4,#202327);--card:light-dark(#fff,#15171a);--line:light-dark(#a9a69c,#565c63);--blue:light-dark(#0b5c94,#86c5f2);--bf:#0b5c94;--sock:#2d82bd;--yel:#ffd21a;--red:light-dark(#c01722,#ff9292);--on:light-dark(#0d7d2c,#5fdc82);--off:light-dark(#3d4db0,#a5b2ff);--metal:light-dark(#8b9298,#a9b0b6);--cop:#c8732f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;overflow-x:clip}
+header,section{padding:clamp(28px,4.5vw,60px) max(5vw,16px)}
+header>*,section>*{max-width:1160px;margin-inline:auto}header>p,section>ul.l{padding-right:max(0px,calc(100% - 46em))}
+header{overflow:clip;background:var(--yel);color:#15181b;padding-bottom:0}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.1;font-weight:800;margin-block:0 12px}
+h2{font-size:clamp(25px,3.4vw,36px);line-height:1.25;font-weight:800;margin-block:0 8px}
+h3{font-size:18px;margin-block:20px 6px}
+p{margin-block:0 12px}h2{text-wrap:balance}
+section:nth-of-type(even){background:var(--zone)}
+.rail{list-style:none;margin-block:24px 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.4vw,16px)}
+.rail a{display:block;color:#15181b;text-decoration:none;font-weight:800;text-align:center;line-height:1.3}
+.rail svg{display:block;width:100%;max-height:250px}
+.rail span{display:grid;place-items:center;background:#fff;border:5px solid var(--sock);border-radius:4px;min-height:62px;padding:4px;margin-top:-4px}
+.rail a:hover span{background:#fff3b0}
+.din{height:30px;margin-top:-2px;max-width:none;margin-inline:-6vw;background:linear-gradient(#d9dcde,#8f969b)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,52px);align-items:start}
+.ask{border-top:3px solid var(--blue);margin-top:18px;padding-top:12px}
+.ask strong{display:block;margin-bottom:10px;font-size:17px;line-height:1.55}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+button{font-family:inherit;font-weight:700;font-size:16px;line-height:1.35;color:var(--blue);background:var(--card);border:2px solid var(--blue);border-radius:6px;min-height:44px;padding:8px 14px;cursor:pointer;text-align:left}
+button:hover:enabled{background:light-dark(#dcecf8,#123a58)}
+button[aria-pressed=true],button.main,button.ok{background:var(--bf);color:#fff;border-color:var(--bf)}
+button[aria-pressed=true]:hover,button.main:hover:enabled{background:#084a78}
+button:disabled{opacity:.5;cursor:default}button.ok:disabled{opacity:1}
+button.ng:disabled{opacity:1;color:var(--red);border-color:var(--red);text-decoration:line-through}
+button.red{background:#c01722;border-color:#c01722;color:#fff}button.red:hover:enabled{background:#93101a}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.why{margin-top:12px}.why:empty{display:none}
+.lab{background:var(--card);border:2px solid var(--line);border-radius:8px;padding:clamp(12px,2.4vw,26px)}
+.lab svg{display:block;width:100%;max-width:600px;margin-inline:auto}
+.lab text{fill:var(--ink);font-weight:700}
+.g{margin-top:14px}.g>b{display:block;margin-bottom:6px}
+input[type=range]{width:100%;height:44px;accent-color:var(--bf);margin:0;display:block}
+.say{font-size:18px;font-weight:700;line-height:1.55;margin-block:14px 0;min-height:4.7em}
+.note{font-size:14px;color:var(--sub)}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0}
+.read div{border-top:3px solid var(--line);padding-top:4px;font-size:14px;line-height:1.4}.read b{display:block;font-size:19px}
+.rot{transition:transform .16s}
+.chain{list-style:none;padding:0;margin:0}
+.chain li{display:grid;grid-template-columns:minmax(0,1fr) 7em;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0;line-height:1.4;font-weight:700}
+.chain small{display:block;font-weight:400;font-size:14px;color:var(--sub)}
+.chain button{text-align:center;padding-inline:4px}
+.chain output{display:grid;place-items:center;min-height:44px;font-weight:800;font-size:18px;background:var(--zone);border-radius:6px}
+ul.l{padding-left:1.2em;margin-block:0 12px}ul.l li{margin-bottom:8px}
+section.must{background:#c01722;color:#fff}.must a{color:#fff}
+a{color:var(--blue)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:430px){.lab{padding:10px 6px}.rail a{font-size:13px}.rail span{border-width:3px;min-height:58px;padding:2px}}
+@media(prefers-reduced-motion:reduce){.rot{transition:none}}
+.back{display:block;color:#15181b;font-weight:700;padding:10px 0}
+</style></head><body>
+<header><a class="back" href="control-circuit/">← 制御回路（解説と根拠）へ戻る</a><h1>さわる制御部品</h1>
+<p>制御盤のリレー、PLCのSR命令、扉の安全スイッチは、つながって1つの設備を動かします。先に予想し、動かして確かめ、最後にテスターで故障を探してください。</p>
+<ol class="rail" id="rail"></ol><div class="din" aria-hidden="true"></div></header>
+
+<section id="relay"><div class="two"><div><h2>リレー：LEDが点いても、接点が動いたとは限らない</h2>
+<p>コイル（A1・A2）に電圧をかけると電磁石になり、鉄片を引き寄せます。鉄片が接点を押し、共通端子11のつなぎ先が12から14へ変わります。</p>
+<p>コイル側と接点側は電気的に別の回路です。だから、PLCの小さな出力で別の電源の負荷を動かせます。</p>
+<p>緑のLEDはコイルと並列に付きます。LEDが教えるのは「コイルの端子に電圧が来ている」ことだけです。</p>
+<div class="ask" data-q="0"></div></div>
+<div class="lab"><svg id="rs" viewBox="0 0 520 300" role="img" aria-label="リレーの内部。コイル、鉄片、接点11・12・14"></svg>
+<label class="g" for="v"><b>コイルにかける電圧　<span id="vv"></span></b></label><input type="range" id="v" min="0" max="24" step="0.5" value="24">
+<div class="g"><b>部品の状態</b><div class="opts" id="rf"></div></div>
+<div class="read" id="rr"></div><p class="say" id="rsay" aria-live="polite"></p></div></div></section>
+
+<section id="sr"><div class="two"><div><h2>SR命令：止める側の配線が、断線したときの結果を決める</h2>
+<p>SRは、S（セット）が一度オンになると、Sが切れても出力Qを保つ命令です。R1（リセット）がオンになるとQが切れます。</p>
+<p>Siemensでは、名前に1が付く入力が勝ちます。SRはR1が勝つ「リセット優先」、RSはS1が勝つ「セット優先」です。IEC 61131-3の命名では、SRがS1の勝つ「セット優先」で、<b>同じ名前で逆</b>になります。メーカーが変わったら、箱の中の「1」を見てください。</p>
+<p>画面の緑の実線はオン、青の破線はオフを表します。</p>
+<div class="ask" data-q="1"></div></div>
+<div class="lab"><svg id="ss" viewBox="0 0 440 290" role="img" aria-label="SR命令のラダー図のモニタ画面"></svg>
+<div class="g"><b>現場で操作する</b><div class="opts" id="sb"></div></div>
+<div class="g"><b>停止ボタンの配線</b><div class="opts" id="sw"></div></div>
+<div class="g"><b>ラダーの I0.7 の接点</b><div class="opts" id="sp"></div></div>
+<div class="g"><b>命令の箱</b><div class="opts" id="sx"></div></div>
+<p class="say" id="ssay" aria-live="polite"></p></div></div></section>
+
+<section id="gate"><div class="two"><div><h2>扉と安全リレー：1か所壊れても止まり、壊れたままでは動かさない</h2>
+<p>安全リレーは、扉スイッチの信号を2本の線で別々に受け取り、2台の電磁接触器K1・K2を直列に切ります。片方が溶着しても、もう片方で止まります。</p>
+<p>さらにリセットのとき、K1とK2が本当に離れたかを補助接点で確かめます。離れていなければ、次の起動を許しません。</p>
+<p>リセットは「動かしてよい」に戻すだけです。起動は別のボタンで行います。</p>
+<div class="ask" data-q="2"></div></div>
+<div class="lab"><div class="g" style="margin-top:0"><b>回路の組み方</b><div class="opts" id="gm"></div></div>
+<svg id="gs" viewBox="-24 0 460 312" role="img" aria-label="扉、安全リレー、接触器、モーターの状態"></svg>
+<div class="g"><b>操作</b><div class="opts" id="gb"></div></div>
+<div class="g"><b>故障を仕込む</b><div class="opts" id="gf"></div></div>
+<p class="say" id="gsay" aria-live="polite"></p></div></div></section>
+
+<section id="find"><div class="two"><div><h2>故障探し：どこまで電気が来ているかを測る</h2>
+<p>起動ボタンを押し続けているのに、表示灯が点きません。故障は1か所です。測る所を選び、原因を当ててください。少ない回数で絞るほど上達しています。</p>
+<ul class="l"><li>端から順に測らず、真ん中のリレーから測ると、1回で前半と後半に分けられます。</li><li>この例はコイル側と負荷側の0 Vが共通です。黒の棒を0 Vに当て、赤の棒を動かします。A1−A2間だけは両端に当てます。</li><li>実機で電源が別なら、黒の棒も測る回路の0 Vへ移します。移さないと正しく測れず、電気が来ている端子を「0 V」と読み違えることがあります。</li><li>LEDが点いて音がしないならコイル、音がして14に出ないなら接点か11の電源を疑います。</li></ul>
+<div class="g"><b>原因はどれですか</b><div class="opts" id="fa"></div></div><p class="say" id="fsay" aria-live="polite"></p><button class="main" id="fn">別の故障を出す</button></div>
+<div class="lab"><ul class="chain" id="fc"></ul><p class="note" style="margin:12px 0 0">測った回数：<b id="fk">0</b>　電源はすべてDC 24 Vの例です。</p></div></div></section>
+
+<section class="must"><h2>実機でさわる前に、必ず守ること</h2>
+<ul class="l"><li>扉が開いて機械が止まっても、点検や修理の停電の代わりにはなりません。電源を切り、施錠し、検電してから入ります。手順は<a href="../10-safety/lockout-tagout/">LOTOのページ</a>にあります。</li>
+<li>通電したままの測定は、職場で認められた人が、決められた保護具と手順で行います。リレーの接点側にはAC 100 Vや200 Vが来ていることがあります。</li>
+<li>安全リレーの端子を短絡して動かさないでください。扉が開いても止まらなくなります。</li>
+<li>人を守る停止を、普通のPLCのSR命令だけに任せないでください。</li></ul></section>
+
+<section><h2>この教材の前提と、確かめた範囲</h2>
+<ul class="l"><li>SRとRSの優先は、Siemensの公式文書（<a href="https://docs.tia.siemens.cloud/r/en-us/v20/fbd-s7-1200-s7-1500/bit-logic-operations-s7-1200-s7-1500/rs-reset/set-flip-flop-s7-1200-s7-1500">S7-1200/1500のRS</a>と、STEP 7 SafetyのSR）を検索結果の要約で確かめました。原文は開けていません。IEC 61131-3の原本は未照合です。</li>
+<li>リレーの電圧の境目は、Finder 40シリーズ標準コイルの資料にある割合（動作0.73倍、保持0.4倍、復帰0.1倍）を24 Vに掛けた値です。検索結果の抜粋で読んだ値なので、実機は型番のデータシートで確かめてください。</li>
+<li>保持と復帰の間は、いつ離れるかが決まっていません。この教材では6 Vで離し、LEDは6 V以上で点くことにしています。</li>
+<li>リレーの絵は、動きが見えるように簡略化しています。LEDモジュールの回路は製品によって違います。</li>
+<li>安全リレーは一般的な動きのモデルで、特定の製品の再現ではありません。非常停止と扉の信号を同じ入力にまとめています。この組み方は故障を隠すことがあり、教材の中でも再現できます。「扉の線1が短絡」を選び、非常停止、入室を要求、止まってから扉を開ける、の順に押します。そのまま扉を閉めて非常停止を戻すと、故障があるのにリセットと起動ができてしまいます。必要な二重化や監視の程度は、機械ごとのリスクアセスメントで決めます。</li></ul></section>
+
+<script>{
+const $=i=>document.getElementById(i),L=(x1,y1,x2,y2,c,w=4,d='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''}/>`,
+T=(x,y,s,t=18,a='middle',f='')=>`<text x="${x}" y="${y}" font-size="${t}" text-anchor="${a}" ${f?`style="fill:${f}"`:''}>${s}</text>`,
+R=(x,y,w,h,f,s='none',r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="3"/>`,
+C=(x,y,r,f,s='none')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="3"/>`;
+// ボタン列。作り直さず属性だけ更新し、フォーカスを保つ
+const btns=(id,list,fn)=>{const e=$(id),h=JSON.stringify(list.map(b=>b.k));if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=list.map(b=>`<button data-k="${b.k}"></button>`).join('')}
+ e.onclick=v=>{const b=v.target.closest('button');if(b&&!b.disabled)fn(b.dataset.k)};
+ list.forEach((b,i)=>{const n=e.children[i];if(n.textContent!==b.t)n.textContent=b.t;n.className=b.c||'';n.disabled=!!b.d;b.p===undefined?n.removeAttribute('aria-pressed'):n.setAttribute('aria-pressed',b.p)})};
+
+$('rail').innerHTML=[['relay','リレー',1],['sr','SR命令',0],['gate','扉と安全リレー',1],['find','故障探し',0]].map(([h,t,on])=>`<li><a href="#${h}"><svg viewBox="0 0 160 200" aria-hidden="true">${R(14,0,132,96,'#2d82bd','none',5)+R(14,0,14,96,'#56a3d6','none',5)}${[0,1,2].map(r=>[0,1].map(c=>R(38+c*50,10+r*28,36,16,'#123f5e','none',2)+C(56+c*50,18+r*28,4,'#86b9da')).join('')).join('')}${R(24,90,112,108,'#cfe4ef','#1b5f8c',5)}${R(38,102,38,40,'#b9c4ca','none',2)+R(84,102,38,40,'#b9c4ca','none',2)}${[0,1].map(c=>R(43+c*46,on?116:109,28,6,'#c8732f','none',2)+R(52+c*46,on?122:103,10,6,'#e8c25a','none',2)).join('')}${R(44,150,72,34,'#c8732f','#8d4a18',2)+[0,1,2,3,4,5].map(i=>L(54+i*10.5,151,54+i*10.5,183,'#8d4a18',2)).join('')}${C(128,190,9,on?'#3cf06a':'#5d6a70','#fff')}</svg><span>${t}</span></a></li>`).join('');
+
+const Q=[{q:'LEDは点灯しているのに、負荷が動きません。LEDから確実に言えることはどれですか。',o:['接点11−14が閉じている','コイルの端子に電圧が来ている','コイルは断線していない'],a:1,w:'LEDはコイルと並列です。コイルが切れていても、接点が傷んでいてもLEDは点きます。右で「コイル断線」を選ぶと確かめられます。'},
+{q:'停止ボタンをa接点（押すと閉じる）で配線しました。運転中にその線が切れると、どうなりますか。',o:['すぐ止まる','動き続け、停止ボタンも効かない','動き続けるが、停止ボタンは効く'],a:1,w:'線が切れると、押しても信号が届きません。b接点（押すと開く）で配線し、ラダー側も─|/|─にすると、断線した瞬間に止まります。右で両方を試してください。'},
+{q:'接触器K1の接点が溶着しました。扉を開けたあと閉めて、リセットを押すとどうなりますか（安全リレーの場合）。',o:['普通に再起動できる','扉を開けても止まらない','K2で止まるが、リセットは受け付けない'],a:2,w:'K2が切れるのでモーターは止まります。K1が離れていないことを補助接点が知らせるため、リセットは効きません。「直るまで動かさない」までが安全リレーの仕事です。'}];
+document.querySelectorAll('[data-q]').forEach(e=>{const q=Q[e.dataset.q];e.innerHTML=`<strong>予想：${q.q}</strong><div class="opts">${q.o.map(o=>`<button>${o}</button>`).join('')}</div><p class="why" aria-live="polite"></p>`;const b=[...e.querySelectorAll('button')];b.forEach((n,i)=>n.onclick=()=>{b.forEach((m,j)=>{m.disabled=true;if(j===q.a)m.className='ok';else if(j===i)m.className='ng'});e.querySelector('.why').textContent=(i===q.a?'正解です。':'違います。')+q.w})});
+
+// 1 リレー
+let rv=24,rf='ok',pulled=true,stuck=false;const PU=17.5,DR=6;
+const relay=()=>{if(rf==='open')pulled=false;else if(rv>=PU)pulled=true;else if(rv<=DR)pulled=false;
+ if(rf!=='weld')stuck=false;else if(pulled)stuck=true;
+ const on=pulled||stuck,led=rv>=6;
+ if(!$('arm')){const m='var(--metal)';$('rs').innerHTML=R(8,8,504,284,'none','var(--sock)',8)+L(70,130,70,268,m,12)+L(64,262,215,262,m,12)+R(145,136,22,130,m)+`<g id="coil"></g>`+
+ `<g id="arm" class="rot" style="transform-origin:70px 130px">${L(64,130,262,130,m,11)}${R(258,121,28,18,'#f4f4ee','#777',3)}</g><g id="leaf" class="rot" style="transform-origin:480px 110px">${L(480,110,286,110,'var(--cop)',6)}${C(304,110,8,'#e8c25a')}</g>`+
+ L(304,72,480,46,'var(--cop)',6)+C(304,74,8,'#e8c25a')+L(304,148,480,174,'var(--cop)',6)+C(304,146,8,'#e8c25a')+T(498,52,'12',20)+T(498,117,'11',20)+T(498,181,'14',20)+T(130,84,'鉄片',20,'start')+T(222,205,'コイル',20,'start')+L(212,166,246,166,'var(--cop)')+L(212,230,246,230,'var(--cop)')+T(252,173,'A1',20,'start')+T(252,237,'A2',20,'start')+`<g id="rl"></g>`}
+ $('arm').style.transform=`rotate(${on?0:-11.3}deg)`;$('leaf').style.transform=`rotate(${on?-5.9:5.9}deg)`;
+ $('coil').innerHTML=R(100,152,112,92,rf!=='open'&&rv>0?'#e08a3c':'#9a7a62','#8d4a18')+[...Array(9)].map((_,i)=>L(111+i*11.5,154,111+i*11.5,242,'#8d4a18',2)).join('')+(rf==='open'?L(120,170,192,228,'#c01722',7)+L(192,170,120,228,'#c01722',7):'');
+ $('rl').innerHTML=C(330,250,12,led?'#22d655':'#5d6a70','var(--ink)')+T(350,257,'LED '+(led?'点灯':'消灯'),20,'start');
+ $('vv').textContent=rv.toFixed(1)+' V';$('v').setAttribute('aria-valuetext',rv+'ボルト');
+ btns('rf',[['ok','正常'],['open','コイル断線'],['weld','接点が溶着']].map(([k,t])=>({k,t,p:rf===k})),k=>{rf=k;relay()});
+ $('rr').innerHTML=[['LED',led?'点灯':'消灯'],['11−14（a接点）',on?'閉':'開'],['11−12（b接点）',on?'開':'閉']].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('');
+ $('rsay').textContent=rf==='open'?(led?'LEDは点いていますが、コイルに電流が流れず、鉄片は動きません。「カチッ」という音もしません。':'電圧が足りず、LEDも点きません。'):
+ rf==='weld'?(stuck&&!pulled?'電圧を下げても接点14が離れません。'+(led?'LEDは点いていますが、鉄片を引き付けられる電圧ではありません。閉じているのは溶着のせいです。':'LEDは消えたのに、負荷は動き続けます。'):'いまは正常に見えます。溶着は、電圧を下げて切ろうとしたときに初めて分かります。'):
+ rv>=PU?'鉄片が確実に引き寄せられる電圧です。11のつなぎ先は14です。':
+ rv>=9.6?(on?'17.5 Vを下回っても、いちど引き付いた鉄片は保たれます。離すのに必要な電圧は、引き付ける電圧より低いからです。':'LEDは点いていますが、鉄片を引き付ける保証がない電圧です。配線が長いときの電圧降下で起きます。'):
+ rv>2.4?(on?'保持が保証されない電圧です。振動や温度で、いつ離れてもおかしくありません。':'鉄片を引き付けるには足りません。'+(led?'それでもLEDは点いています。':'')):'鉄片はばねで戻り、11のつなぎ先は12です。'};
+$('v').oninput=e=>{rv=+e.target.value;relay()};relay();
+
+// 2 SR
+const s={go:false,st:false,wire:'a',prog:'a',box:'SR',cut:false,m:false};
+const sr=()=>{const i6=s.go,i7=!s.cut&&(s.wire==='a'?s.st:!s.st),r=s.prog==='a'?i7:!i7;
+ if(s.box==='SR'){if(i6)s.m=true;if(r)s.m=false}else{if(r)s.m=false;if(i6)s.m=true}
+ const w=(x1,y1,x2,o)=>L(x1,y1,x2,y1,o?'var(--on)':'var(--off)',4,o?'':'10 6'),
+ ct=(y,n,on,nc)=>L(24,y,82,y,'var(--on)')+L(84,y-16,84,y+16,on?'var(--on)':'var(--off)',5)+L(108,y-16,108,y+16,on?'var(--on)':'var(--off)',5)+(nc?L(80,y+18,112,y-18,on?'var(--on)':'var(--off)',4):'')+w(110,y,178,on)+T(96,y-28,n,18),
+ rows=s.box==='SR'?[['S',i6,0],['R1',r,1]]:[['R',r,1],['S1',i6,0]],q=s.m;
+ $('ss').innerHTML=L(24,20,24,270,'var(--on)',5)+rows.map(([p,o,z],i)=>ct(110+i*110,z?'%I0.7 停止':'%I0.6 起動',o,z&&s.prog==='b')+T(190,117+i*110,p,20,'start')).join('')+R(180,70,96,186,'none',q?'var(--on)':'var(--off)',0)+T(228,60,'%M0.0',18)+T(228,95,s.box,20)+T(266,117,'Q',20,'end')+w(278,110,350,q)+T(366,118,'(　)',24)+w(384,110,424,q)+T(370,76,'%Q0.2',18)+C(366,190,24,q?'#22d655':'#5d6a70','var(--ink)')+T(366,240,q?'運転':'停止',20);
+ btns('sb',[{k:'go',t:s.go?'起動ボタンを離す':'起動ボタンを押す',p:s.go},{k:'st',t:s.st?'停止ボタンを離す':'停止ボタンを押す',p:s.st},{k:'cut',t:s.cut?'停止の線をつなぐ':'停止の線を切る',p:s.cut}],k=>{s[k]=!s[k];sr()});
+ btns('sw',[{k:'a',t:'a接点（押すと閉）',p:s.wire==='a'},{k:'b',t:'b接点（押すと開）',p:s.wire==='b'}],k=>{s.wire=k;sr()});
+ btns('sp',[{k:'a',t:'─| |─',p:s.prog==='a'},{k:'b',t:'─|/|─',p:s.prog==='b'}],k=>{s.prog=k;sr()});
+ btns('sx',[{k:'SR',t:'SR（R1が勝つ）',p:s.box==='SR'},{k:'RS',t:'RS（S1が勝つ）',p:s.box==='RS'}],k=>{s.box=k;sr()});
+ const ok=s.wire===s.prog;
+ $('ssay').textContent=i6&&r?(s.cut&&s.prog==='b'?(s.box==='SR'?'起動を押しても動きません。停止の線が切れてリセットが入ったままで、R1が勝っています。':'停止の線が切れてリセットが入っているのに、S1が勝って動いています。起動を離すと止まります。'):s.box==='SR'?(ok?'起動と停止が同時に入り、R1が勝って止まっています。':'リセットが入ったままなので、起動を押しても動きません。配線とラダーの接点の組み合わせを見直します。'):!ok?'停止を押していないのにリセットが入ったままです。S1が勝つので、起動を押している間だけ動きます。配線とラダーの接点の組み合わせが合っていません。':'起動と停止が同時に入り、S1が勝って動いています。停止を押しても止まらない組み方なので、停止を優先したい回路には使いません。'):
+ s.cut?(ok&&s.wire==='b'?'線が切れると信号が消え、それだけでリセットが入って止まります。断線が安全側に働く組み方です。':ok?(q?'断線しましたが、動き続けています。停止ボタンを押しても信号は届きません。':'止まっていますが、断線に気づけません。起動を押すと動き、停止ボタンでは止められなくなります。'):s.prog==='b'?'線が切れて信号が無いため、リセットが入ったままです。':'線が切れて信号が来ないので、停止が効きません。'):
+ !ok?(r?'停止を押していないのにリセットが入ったままです。配線とラダーの接点の組み合わせが合っていません。':'停止を押している間だけリセットが外れます。動きが逆です。配線とラダーの接点の組み合わせが合っていません。'):
+ r?'リセットが入っているので、Qはオフです。':q?(s.go?'起動が入り、Qがオンになりました。':'起動を離しても、M0.0が記憶しているのでQはオンのままです。'):'停止中です。起動ボタンを押すとSが入ります。'};
+sr();
+
+// 3 扉
+const G0={mode:'safe',open:false,lock:true,es:false,en:true,cmd:true,k1:true,k2:true,sp:100,req:false,f:'none',disc:false,msg:''};let g={...G0},ang=0,last=0;
+const chans=()=>{const shut=!g.open&&(g.mode==='plain'||g.lock);return[!g.es&&(shut||g.f==='short'),!g.es&&shut]};
+const step=()=>{const[c1,c2]=chans(),sf=g.mode==='safe';if(sf){if(c1!==c2)g.disc=true;if(!c1||!c2){g.en=false;g.cmd=false}}else if(!c1)g.cmd=false;
+ g.k1=g.cmd||(g.f==='weld'&&g.k1);g.k2=sf&&g.cmd};
+const spin=()=>g.k1&&(g.mode==='plain'||g.k2);
+const draw=()=>{const[c1,c2]=chans(),sf=g.mode==='safe',on='#22d655',of='#5d6a70',W=o=>o?'var(--on)':'var(--off)',run=spin();
+ const led=(x,y,o,t)=>C(x,y,7,o?on:of,'#15181b')+T(x+13,y+6,t,16,'start','#15181b');
+ $('gs').innerHTML=R(12,30,150,190,'var(--zone)','var(--metal)',2)+[1,2,3,4].map(i=>L(12+i*30,30,12+i*30,220,'var(--metal)',1.5)+L(12,30+i*38,162,30+i*38,'var(--metal)',1.5)).join('')+C(87,125,50,'var(--card)','var(--ink)')+`<g id="fan" transform="rotate(${ang} 87 125)">${[0,120,240].map(a=>`<path transform="rotate(${a} 87 125)" d="M87 125C70 105 74 84 90 80C104 90 100 110 87 125Z" fill="#c01722"/>`).join('')}</g>`+C(87,125,7,'var(--ink)')+T(87,22,'回転 '+Math.round(g.sp)+'%',18)+
+ (g.open?`<path d="M12 30L-20 50V240L12 220Z" fill="var(--yel)" stroke="var(--ink)" stroke-width="3"/>`:`<path d="M12 30H162V220H12Z" fill="none" stroke="var(--ink)" stroke-width="5"/>`+R(140,108,44,26,'#ffd21a','#15181b')+C(152,121,8,'#15181b'))+
+ T(87,246,g.open?'扉：開':sf?(g.lock?'扉：閉・施錠':'扉：閉・解錠'):'扉：閉',18)+C(87,280,17,'#c01722','#ffd21a')+T(110,286,g.es?'押している':'非常停止',16,'start')+
+ L(186,g.open?108:115,222,g.open?70:100,W(c1),4,c1?'':'7 5')+(sf?L(186,130,222,130,W(c2),4,c2?'':'7 5'):'')+
+ (sf?R(222,40,118,150,'#ffd21a','#15181b')+T(281,62,'安全リレー',17,'middle','#15181b')+led(238,84,c1,'入力1')+led(238,110,c2,'入力2')+led(238,136,g.en,'許可')+led(238,164,!g.k1&&!g.k2,'離れを確認'):R(222,60,118,84,'var(--zone)','var(--ink)')+T(281,90,'普通の',18)+T(281,114,'リレー回路',18))+
+ [['K1',g.k1,g.cmd,262]].concat(sf?[['K2',g.k2,g.cmd,350]]:[]).map(([n,k,c,x])=>R(x-34,216,68,56,'var(--card)',k?'var(--on)':'var(--off)')+T(x,240,n,20)+T(x,262,k?(c?'閉':'溶着'):'開',17,'middle',k&&!c?'var(--red)':'')).join('')+
+ (sf?L(212,244,226,244,'var(--ink)')+L(298,244,314,244,'var(--ink)')+L(386,244,424,244,'var(--ink)'):L(212,244,226,244,'var(--ink)')+L(298,244,424,244,'var(--ink)'))+L(340,115,396,115,W(g.cmd),4,g.cmd?'':'7 5')+L(396,115,396,204,W(g.cmd),4,g.cmd?'':'7 5')+L(262,204,396,204,W(g.cmd),4,g.cmd?'':'7 5')+
+ T(sf?306:262,302,run?'モーターへ通電中':'モーターへ通電なし',17,'middle',run?'var(--on)':'');
+ btns('gm',[{k:'safe',t:'安全リレー（2重）',p:sf},{k:'plain',t:'普通のリレー（1重）',p:!sf}],k=>{g={...G0,mode:k,f:g.f};g.msg='運転中です。扉を開ける操作をしてください。';tick()});
+ btns('gb',sf?[{k:'req',t:!g.lock&&!g.open?'施錠する':'入室を要求',d:g.open||g.req},{k:'door',t:g.open?'扉を閉めて施錠':'扉を開ける'},{k:'rst',t:'リセット'},{k:'go',t:'起動'},{k:'es',t:g.es?'非常停止を戻す':'非常停止',c:'red'},{k:'ini',t:'最初に戻す'}]:[{k:'door',t:g.open?'扉を閉める':'扉を開ける'},{k:'go',t:'起動'},{k:'es',t:g.es?'非常停止を戻す':'非常停止',c:'red'},{k:'ini',t:'最初に戻す'}],act);
+ btns('gf',[['none','故障なし'],['weld','K1が溶着'],['short','扉の線1が短絡']].map(([k,t])=>({k,t,p:g.f===k})),k=>{g={...G0,mode:g.mode,f:k};g.msg=k==='none'?'故障を直し、運転中に戻しました。':'故障を仕込みましたが、運転中は見分けがつきません。扉を開けてみてください。';tick()});
+ $('gsay').textContent=g.msg};
+const act=k=>{const sf=g.mode==='safe';
+ if(k==='ini'){g={...G0,mode:g.mode,f:g.f,msg:'運転中に戻しました。'}}
+ else if(k==='req'){if(!g.lock){g.lock=true;g.msg='施錠しました。リセットしてから起動します。'}else{g.req=true;g.cmd=false;g.msg='停止を指令しました。惰性で回っている間は、施錠したままです。'}}
+ else if(k==='door'){if(g.open){g.open=false;g.lock=true;step();g.msg=sf?'扉を閉めて施錠しました。閉めただけでは動きません。リセットが要ります。':spin()?'扉は閉まりましたが、モーターは回り続けていました。':'扉を閉めました。'+(g.es?'非常停止が押されたままなので、戻してから起動します。':'起動を押せば動きます。')}
+  else if(sf&&g.lock){g.msg=g.req?'まだ回っているので開きません。止まると解錠します。':'施錠されているので開きません。先に「入室を要求」を押します。'}
+  else{g.open=true;step();g.msg=sf?(g.f==='short'&&g.disc?'短絡はもう見つかっています。解錠したとき、入力2だけが切れて食い違いました。直すまでリセットできません。':g.f==='short'?'短絡は見つかっていません。非常停止で入力1も切れているため、2本の食い違いが隠れています。':g.f==='weld'?'モーターは止まっています。K1は溶着したままですが、K2が切っています。':'入力1と入力2が両方切れ、許可も消えました。'):
+   spin()?(g.f==='weld'?'扉が開いたのに止まりません。コイルは切れましたが、K1の接点が溶着しています。':'扉が開いたのに止まりません。短絡した線が「扉は閉」と伝え続けています。'):g.sp>0?'電源は切れましたが、まだ惰性で回っています。扉を開けた人は、回っている羽根に手が届きます。':'扉が開きました。モーターは止まっています。'}}
+ else if(k==='rst'){const[c1,c2]=chans();g.msg=g.en?'もう許可が出ています。':g.disc?'リセットできません。入力1と入力2が食い違った記録があります。配線を直すまで受け付けません。':!(c1&&c2)?'リセットできません。'+(g.es?'非常停止が押されたままです。':'扉が閉まって施錠されていません。'):g.k1||g.k2?'リセットできません。K1が離れていません。溶着した接触器を交換するまで動かせません。':(g.en=true,'許可が出ました。まだモーターは動きません。起動を押します。')}
+ else if(k==='go'){const[c1]=chans();g.msg=g.cmd?'もう運転中です。':spin()?'K1が溶着しているため、起動を押す前からモーターは回っています。止まらない状態です。':sf&&!g.en?'起動できません。先にリセットが要ります。':sf&&g.req?'起動できません。入室の要求を受けています。':!c1?'起動できません。'+(g.es?'非常停止が押されています。':'扉が開いています。'):(g.cmd=true,g.mode==='plain'&&g.open?'扉が開いているのに起動しました。短絡した線のせいです。':'起動しました。')}
+ else{const was=spin();g.es=!g.es;step();g.msg=g.es?(spin()?'非常停止を押しても止まりません。溶着した接点は、制御回路では切れません。上位の遮断器で切る必要があります。':was?"非常停止で切れました。":g.sp>0?"通電はすでに切れていますが、まだ惰性で回っています。非常停止は、回っている物をその場で止めるとは限りません。":"すでに止まっています。非常停止が押されている間は、起動もリセットもできません。"):(spin()?'ボタンを戻しましたが、K1が溶着しているため、モーターは回り続けています。':'ボタンを戻しました。戻しただけでは動きません。')}
+ step();tick()};
+const still=matchMedia('(prefers-reduced-motion:reduce)');let alive=false;
+const tick=()=>{step();draw();if(!alive){alive=true;last=performance.now();requestAnimationFrame(loop)}};
+const loop=t=>{const d=Math.min(.1,(t-last)/1000);last=t;const r=spin(),p=Math.round(g.sp);g.sp=Math.max(0,Math.min(100,g.sp+(r?80:-33)*d));
+ if(g.req&&g.sp===0){g.req=false;g.lock=false;step();g.msg='止まったことを確かめて、解錠しました。扉を開けられます。';draw()}
+ else if(g.sp===0&&g.msg.includes('惰性')){g.msg='惰性の回転も止まりました。'+(g.open?'扉は開いています。':'');draw()}
+ else if(Math.round(g.sp)!==p)draw();
+ if(!still.matches){ang=(ang+g.sp*3.2*d)%360;const f=$('fan');if(f)f.setAttribute('transform',`rotate(${ang} 87 125)`)}
+ if(g.sp>0||r)requestAnimationFrame(loop);else alive=false};
+g.msg='運転中です。「入室を要求」を押して、止まってから扉が開くまでを見てください。';tick();
+
+// 4 故障探し
+const P=[['pb','入力端子 I0.6','ボタンの信号が届いているか'],['mon','画面の Q0.2','プログラムは出力しているか'],['qt','出力端子 Q0.2','PLCから電圧が出ているか'],['a1','リレーの A1−A2 間','コイルまで電圧が来ているか'],['led','リレーのLED','目で見る'],['ck','リレーの動作音','起動ボタンを押し直して聞く'],['c11','リレーの端子 11','負荷側の電源が来ているか'],['c14','リレーの端子 14','接点を通った後'],['ld','表示灯の端子','負荷まで届いているか']],
+F=[['起動ボタンの線が切れた','0000-n100','入力端子に24 Vが来ていないので、PLCは押されたことを知りません。'],['PLCの出力点が故障した','1100-n100','画面ではオンなのに、端子に電圧が出ません。画面の表示は、実際の電圧ではありません。'],['Q0.2とリレーの間の線が切れた','1110-n100','出力端子には24 V、A1−A2間には0 Vです。間の線か端子の緩みです。'],['リレーのコイルが切れた','1111+n100','LEDは点きますが、音がしません。コイルに電流が流れていません。'],['11への電源が切れた','1111+y000','リレーは動いていますが、送り出す電源がありません。ヒューズや渡り線を見ます。'],['リレーの接点が接触不良','1111+y100','11には24 V、音もするのに、14に出ません。接点が電気を通していません。'],['14と表示灯の間の線が切れた','1111+y110','14まで24 Vが来ています。その先の線です。']];
+const val=(f,i)=>{const c=F[f][1][i];return i===1?(c==='1'?'オン':'オフ'):i===4?(c==='+'?'点灯':'消灯'):i===5?(c==='y'?'あり':'なし'):c==='1'?'24 V':'0 V'};
+let ff=5,seen=new Set,done=-1;
+const find=()=>{const e=$('fc');if(!e.children.length)e.innerHTML=P.map(p=>`<li><span>${p[1]}<small>${p[2]}</small></span><div></div></li>`).join('');
+ P.forEach((p,i)=>{const d=e.children[i].lastChild,o=seen.has(i)||done>=0;if(o)d.innerHTML=`<output>${val(ff,i)}</output>`;else{d.innerHTML=`<button style="width:100%" aria-label="${p[1]}を調べる">${i===1||i===4?'見る':i===5?'聞く':'測る'}</button>`;d.firstChild.onclick=()=>{seen.add(i);find()}}});
+ $('fk').textContent=seen.size;
+ btns('fa',F.map((f,i)=>({k:i,t:f[0],d:done>=0,c:done<0?'':i===ff?'ok':i===done?'ng':''})),k=>{done=+k;find()});
+ const left=F.filter((_,j)=>[...seen].every(i=>val(j,i)===val(ff,i)));
+ $('fsay').textContent=done<0?(seen.size?'':'まず1か所を測ってください。'):(done===ff?(left.length>1?`当たりですが、測った結果だけでは、ほかに「${left.filter(x=>x!==F[ff]).map(x=>x[0]).join('」「')}」も残ります。実務なら、部品を替える前にもう1か所測ります。`:`正解です。${seen.size}回で1つに絞れました。`):'違います。')+F[ff][2]};
+$('fn').onclick=()=>{let n;do n=Math.floor(Math.random()*F.length);while(n===ff);ff=n;seen=new Set;done=-1;find()};find();
+}</script></body></html>
