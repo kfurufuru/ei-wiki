@@ -100,6 +100,7 @@ plugins:
         - 入門
 
 markdown_extensions:
+  - sane_lists  # 番号の列が箱で途切れても、原稿に書いた番号から続ける
   - admonition
   - pymdownx.details
   - pymdownx.superfences:
