@@ -212,6 +212,9 @@ body.ei-focus .md-typeset .ei-s:not(.ei-split) > :is(p, ul, ol, h3, h4) { max-wi
   .md-typeset .ei-hero--title { padding: 0.6rem 0.8rem; }
   .md-typeset .ei-hero--title + .ei-s > :first-child { margin-top: 1rem; }
   .md-typeset .ei-s { font-size: 0.8rem; }
+  /* コードの枠は、元の見た目と同じく画面の端まで広げる（横に送らずに読める行を増やす） */
+  .md-typeset .ei-s > .highlight, .md-typeset .ei-s > pre { margin-inline: -0.8rem; }
+  .md-typeset .ei-s .admonition pre { font-size: 0.64rem; }
   .md-typeset .ei-hero h1 { font-size: 1.7rem; }
   .md-typeset .ei-s, .md-typeset .ei-chatgpt-prompt { width: calc(100% - 1.6rem); }
 }
