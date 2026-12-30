@@ -351,6 +351,7 @@ last_verified: 2026-12-29
 - [施工管理（発注者側）](sekou-kanri.md) — 立会いポイント
 - [届いた機器・材料の見かた](material-receiving.md) — 成績書の製造番号を、現物と合わせる
 - [工事写真の見かた](photo-review.md) — 測定値で分からない、隠れた部分を確かめる
+- [完成図の見かた](asbuilt-review.md) — 図面が現物と合っているかを確かめる
 - [工事完了後の受入実務](../03-keiso/koji-kanryo.md) — 完成図書の回収と検収
 - [計装ループチェック](../guidelines/loop-check.md) — ループの試験手順と記録
 - [保護リレー試験](../guidelines/protective-relay-test.md) — 整定値と動作試験の記録
