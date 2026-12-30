@@ -117,6 +117,7 @@
     "docs/03-keiso/level.md",
     "docs/03-koji-kenshu/procedure-review.md",
     "docs/03-koji-kenshu/sekou-kanri.md",
+    "docs/03-koji-kenshu/site-patrol.md",
     "docs/04-sekkei/spec-writing.md",
     "docs/04-sekkei/standards.md",
     "docs/05-hozen/coordination.md",
@@ -139,12 +140,41 @@
     "Mp-Pa_1-Ch_3-Se_2-At_34_2_7",
     "Mp-Pa_1-Ch_4-At_36",
     "Mp-Pa_1-Ch_4-At_38",
+    "Mp-Pa_2-Ch_10-Se_1-At_552",
+    "Mp-Pa_2-Ch_10-Se_2-Ss_1-At_562",
+    "Mp-Pa_2-Ch_10-Se_2-Ss_1-At_563",
+    "Mp-Pa_2-Ch_10-Se_2-Ss_2-At_567",
+    "Mp-Pa_2-Ch_4-Se_4-At_279",
     "Mp-Pa_2-Ch_4-Se_4-At_280",
+    "Mp-Pa_2-Ch_4-Se_4-At_285",
+    "Mp-Pa_2-Ch_5-Se_1-At_329",
+    "Mp-Pa_2-Ch_5-Se_1-At_332",
+    "Mp-Pa_2-Ch_5-Se_1-At_333",
+    "Mp-Pa_2-Ch_5-Se_1-At_334",
+    "Mp-Pa_2-Ch_5-Se_2-At_336",
+    "Mp-Pa_2-Ch_5-Se_2-At_337",
+    "Mp-Pa_2-Ch_5-Se_2-At_338",
     "Mp-Pa_2-Ch_5-Se_3-At_339",
     "Mp-Pa_2-Ch_5-Se_3-At_340",
+    "Mp-Pa_2-Ch_5-Se_4-At_341",
+    "Mp-Pa_2-Ch_5-Se_4-At_342",
+    "Mp-Pa_2-Ch_5-Se_4-At_344",
+    "Mp-Pa_2-Ch_5-Se_4-At_345",
+    "Mp-Pa_2-Ch_5-Se_4-At_346",
+    "Mp-Pa_2-Ch_5-Se_4-At_347",
+    "Mp-Pa_2-Ch_5-Se_4-At_349",
     "Mp-Pa_2-Ch_5-Se_5-At_350",
     "Mp-Pa_2-Ch_5-Se_5-At_352",
+    "Mp-Pa_2-Ch_5-Se_6-At_354",
     "Mp-Pa_2-Ch_9-Se_1-At_518",
+    "Mp-Pa_2-Ch_9-Se_1-At_519",
+    "Mp-Pa_2-Ch_9-Se_1-At_526",
+    "Mp-Pa_2-Ch_9-Se_1-At_527",
+    "Mp-Pa_2-Ch_9-Se_1-At_528",
+    "Mp-Pa_2-Ch_9-Se_1-At_530",
+    "Mp-Pa_2-Ch_9-Se_2-At_536",
+    "Mp-Pa_2-Ch_9-Se_2-At_537",
+    "Mp-Pa_4-Ch_1-At_637",
     "Mp-Pa_4-Ch_1-At_662_3",
     "Mp-Pa_4-Ch_1-At_662_4"
    ]
@@ -156,6 +186,7 @@
    "pages": [
     "docs/03-keiso/level.md",
     "docs/03-koji-kenshu/sekou-kanri.md",
+    "docs/03-koji-kenshu/site-patrol.md",
     "docs/04-sekkei/spec-writing.md",
     "docs/04-sekkei/standards.md",
     "docs/09-hoantokei/koji-tetsuzuki.md",
@@ -165,6 +196,7 @@
     "docs/guidelines/seigyoban-tekkyo-guideline.md"
    ],
    "anchors": [
+    "Mp-Ch_1-At_3",
     "Mp-Ch_12-At_119",
     "Mp-Ch_12-At_120",
     "Mp-Ch_3-At_12",
@@ -172,8 +204,10 @@
     "Mp-Ch_4-At_20",
     "Mp-Ch_4-At_28_2",
     "Mp-Ch_4-At_29",
+    "Mp-Ch_4-At_30",
     "Mp-Ch_4-At_30_2",
     "Mp-Ch_4-At_31_2",
+    "Mp-Ch_4-At_31_4",
     "Mp-Ch_5-Se_1-At_44_2",
     "Mp-Ch_5-Se_2-At_57",
     "Mp-Ch_5-Se_2-At_57_2",
@@ -187,12 +221,14 @@
    "amendment_enforcement_date": "2026-10-01",
    "pages": [
     "docs/03-keiso/level.md",
+    "docs/03-koji-kenshu/site-patrol.md",
     "docs/04-sekkei/spec-writing.md",
     "docs/10-safety/special-education.md"
    ],
    "anchors": [
     "Mp-At_14_2",
-    "Mp-At_4"
+    "Mp-At_4",
+    "Mp-At_6"
    ]
   },
   "340M50000400054": {
@@ -481,6 +517,38 @@
    ],
    "anchors": [
     "Mp-Ch_3-At_17"
+   ]
+  },
+  "347M50002000034": {
+   "title": "クレーン等安全規則",
+   "revision_id": "347M50002000034_20260401_508M60000100003",
+   "amendment_enforcement_date": "2026-04-01",
+   "pages": [
+    "docs/03-koji-kenshu/site-patrol.md"
+   ],
+   "anchors": [
+    "Mp-Ch_2-Se_2-At_29",
+    "Mp-Ch_3-Se_2-At_74_2"
+   ]
+  },
+  "347M50002000042": {
+   "title": "酸素欠乏症等防止規則",
+   "revision_id": "347M50002000042_20260401_508M60000100003",
+   "amendment_enforcement_date": "2026-04-01",
+   "pages": [
+    "docs/03-koji-kenshu/site-patrol.md"
+   ],
+   "anchors": [
+    "Mp-Ch_1-At_2",
+    "Mp-Ch_2-At_11",
+    "Mp-Ch_2-At_13",
+    "Mp-Ch_2-At_14",
+    "Mp-Ch_2-At_16",
+    "Mp-Ch_2-At_3",
+    "Mp-Ch_2-At_5",
+    "Mp-Ch_2-At_5_2",
+    "Mp-Ch_2-At_8",
+    "Mp-Ch_2-At_9"
    ]
   }
  }
