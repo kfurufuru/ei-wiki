@@ -171,3 +171,20 @@
 {% endif %}
 {% endblock %}
 
+{# 検索の区切り（mkdocs.yml の search.separator）は後読み (?<=…) を使う。対応しないブラウザ（iOS 16.4 より古い Safari など）では
+   検索全体が止まるので、そのブラウザにだけ、検索の Worker へ渡す設定を既定の区切りに差し替える。
+   本体の bundle より前に置く（Worker は bundle が作る） #}
+{% block scripts %}
+  <script>
+  (function () {
+    try { new RegExp("(?<=a)b"); return; } catch (e) { /* 後読みに対応しない */ }
+    var post = Worker.prototype.postMessage;
+    Worker.prototype.postMessage = function (m) {
+      var c = m && m.data && m.data.config;
+      if (c && c.separator) c.separator = "[\\s\\-\\u3000、。，．]+";
+      return post.apply(this, arguments);
+    };
+  })();
+  </script>
+  {{ super() }}
+{% endblock %}

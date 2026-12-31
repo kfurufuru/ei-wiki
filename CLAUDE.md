@@ -201,5 +201,5 @@ Claude は、自分のセッションで作った PR が次の4条件をすべ�
 
 - navツリーは既存の階層構造を維持（約200エントリ）
 - 新ページ追加時はnavへの追加 + index.mdの更新を忘れずに
-- searchプラグインの日本語トークナイザ設定を維持
+- searchプラグインの日本語トークナイザ設定（`lang: ja` と `separator`）を維持（理由は `.claude/rules/feedback-rules.md` の R24）
 - abbreviations.mdのsnippets設定を維持
