@@ -52,8 +52,8 @@ section h2{font-size:clamp(22px,2.6vw,29px);margin-bottom:10px}section>p{max-wid
 .pt circle{fill:#d10f1b;stroke:#fff;stroke-width:1.5}.pt path{stroke:#fff;stroke-width:2.6;stroke-linecap:round}.pt .ring{fill:none;stroke:#d10f1b;stroke-width:2.5;animation:rg 1.2s ease-out infinite}@keyframes rg{to{r:19px;opacity:0}}svg g[data-id]:focus:not(:focus-visible){outline:none}.nar{display:none}.arc{fill:#ffd21f;stroke:#c4161f;stroke-width:2}.ban rect{fill:#c4161f}#mk .ban text{fill:#fff}svg.ask g[data-id]:not(.on) text,svg:not(.ask) .ex{display:none}.ex{pointer-events:none}#fs h3{font-size:14px;margin:0 0 2px}
 @media(prefers-reduced-motion:reduce){#flat #flow{display:none}.pt .ring{animation:none;r:12px}}
 @media(max-width:900px){.nar{display:inline}#fs{display:flex;flex-direction:column}#fs .key{order:1;margin-top:8px}#app{grid-template-columns:minmax(0,1fr)}#stage{height:44vh;min-height:270px;z-index:2;border-bottom:1.5px solid var(--line)}#side{border:0}.cols{grid-template-columns:minmax(0,1fr);gap:16px}}
-/* スマホの横向き: 上下に積むと説明が約120pxしか見えないので、左右に並べる */
-@media(min-width:480px) and (max-width:1000px) and (max-height:500px) and (orientation:landscape){#app{grid-template-columns:repeat(2,minmax(0,1fr))}#stage{height:100vh;height:100dvh;min-height:0;border-bottom:0}#side{border-left:1.5px solid var(--line)}}
+/* スマホの横向き: 上下に積むと説明が約120pxしか見えないので、左右に並べる。高さは、アドレスバーの出入りで変わらない svh（変わると3Dの視点が戻る） */
+@media(min-width:480px) and (max-width:1000px) and (max-height:500px) and (orientation:landscape){#app{grid-template-columns:repeat(2,minmax(0,1fr))}#stage{height:100vh;height:100svh;min-height:0;border-bottom:0}#side{border-left:1.5px solid var(--line)}}
 </style></head><body>
 <header><a href="../juhenden/#tansen-kessenzu">← 受変電設備概論（解説と根拠）へ戻る</a><h1>キュービクルの中を歩く</h1>
 <p>6,600 V で受けた電気を 100 V・200 V に下げる箱です。機器をタップすると、役割と単線結線図での位置が分かります。</p></header>

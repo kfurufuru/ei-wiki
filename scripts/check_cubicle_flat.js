@@ -52,7 +52,9 @@ srv.listen(0, async () => {
       over.push(await p.evaluate(() => Math.max(document.documentElement.scrollWidth - innerWidth, document.querySelector('#flat').scrollWidth - document.querySelector('#flat').clientWidth)));
       if (SHOT) await p.screenshot({ path: `${SHOT}/${w}_${m}.png` });
     }
-    if (h < 500) {
+    if (h < 500) ok(`${w}px 図の高さに dvh を使わない（アドレスバーの出入りで3Dの視点が戻る）`, await p.evaluate(() => ![...document.querySelectorAll('style')].some(s => /\d+dvh/.test(s.textContent))));
+    if (h < 500 && w < 480) ok(`${w}px の横長では、ボタンが切れないよう上下に並べる`, await p.evaluate(() => document.querySelector('#stage').getBoundingClientRect().width > innerWidth * .9));
+    else if (h < 500) {
       const b = await p.evaluate(() => { document.querySelector('#app').scrollIntoView(); const a = document.querySelector('#stage').getBoundingClientRect(), s = document.querySelector('#side').getBoundingClientRect(); return [a.right <= s.left + 1, a.height, innerHeight - s.top]; });
       ok(`${w}px 横向きでは図と説明が左右に並び、図も説明も画面の高さいっぱい見える`, b[0] && Math.abs(b[1] - h) <= 2 && b[2] >= h - 2, b.join());
       if (SHOT) await p.screenshot({ path: `${SHOT}/${w}_side.png` });
@@ -101,6 +103,10 @@ srv.listen(0, async () => {
       return p.evaluate(s => { const a = document.querySelector(s).getBoundingClientRect(), b = document.querySelector('#flat').getBoundingClientRect(); return a.top >= b.top - 1 && a.bottom <= b.bottom + 1; }, s);
     };
     const miss = [];
+    // 機器を操作した後、図を手で送って見えている盤を押しても、前の機器の所へ飛ばない
+    await inside('#sld g[data-id=pas]');
+    await p.evaluate(() => document.querySelector('#sld g[data-id=mccb]').scrollIntoView({ block: 'center' }));
+    await click(p, '[data-v=lv]'); if (!await inside('#sld g[data-id=mccb]')) miss.push('見えている盤を押すと前の機器へ飛ぶ');
     for (const [v, id] of [['lv', 'mccb'], ['pole', 'pas'], ['t1', 't1']]) { await click(p, `[data-v=${v}]`); const hit = await p.evaluate(id => { const z = document.querySelector('#zone').getBoundingClientRect(), g = document.querySelector(`#sld g[data-id=${id}] .hl`).getBoundingClientRect(); return z.width > 0 && z.top <= g.top + 1 && z.bottom >= g.bottom - 1; }, id); if (!hit || !await inside(`#sld g[data-id=${id}]`)) miss.push(`盤 ${v}`); }
     // 故障点の置き場所は、問題文の区間から決めた範囲と照らす（app.js の座標は使わない）
     const SPOT = [(x, y, b) => x == 190 && y > b.mccb.y + b.mccb.height, (x, y, b) => x == 62 && y > 404 && y < 420, (x, y) => y == 356 && x > 36 && x < 336, (x, y, b) => x == 90 && y > 72 && y < b.vct.y, (x, y, b) => x < b.pas.x && y < 30, (x, y, b) => x > b.vct.x && x < b.vct.x + b.vct.width && y > b.vct.y && y < b.vct.y + b.vct.height];
@@ -148,7 +154,7 @@ srv.listen(0, async () => {
     ok('読み込み中に手で 2D にした人を、3D へ戻さない', await flat(p) && await p.isVisible('#to3'));
     await p.close();
   };
-  await Promise.all([...[[390, 844], [1280, 900], [844, 390], [568, 320]].map(wide), ...[['何も押していない人は 3D へ戻る', null, false], ['2D で進めた人は 2D のまま、釦が出る', '[data-m=op]', true], ['キーボードで進めた人も 2D のまま', 'key', true]].map(late), early()]);
+  await Promise.all([...[[390, 844], [1280, 900], [844, 390], [568, 320], [440, 320]].map(wide), ...[['何も押していない人は 3D へ戻る', null, false], ['2D で進めた人は 2D のまま、釦が出る', '[data-m=op]', true], ['キーボードで進めた人も 2D のまま', 'key', true]].map(late), early()]);
   {
     const p = await open(gl); await p.goto(U); await ready(p); await p.waitForTimeout(300);
     ok('普段は 3D のまま', !await flat(p));

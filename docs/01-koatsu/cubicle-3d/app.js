@@ -135,7 +135,8 @@ function flat2(){const l=live(),z=(mode!='fault'||view!=F[fq].v)&&view!='all'&&z
 let was='';
 function aim(byView){if(!F2)return;const f=$('#flat'),at=mode+view,r=byView?zone(view):mode=='fault'&&!fdone?[0,FP[fq][1]-20,0,40]:sel&&BX[sel]||zone(view),moved=at!=was;was=at;if(!r){if(moved)f.scrollTop=0;return}if(asking()&&!sel&&!moved)return;
  const b=$('#sld svg').getBoundingClientRect(),k=b.width/400,y=b.top-f.getBoundingClientRect().top+f.scrollTop+r[1]*k,h=r[3]*k;
- if(y<f.scrollTop+4||y+h>f.scrollTop+f.clientHeight-4)f.scrollTo({top:y+h/2-f.clientHeight/2,behavior:still?'auto':'smooth'})}
+ if(y<f.scrollTop+4||y+h>f.scrollTop+f.clientHeight-4)f.scrollTo({top:y+h/2-f.clientHeight/2,behavior:still?'auto':'smooth'});
+ else f.scrollTo({top:f.scrollTop,behavior:'auto'})/* もう見えている時は、前の機器への送りを止める */}
 $('#more').innerHTML=Object.keys(D).filter(k=>!BX[k]).map(k=>`<button data-id="${k}">${D[k].n}　${D[k].j}</button>`).join('');
 $('#more').onclick=e=>{const b=e.target.closest('button');b&&pick(b.dataset.id)};
 function flatOn(why,auto){$('#why').textContent=why;$('#to3').hidden=!G||!!lost;if(F2)return;const a=document.activeElement;F2={auto,used:0};was='';G&&G.spark(null);
