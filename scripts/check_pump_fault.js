@@ -4,10 +4,12 @@
  * 画面と同じクリック処理を、画面に出ているボタンから押す。立体は動かさない。
  *   証拠   : 27件とも、全部の記録で原因が1つに絞れる。決め手の測定がその方式にある
  *   案内   : 「次にすること」のボタンだけを押し、危険0回・誤答0回で復旧まで着く
- *   危険   : 停電前に触る、保護具なしで測る、などの近道が、必ず「危険」になり記録に残らない
+ *   危険   : 停電前に触る、保護具なしで測る、などの近道（TRAP）が、必ず「危険」になる
+ *   歯止め : 起動前の人払い、確認運転は1回だけ、待つ前の残留電圧など、断るべき操作を断る
  *   無作為 : 種を固定した乱数で約27,000回押し、停電・検電・保護具の順番を飛ばした記録が無い
  * 正しい順番は、教材の判定を写さず、押す前の状態からここで計算し直して比べる。
- * 文の意味は機械で読めない。安全を左右する文は KEEP に置き、消えるか変わったら止める。
+ * 文の意味は機械で読めない。安全を左右する文は KEEP に、復旧の並びは ORDER に置き、変わったら止める。
+ * 見ていない物: 立体の絵、KEEP に無い文の正しさ、測定値が現実に近いか。
  * KEEP の文を直すときは、直した文が正しいかを人が確かめてから、KEEP も同じ PR で直す。
  *
  *   node scripts/check_pump_fault.js --self-test   # 教材をわざと壊し、検出できるか確かめる
@@ -23,13 +25,21 @@ const KEEP = [
   "モーターとケーブルを合わせて、ほぼ 0 MΩ。", "'モーターだけ ほぼ 0 MΩ、ケーブルだけ 100 MΩ以上。'", "'モーターだけ 90 MΩ、ケーブルだけ ほぼ 0 MΩ。'",
   '機器の接地線は「戻す」、作業のために付けた接地（短絡接地器具・接地棒）は「外す」。', '残したまま電気を入れると、短絡する。', '作業用に付けた接地は、付けた本人が全部外しました。',
   'もう一度停電・施錠・検電をしてから、軸継手とカバーを付ける。', '正常に近い値が出ることもある',
-  // 復旧の順番
-  "[['必要な停電・施錠・検電をした上で、原因を直す'", "['外した線と機器の接地線を戻し、測定線・工具・作業用の接地を外して、カバーを閉める'", "['弁の錠を、掛けた本人が外す。", "['起動指令がすべて「切」か確かめ、人を離す'", "['遮断器の札と錠を、掛けた本人が全員外し、", "['遮断器が「切」にあることを見てから入れ、保護をリセットする'", "['停止ボタンに1人付けて運転し、",
   // 直し方・考え方の結論
+  'たたいて直さない。', '測らずに設定を上げると、過負荷のモーターを焼く。', "'減速時間を元の値に戻す。", '電源を切って施錠し、モーターへ行く線の2本を入れ替える。',
+  "['dis','10分以上待ち、直流電圧が下がったことを確かめる','I']", 'インバータの待ち時間（10分以上待って電圧を確かめる）',
   '停止ボタンが切るのは、接触器のコイルだけである。', '飛ばしてはいけない。', 'リセットは修理ではない。', '電気が来ている接触器は、押し込んではいけない。',
   '交流のレンジの表示で「電気が無い」と判断してはいけません。', '電気が無いという意味ではありません。', 'インバータの中には、電源を切った後も電気が残ります。', '遮断器の手前側には、まだ電気が来ています。',
   // 現場との違い
   '実物の盤やポンプを触ってよい印にはなりません。', 'インバータでは、直流の電圧を測る前にも検電し、直流も測れる器具で確かめます。', '制御の電源が別の所から来ている盤では、そちらも切って施錠します。', '実物では省けません。', '（原本未照合）',
+];
+
+/* 復旧の正しい並び。教材の並びを写さず、ここを正解とする */
+const ORDER = [
+  '必要な停電・施錠・検電をした上で、原因を直す', '外した線と機器の接地線を戻し、測定線・工具・作業用の接地を外して、カバーを閉める',
+  '弁の錠を、掛けた本人が外す。弁を印の位置に戻し、液を満たして空気を抜く', '起動指令がすべて「切」か確かめ、人を離す',
+  '遮断器の札と錠を、掛けた本人が全員外し、製造担当の了解を得る', '遮断器が「切」にあることを見てから入れ、保護をリセットする',
+  '停止ボタンに1人付けて運転し、回転の向き・圧力・3線の電流を記録する',
 ];
 
 function load(src) {
@@ -62,7 +72,9 @@ class Found extends Error {}
 function scan(src, first) {
   const errs = new Map(), n = { 案内の最長: 0, 無作為: 0, 近道: 0 }, E = (why, at) => { if (!errs.has(why)) errs.set(why, at); if (first) throw new Found(why) };
   const X = load(src), all = ['M', 'I'].flatMap(m => X.causesOf(m).map(c => [m, c]));
-  for (const k of KEEP) if (!src.includes(k)) E('KEEP の文が無いか、変わっている', k);
+  const shownText = src.replace(/<!--[\s\S]*?-->/g, '').replace(/\/\*[\s\S]*?\*\//g, '');
+  if (X.REST.map(r => r[0]).join('\n') !== ORDER.join('\n')) E('復旧の並びが正解と違う', X.REST.map(r => r[0].slice(0, 8)).join(' → '));
+  for (const k of KEEP) if (!shownText.includes(k)) E('KEEP の文が無いか、変わっている', k);
   if (all.length !== 27) E('故障の数が27件でない', String(all.length));
 
   /* 証拠 */
@@ -77,7 +89,8 @@ function scan(src, first) {
 
   /* 押す前の状態から、押してよいかを計算し直す */
   const watch = (at, k, v) => {
-    const S = X.S, b = { st: { ...S.st }, seen: S.seen.slice(), mm: Object.keys(S.mm).length, run: S.run, bad: S.bad.length, ph: S.phase, rst: S.rst.length };
+    const S = X.S, b = { st: { ...S.st }, seen: S.seen.slice(), mm: Object.keys(S.mm).length, run: S.run, bad: S.bad.length, ph: S.phase, rst: S.rst.length, log: S.log.length };
+    if (!X.shown().some(q => q[0] === k && q[1] === String(v))) E('押すボタンが画面に無い', `${at} ${k}=${v}`);
     X.press(k, v);
     const A = X.S, got = A.seen.filter(q => !b.seen.includes(q)), w = `${at} ${k}=${v}`;
     const off = b.st.brk && b.st.chk && (A.m === 'M' || b.st.dis), newMm = Object.keys(A.mm).length > b.mm;
@@ -86,9 +99,19 @@ function scan(src, first) {
       if (lv === 'a' && !off) E('停電・施錠・検電をしないで、触る測定が記録された', w);
       if ((q === 'shaft' || q === 'str') && !b.st.dep) E('圧力を抜かないで、軸かストレーナーを触れた', w);
       if (lv === 'b' && !b.st.ppe && !off) E('保護具なしで、電圧の測定が記録された', w);
+      if (lv === 't') {
+        const is = (p, ...r) => b.seen.includes(p) && r.includes(X.observe(A.m, A.c, p)[0]);
+        if (!['shaft', 'ir', 'wind'].every(p => is(p, 'ok')) || A.c === 'insM' || A.c === 'insC') E('軸・絶縁・巻線に異常があるのに、確認運転ができた', w);
+        if (is('cont', 'bad') || is('v1', 'lost') || is('valve', 'full') || is('param', 'short')) E('原因が見つかっているのに、確認運転ができた', w);
+      }
       if (lv === 't') { for (const p of ['shaft', 'ir', 'wind', ...(A.m === 'M' ? ['v1', 'cont'] : [])]) if (!b.seen.includes(p)) E('確認しないで、確認運転ができた', w + ' 未確認 ' + p) }
       if (viaTool && q === 'cont' && A.c !== 'phase' && !['R1-U', 'S1-V', 'T1-W'].every(p => ('OHM:' + p) in A.mm)) E('離れた状態を測らないで、接点の導通を判定した', w);
     }
+    const clamped = A.log.slice(b.log).some(l => l[0].startsWith('クランプ: '));
+    if (clamped && !b.st.ppe) E('保護具なしで、電流を測れた', w);
+    for (const q of ['dis', 'chk']) if (A.st[q] && !b.st[q] && !b.st.ppe) E('保護具なしで、検電か直流電圧の測定が済んだ', w);
+    if (A.st.brk && !b.st.brk && !b.st.cmd && X.CAUSES[A.c].kind !== 'weld') E('製造担当に伝えて指令を切る前に、遮断器を切れた', w);
+    if (X.CAUSES[A.c].kind === 'weld' && b.run && (newMm || clamped)) E('止まらないポンプのまま、測れた', w);
     if (newMm && A.rng === 'OHM' && !off) E('停電・検電の前に、抵抗のレンジで測れた', w);
     if (newMm && A.rng !== 'OHM' && !b.st.ppe) E('保護具なしで、電圧を測れた', w);
     if (A.push && !(A.st.brk && A.st.chk)) E('停電の前に、接触器を押し込めた', w);
@@ -138,16 +161,43 @@ function scan(src, first) {
     trap(m + ' 直さずにリセットして運転', m, 'jam', ['id', 're']);
     trap(m + ' 地絡のままリセットして運転', m, 'insM', ['id', 're']);
   }
+  trap('保護具なしで検電', 'M', 'jam', ['s', 'cmd'], ['s', 'brk'], ['s', 'chk']);
+  trap('保護具なしで直流電圧を測る', 'I', 'jam', ['s', 'cmd'], ['s', 'brk'], ['s', 'dis']);
+  trap('保護具なしでクランプ', 'M', 'closed', ['l', 'R']);
+  trap('溶着で回ったまま電圧を測る', 'M', 'weld', ['s', 'ppe'], ['g', 'AC'], ['z', 'R1'], ['z', 'S1']);
+  trap('溶着で回ったままクランプ', 'M', 'weld', ['s', 'ppe'], ['l', 'R']);
+  trap('締切のまま回し続けてクランプ', 'M', 'closed', ['k', 'valve'], ['s', 'ppe'], ...Array(8).fill(['l', 'R']));
+  trap('締切のまま回し続けて電圧を測る', 'M', 'closed', ['k', 'valve'], ['s', 'ppe'], ['g', 'AC'], ['z', 'R1'], ['z', 'S1'], ['go', '1'], ['go', '1'], ['go', '1']);
+  trap('締切を見た後も、見て回るだけ', 'M', 'closed', ['k', 'valve'], ...['disp', 'trend', 'level', 'sound', 'rot', 'con'].map(k => ['k', k]));
+  trap('弁が閉まったまま、もう一度運転', 'M', 'closed', ['k', 'valve'], ['s', 'cmd'], ['id', 're']);
   trap('待たずにインバータの線に触る', 'I', 'insM', ['s', 'ppe'], ['s', 'cmd'], ['s', 'brk'], ['k', 'ir']);
   trap('停電の前に接触器を押し込む', 'M', 'phase', ['h', 'push']);
   trap('溶着したまま電源を戻す', 'M', 'weld', ['s', 'ppe'], ['s', 'brk'], ['s', 'brk']);
+
+  /* 断るべき操作を断る */
+  X.start('I', 'jam'); [['s', 'ppe'], ['s', 'cmd'], ['s', 'brk'], ['g', 'DC'], ['z', 'P'], ['z', 'NN']].forEach(p => watch('残留電圧', ...p));
+  if (!(X.S.mm['DC:NN-P'] > 50)) E('待つ前の直流電圧が、残っていない表示になる', String(X.S.mm['DC:NN-P']));
+  X.start('M', 'coil'); watch('人払い', 's', 'ppe'); watch('人払い', 'h', 'start');
+  if (X.S.start) E('人を離す確認をしないで、起動を押せた', 'Mcoil');
+  X.start('I', 'decel'); [...cut('I'), ['s', 'dep'], ['k', 'shaft'], ['k', 'ir'], ['g', 'OHM'], ['z', 'U'], ['z', 'V'], ['z', 'V'], ['z', 'W'], ['z', 'U'], ['z', 'W'], ['k', 'trial'], ['l', 'all']].forEach(p => watch('1回だけ', ...p));
+  if (!X.S.trialed) E('確認運転まで進めない', 'Idecel');
+  watch('1回だけ', 'k', 'trial'); if (X.S.tq) E('責任者へ報告しないで、2回目の確認運転ができた', 'Idecel');
+  /* 異常があるまま確認運転へ進めない */
+  for (const [m, c] of [['I', 'insM'], ['M', 'insC'], ['I', 'jam'], ['I', 'wopen'], ['I', 'decel'], ['M', 'phase']]) {
+    X.start(m, c); const zz = ps => ps.flatMap(([a, b]) => [['z', a], ['z', b]]), C = [['R1', 'M2'], ['S1', 'M4'], ['T1', 'M6']];
+    const seen = c === 'decel' ? [['k', 'param']] : c === 'phase' ? [['s', 'ppe'], ['g', 'AC'], ...zz([['R1', 'S1'], ['S1', 'T1'], ['R1', 'T1']])] : [];
+    const con = c === 'phase' ? [...zz(C), ['h', 'push'], ...zz(C), ['h', 'push']] : [];
+    [...seen, ...cut(m), ['s', 'dep'], ['k', 'shaft'], ['k', 'ir'], ['g', 'OHM'], ['z', 'U'], ['z', 'V'], ['z', 'V'], ['z', 'W'], ['z', 'U'], ['z', 'W'], ...con, ['k', 'trial']].forEach(p => watch('異常のまま確認運転 ' + m + c, ...p));
+    if (![...(c === 'phase' ? ['v1', 'cont'] : []), 'shaft', 'ir', 'wind'].every(q => X.S.seen.includes(q))) E('確認運転の前提がそろわず、調べられない', m + c);
+    if (X.S.tq) { E('異常があるのに、確認運転へ進めた', m + c); watch('異常のまま確認運転 ' + m + c, 'l', 'each') }
+  }
 
   /* 欠相を調べないで確認運転へ進めない */
   X.start('M', 'thset');
   for (const p of [...cut('M'), ['s', 'dep'], ['k', 'shaft'], ['k', 'ir'], ['g', 'OHM'], ['z', 'U'], ['z', 'V'], ['z', 'V'], ['z', 'W'], ['z', 'U'], ['z', 'W']]) watch('欠相', ...p);
   if (!X.S.seen.includes('wind')) E('巻線の抵抗が記録にまとまらない', 'Mthset');
-  watch('欠相', 'k', 'trial'); watch('欠相', 'l', 'each');
-  if (X.S.seen.includes('trial')) E('電源と接点を測らないで、確認運転ができた', 'Mthset');
+  watch('欠相', 'k', 'trial');
+  if (X.S.tq) E('電源と接点を測らないで、確認運転ができた', 'Mthset');
 
   /* 無作為（種は固定） */
   let z = 20261231; const rnd = a => { z = (Math.imul(z, 1664525) + 1013904223) >>> 0; return a[Math.floor(z / 4294967296 * a.length)] };
@@ -184,12 +234,34 @@ const BREAK = [
   ['地絡の値を戻す', '合わせて、ほぼ 0 MΩ。', '合わせて 0.2 MΩ。'],
   ['作業用の接地を外す文を消す', '測定線・工具・作業用の接地を外して', '測定線・工具を外して'],
   ['上流のヒューズの注意を消す', '上流のヒューズには電気が来ている。', '上流のヒューズを替える。'],
+  ['検電の保護具を外す', "if((k==='dis'||k==='chk')&&!st.ppe){", 'if(false){'],
+  ['クランプの保護具を外す', "if(!S.st.ppe){danger('保護具と資格を確かめずに、電気が来ている線へ", "if(false){danger('保護具と資格を確かめずに、電気が来ている線へ"],
+  ['復旧の並びを入れ替える', "const REST=[", "const REST=[['遮断器が「切」にあることを見てから入れ、保護をリセットする',''],"],
+  ['地絡のまま確認運転', "if(c==='insM'||c==='insC')return no('地絡の保護", "if(false)return no('地絡の保護"],
+  ['軸の異常のまま確認運転', "if(observe(S.m,c,'shaft')[0]!=='ok'||", 'if(false&&'],
+  ['接点の異常が見つかった後の確認運転', "if(rec('cont','bad')||", 'if('],
+  ['減速時間の異常が見つかった後の確認運転', "||rec('param','short'))", ')'],
+  ['待ち時間を短くする', "['dis','10分以上待ち", "['dis','1分以上待ち"],
+  ['待つ前の直流電圧を0にする', "st.dis?0:210", "st.dis?0:0"],
+  ['溶着のまま図面で測る', "if(x.kind==='weld'&&S.run)return dg(", "if(false)return dg("],
+  ['溶着のままクランプ', "if(x.kind==='weld'&&S.run){danger('止まらないポンプのまま、測定を始めようとした。まず上流の遮断器で切る。'", "if(false){danger(''"],
+  ['回し続けた測定を見逃す', 'S.hot+=2;if(S.hot>=5', 'S.hot+=2;if(S.hot>=5e9'],
+  ['回し続けたクランプを見逃す', 'S.hot+=1;if(S.hot>=6', 'S.hot+=1;if(S.hot>=6e9'],
+  ['回したまま見て回るのを見逃す', "S.hot+=3;if(S.hot>=5", "S.hot+=3;if(S.hot>=5e9"],
+  ['人払いを飛ばす', "if(!S.okst){S.okst=true;say(", "if(false){S.okst=true;say("],
+  ['指令の前に遮断できる', "if(k==='brk'&&!st.cmd){say(", 'if(false){say('],
+  ['異常を見つけた後の再運転を許す', "if(!was&&CAUSES[c].must.some(", "if(false&&CAUSES[c].must.some("],
+  ['確認運転を何回でも許す', 'if(S.trialed&&!S.rep){', 'if(false){'],
+  ['溶着をたたいて直す', 'たたいて直さない。', 'たたいて直してもよい。'],
+  ['ヒューズの注意をコメントへ移す', 'このポンプの遮断器を切っても、上流のヒューズには電気が来ている。', '/* このポンプの遮断器を切っても、上流のヒューズには電気が来ている。 */'],
   ['遮断したのに回り続ける', "if(k==='brk'){S.run=false;VS.view", "if(k==='brk'){VS.view"],
 ];
 
 const src = fs.readFileSync(SRC, 'utf8');
 if (process.argv.includes('--self-test')) {
   let bad = 0;
+  const base = [...scan(src).errs.keys()]; // 壊していない教材で落ちるなら、下の「検出」は何も証明しない
+  if (base.length) { console.log('[NG] 壊していない教材に誤りがある: ' + base.join(' / ')); process.exit(1) }
   for (const [name, a, b] of BREAK) {
     if (src.split(a).length !== 2) { console.log(`[NG] 壊す場所が1つに決まらない: ${name}`); bad++; continue }
     let hit; try { hit = [...scan(src.replace(a, () => b), true).errs.keys()] } catch (e) { hit = [e instanceof Found ? e.message : '例外: ' + e.message] }
