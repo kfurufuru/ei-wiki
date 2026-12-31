@@ -54,7 +54,7 @@ srv.listen(0, async () => {
     }
     if (h < 500) {
       const b = await p.evaluate(() => { document.querySelector('#app').scrollIntoView(); const a = document.querySelector('#stage').getBoundingClientRect(), s = document.querySelector('#side').getBoundingClientRect(); return [a.right <= s.left + 1, a.height, innerHeight - s.top]; });
-      ok(`${w}px 横向きでは図と説明が左右に並び、説明が画面の高さいっぱい見える`, b[0] && b[1] <= h && b[2] >= h - 2, b.join());
+      ok(`${w}px 横向きでは図と説明が左右に並び、図も説明も画面の高さいっぱい見える`, b[0] && Math.abs(b[1] - h) <= 2 && b[2] >= h - 2, b.join());
       if (SHOT) await p.screenshot({ path: `${SHOT}/${w}_side.png` });
     }
     ok(`${w}px 横にはみ出さない`, over.every(v => v <= 0), over.join());

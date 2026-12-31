@@ -53,7 +53,7 @@ section h2{font-size:clamp(22px,2.6vw,29px);margin-bottom:10px}section>p{max-wid
 @media(prefers-reduced-motion:reduce){#flat #flow{display:none}.pt .ring{animation:none;r:12px}}
 @media(max-width:900px){.nar{display:inline}#fs{display:flex;flex-direction:column}#fs .key{order:1;margin-top:8px}#app{grid-template-columns:minmax(0,1fr)}#stage{height:44vh;min-height:270px;z-index:2;border-bottom:1.5px solid var(--line)}#side{border:0}.cols{grid-template-columns:minmax(0,1fr);gap:16px}}
 /* スマホの横向き: 上下に積むと説明が約120pxしか見えないので、左右に並べる */
-@media(max-width:1000px) and (max-height:500px) and (orientation:landscape){#app{grid-template-columns:repeat(2,minmax(0,1fr))}#stage{height:100vh;min-height:0;border-bottom:0}#side{border-left:1.5px solid var(--line)}}
+@media(min-width:480px) and (max-width:1000px) and (max-height:500px) and (orientation:landscape){#app{grid-template-columns:repeat(2,minmax(0,1fr))}#stage{height:100vh;height:100dvh;min-height:0;border-bottom:0}#side{border-left:1.5px solid var(--line)}}
 </style></head><body>
 <header><a href="../juhenden/#tansen-kessenzu">← 受変電設備概論（解説と根拠）へ戻る</a><h1>キュービクルの中を歩く</h1>
 <p>6,600 V で受けた電気を 100 V・200 V に下げる箱です。機器をタップすると、役割と単線結線図での位置が分かります。</p></header>
