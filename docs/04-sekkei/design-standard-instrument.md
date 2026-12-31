@@ -10,6 +10,8 @@ tags:
 audience:
   - 計装担当
 last_verified: 2026-12-04
+search:
+  boost: 0.5
 ---
 
 # 設計標準書 10〜11章 計器選定・調節弁（ひな形）

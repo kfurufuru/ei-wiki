@@ -60,8 +60,10 @@ audience:
 
 ルールが分かれる理由は一つで、**入力したデータが会社の管理下に留まるか、社外のサーバーへ出るか**です。
 
-<figure>
-<svg viewBox="0 0 720 414" width="720" height="414" role="img"
+スマホでは、図を横に動かして見ます。
+
+<figure style="overflow-x:auto">
+<svg viewBox="0 0 720 414" width="720" height="414" style="min-width:720px" role="img"
      aria-labelledby="fig-genai-boundary-title" xmlns="http://www.w3.org/2000/svg">
   <title id="fig-genai-boundary-title">生成AIツールごとの入力データの行き先。M365 Copilot（会社契約）とローカルLLMは社内に留まるため社内情報の入力が可能。ChatGPT・Claude.ai・Microsoft Copilot（旧 Bing Chat）の個人アカウントは社外のサーバーへ送信されるため原則禁止、Claude CodeはAPI経由でAnthropicへ送信されるため要IT確認。</title>
   <g style="stroke: var(--md-default-fg-color); fill: none" stroke-width="1.5">

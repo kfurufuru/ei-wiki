@@ -230,8 +230,10 @@ No. | 是正内容 | 対応期限 | 担当（ベンダー/自社） | 確認日 
 
 よくある混同：「工事完了報告 = 検収合格」と勘違いされることがあります。
 
-<figure>
-<svg viewBox="0 0 700 400" width="700" height="400" role="img"
+スマホでは、図を横に動かして見ます。
+
+<figure style="overflow-x:auto">
+<svg viewBox="0 0 700 400" width="700" height="400" style="min-width:700px" role="img"
      aria-labelledby="fig-kanryo-kenshu-title" xmlns="http://www.w3.org/2000/svg">
   <title id="fig-kanryo-kenshu-title">工事完了報告と検収判断の位置関係。ベンダーの施工が終わって工事完了報告が出た時点から発注者側の受入確認（①〜⑦）が始まり、現場・性能・書類・残件の4点がすべてOKになって初めて検収判断に至る。検収後に保全部門へ移管し支払連携を行う。</title>
   <!-- 3つの区間 -->

@@ -18,7 +18,7 @@ audience:
 
 | 記事 | ファイル | 対象業務 |
 |------|---------|---------|
-| 省エネ法対応 | [energy-law.md](energy-law.md) | 法定報告・エネルギー管理士選任 |
+| 省エネ法対応 | [energy-law.md](energy-law.md) | 法定報告・エネルギー管理者の選任 |
 | デマンド管理 | [demand-management.md](demand-management.md) | デマンド超過防止・負荷制御 |
 | インバータ省エネ計算 | [vfd-energy.md](vfd-energy.md) | ファン・ポンプのVFD省エネ効果試算 |
 | 力率改善ROI | [power-factor-roi.md](power-factor-roi.md) | 進相コンデンサの投資回収計算 |

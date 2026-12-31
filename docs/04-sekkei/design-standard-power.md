@@ -10,6 +10,8 @@ tags:
 audience:
   - 電気担当
 last_verified: 2026-12-03
+search:
+  boost: 0.5
 ---
 
 # 設計標準書 5〜6章 受変電・保護協調（ひな形）

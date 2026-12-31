@@ -66,7 +66,7 @@ audience:
 
     仕様書から図面・計算・規格確認。新規導入・改造検討の判断軸。
 
-    [:octicons-arrow-right-24: 設計フローへ](04-sekkei/investment-flow.md)
+    [:octicons-arrow-right-24: 設計・見積の一覧へ](04-sekkei/index.md)
 
 - :material-shield-alert: **安全・作業許可**
 

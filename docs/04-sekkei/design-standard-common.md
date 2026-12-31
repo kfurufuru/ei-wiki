@@ -9,6 +9,8 @@ audience:
   - 電気担当
   - 計装担当
 last_verified: 2026-12-05
+search:
+  boost: 0.5
 ---
 
 # 設計標準書 1〜4章 共通編（ひな形）

@@ -10,6 +10,8 @@ tags:
 audience:
   - 電気担当
 last_verified: 2026-12-04
+search:
+  boost: 0.5
 ---
 
 # 設計標準書 7〜9章 盤・電動機・照明（ひな形）
