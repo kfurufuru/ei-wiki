@@ -98,7 +98,7 @@ function panel(){
 }
 function newQuiz(){const a=['vct','ds','vcb','la','ct','vt','lbs','sr','sc','pc3','t1','mccb','pas','ocr'];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}qz={o:a.slice(0,8),i:0,ok:0,miss:[],tried:0,done:0,msg:null}}
 const asking=()=>mode=='quiz'&&qz.i<qz.o.length;
-function all(){panel();drawSld();document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m==mode));document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==view));$('#sldbox').hidden=asking()||!!F2;$('#door').textContent=doorsOpen?'扉を閉める':'扉を開ける';G&&G.sync();aim()}
+function all(byView){panel();drawSld();document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m==mode));document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==view));$('#sldbox').hidden=asking()||!!F2;$('#door').textContent=doorsOpen?'扉を閉める':'扉を開ける';G&&G.sync();aim(byView)}
 function go(v){view=v;G&&G.look(V[v])}
 function pick(id){
  if(asking()){if(qz.done)return;const w=qz.o[qz.i];if(id==w||(w=='pc3'&&id=='pc1')){qz.done=1;if(!qz.tried)qz.ok++;sel=w;qz.msg=[OK,`正解：${D[w].n}（${D[w].j}）`,D[w].l]}else{if(!qz.tried)qz.miss.push(w);qz.tried=1;qz.msg=[NG,`それは ${D[id].n}（${D[id].j}）`,D[id].r]}all();return}
@@ -107,7 +107,7 @@ function pick(id){
 function setMode(m){mode=m;S=fresh();sel=null;note=null;fdone=null;if(m=='quiz')newQuiz();if(m=='fault'){fq=0;go(F[0].v)}else go('all');all()}
 $('#views').innerHTML=Object.entries(V).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('');
 $('#tabs').onclick=e=>{const b=e.target.closest('button');b&&setMode(b.dataset.m)};
-$('#views').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(mode=='look')sel=null;go(b.dataset.v);all();aim(1)};
+$('#views').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(mode=='look')sel=null;go(b.dataset.v);all(1)};
 P.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.op=='reset'){S=fresh();note=null;sel=null}
  else if(d.op){note=OPS[d.op].f();sel=D[d.op]?d.op:null;go({mccb:'lv',vcb:'rx',ds:'rx',pas:'pole',test:'rx',dis:'sc',gnd:'rx',lock:'pole'}[d.op]);const k=/^(アーク|三相短絡)/.test(note[1])?d.op:null;G&&!F2&&G.spark(k);clearTimeout(spT);sp=k;if(k)spT=setTimeout(()=>{sp=null;F2&&flat2()},1600)}
@@ -131,12 +131,16 @@ function flat2(){const l=live(),z=(mode!='fault'||view!=F[fq].v)&&view!='all'&&z
  const f=mode=='fault'&&FP[fq],s=sp&&(sp=='pas'?[90,43]:[90,165]);
  $('#mk').innerHTML=(S.lock?`<g class="ban"><rect x="1" y="34" width="62" height="19" rx="2"/>${T(32,48,'投入禁止','middle')}</g>`:'')+(f?(fq==4?`<path class="s live" d="M90 12H30"/>${T(2,34,'近所の工場')}`:'')+`<g class="pt" transform="translate(${f})"><circle class="ring" r="8"/><circle r="8"/><path d="M0-4.5V1M0 4.2V4.3"/></g>`:'')+(s?`<path class="arc" transform="translate(${s})" d="M0-22L5-7L20-10L9 2L18 15L3 9L-5 22L-7 7L-21 6L-9-3L-15-17L-3-9Z"/>`:'');
  $('#more').hidden=mode!='look';document.querySelectorAll('#more button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id==sel))}
-/* 狭い画面では図が枠より長い。いま見る所が枠の外にあれば、そこまで送る */
-let was='';
-function aim(byView){if(!F2)return;const f=$('#flat'),at=mode+view,r=byView?zone(view):mode=='fault'&&!fdone?[0,FP[fq][1]-20,0,40]:sel&&BX[sel]||zone(view),moved=at!=was;was=at;if(!r){if(moved)f.scrollTop=0;return}if(asking()&&!sel&&!moved)return;
+/* 狭い画面では図が枠より長い。いま見る所が枠の外にあれば、そこまで送る。
+   ブラウザの behavior:'smooth' は、途中で行き先を変えると前の送りが残ることがあるので使わない。送りは常に1つだけ動かし、人が手で送り始めたら止める */
+let was='',an=0;const halt=()=>{cancelAnimationFrame(an);an=0};
+['wheel','touchstart','pointerdown','keydown'].forEach(t=>$('#flat').addEventListener(t,halt,{passive:true}));
+function slide(f,top){halt();if(still){f.scrollTop=top;return}const a=f.scrollTop,z=Math.max(0,Math.min(top,f.scrollHeight-f.clientHeight)),t0=performance.now();
+ const step=t=>{const k=Math.max(0,Math.min(1,(t-t0)/350));f.scrollTop=a+(z-a)*k*(2-k);an=k<1?requestAnimationFrame(step):0};an=requestAnimationFrame(step)}
+function aim(byView){if(!F2)return;const f=$('#flat'),at=mode+view,r=byView?zone(view):mode=='fault'&&!fdone?[0,FP[fq][1]-20,0,40]:sel&&BX[sel]||zone(view),moved=at!=was;was=at;
+ if(!r){if(moved||byView)slide(f,0);return}if(asking()&&!sel&&!moved)return;
  const b=$('#sld svg').getBoundingClientRect(),k=b.width/400,y=b.top-f.getBoundingClientRect().top+f.scrollTop+r[1]*k,h=r[3]*k;
- if(y<f.scrollTop+4||y+h>f.scrollTop+f.clientHeight-4)f.scrollTo({top:y+h/2-f.clientHeight/2,behavior:still?'auto':'smooth'});
- else f.scrollTo({top:f.scrollTop,behavior:'auto'})/* もう見えている時は、前の機器への送りを止める */}
+ if(an||y<f.scrollTop+4||y+h>f.scrollTop+f.clientHeight-4)slide(f,y+h/2-f.clientHeight/2)}/* 送っている途中(an)は、見えていても通り過ぎる所かもしれないので送り直す */
 $('#more').innerHTML=Object.keys(D).filter(k=>!BX[k]).map(k=>`<button data-id="${k}">${D[k].n}　${D[k].j}</button>`).join('');
 $('#more').onclick=e=>{const b=e.target.closest('button');b&&pick(b.dataset.id)};
 function flatOn(why,auto){$('#why').textContent=why;$('#to3').hidden=!G||!!lost;if(F2)return;const a=document.activeElement;F2={auto,used:0};was='';G&&G.spark(null);

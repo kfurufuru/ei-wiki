@@ -18,6 +18,8 @@ const srv = http.createServer((q, r) => {
 const flat = p => p.evaluate(() => !document.querySelector('#flat').hidden);
 const wait = (p, on, ms = 15000) => p.waitForFunction(on => document.querySelector('#flat').hidden != on, on, { timeout: ms, polling: 100 }).then(() => true, () => false);
 const ready = p => p.waitForFunction(() => window.cubicle3d, null, { timeout: 60000, polling: 200 });
+// 図の送りが止まるまで待つ。途中で scrollTop を置くと、ずれた所で止まる
+const calm = p => p.evaluate(async () => { const f = document.querySelector('#flat'); let a = -1, n = 0; while (n < 4) { await new Promise(r => setTimeout(r, 80)); n = f.scrollTop == a ? n + 1 : 0; a = f.scrollTop; } });
 const click = (p, s) => p.evaluate(s => document.querySelector(s).click(), s);
 // 画面に出ている学習の中身。3D／2D で言い方を変えた案内の語はそろえる
 const state = p => p.evaluate(() => [document.querySelector('#panel').innerText.replace(/故障点は.*?です。|この役目の機器を.*?ください。|名前は隠して.*?探します。|図は上下に動かせます。|3D はドラッグで回ります。/g, ''),
@@ -76,7 +78,7 @@ srv.listen(0, async () => {
     }
     ok(`${w}px 部品当てを図だけで 8 問正解できる`, (await p.innerText('#panel h2')).startsWith('8 問中 8 問'), await p.innerText('#panel h2'));
     // 部品当てで間違えても、送った図の位置が戻らない
-    await click(p, '#panel [data-qz]');
+    await click(p, '#panel [data-qz]'); await calm(p);
     await p.evaluate(() => { document.querySelector('#flat').scrollTop = 200; });
     const s0 = await p.evaluate(() => document.querySelector('#flat').scrollTop);
     await p.evaluate(() => document.querySelector('#sld g[data-id=dgr]').dispatchEvent(new MouseEvent('click', { bubbles: true })));
@@ -99,7 +101,7 @@ srv.listen(0, async () => {
     // いま見る所（故障点・操作した機器）が、図の枠の中に入る
     // 図が送り終わってから見る（固定の待ち時間だと、負荷が高い時に途中の位置を見て赤になる）
     const inside = async s => {
-      await p.evaluate(async () => { const f = document.querySelector('#flat'); let a = -1, n = 0; while (n < 4) { await new Promise(r => setTimeout(r, 80)); n = f.scrollTop == a ? n + 1 : 0; a = f.scrollTop; } });
+      await calm(p);
       return p.evaluate(s => { const a = document.querySelector(s).getBoundingClientRect(), b = document.querySelector('#flat').getBoundingClientRect(); return a.top >= b.top - 1 && a.bottom <= b.bottom + 1; }, s);
     };
     const miss = [];
@@ -107,6 +109,19 @@ srv.listen(0, async () => {
     await inside('#sld g[data-id=pas]');
     await p.evaluate(() => document.querySelector('#sld g[data-id=mccb]').scrollIntoView({ block: 'center' }));
     await click(p, '[data-v=lv]'); if (!await inside('#sld g[data-id=mccb]')) miss.push('見えている盤を押すと前の機器へ飛ぶ');
+    // 「全体」を押したら図の上端へ戻る（前に操作した機器の所へ飛ばない）
+    await click(p, '[data-op=mccb]'); await inside('#sld g[data-id=mccb]'); await click(p, '[data-v=all]'); await inside('#flat');
+    if (await p.evaluate(() => document.querySelector('#flat').scrollTop)) miss.push('全体を押すと前の機器へ飛ぶ');
+    for (const gap of [0, 60, 130]) {
+      await p.evaluate(async gap => { const k = v => document.querySelector(`[data-v=${v}]`).click(); k('lv'); await new Promise(r => setTimeout(r, gap)); k('all'); }, gap); await calm(p);
+      if (await p.evaluate(() => document.querySelector('#flat').scrollTop)) miss.push(`動いている途中に全体 ${gap}ms`);
+    }
+    // 図が動いている途中で次の釦を押しても、最後に押した盤が枠に入る（1回押すごとに送りの命令を2回出すと、2回目が効かなかった）
+    for (const [a, b, id] of [['pole', 'pole', 'pas'], ['pole', 'lv', 'mccb'], ['lv', 'pole', 'pas'], ['t1', 'pole', 'pas']]) for (const gap of [0, 60, 130, 220]) {
+      await click(p, '[data-op=mccb]'); await inside('#sld g[data-id=mccb]');
+      await p.evaluate(async ([a, b, gap]) => { const k = v => document.querySelector(`[data-v=${v}]`).click(); k(a); await new Promise(r => setTimeout(r, gap)); k(b); }, [a, b, gap]);
+      if (!await inside(`#sld g[data-id=${id}]`)) miss.push(`続けて押す ${a}→${b} ${gap}ms`);
+    }
     for (const [v, id] of [['lv', 'mccb'], ['pole', 'pas'], ['t1', 't1']]) { await click(p, `[data-v=${v}]`); const hit = await p.evaluate(id => { const z = document.querySelector('#zone').getBoundingClientRect(), g = document.querySelector(`#sld g[data-id=${id}] .hl`).getBoundingClientRect(); return z.width > 0 && z.top <= g.top + 1 && z.bottom >= g.bottom - 1; }, id); if (!hit || !await inside(`#sld g[data-id=${id}]`)) miss.push(`盤 ${v}`); }
     // 故障点の置き場所は、問題文の区間から決めた範囲と照らす（app.js の座標は使わない）
     const SPOT = [(x, y, b) => x == 190 && y > b.mccb.y + b.mccb.height, (x, y, b) => x == 62 && y > 404 && y < 420, (x, y) => y == 356 && x > 36 && x < 336, (x, y, b) => x == 90 && y > 72 && y < b.vct.y, (x, y, b) => x < b.pas.x && y < 30, (x, y, b) => x > b.vct.x && x < b.vct.x + b.vct.width && y > b.vct.y && y < b.vct.y + b.vct.height];
