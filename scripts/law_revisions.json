@@ -51,6 +51,7 @@
     "docs/01-koatsu/juhenden.md",
     "docs/03-keiso/koji-kanryo.md",
     "docs/03-koji-kenshu/asbuilt-review.md",
+    "docs/03-koji-kenshu/change-review.md",
     "docs/03-koji-kenshu/commissioning-review.md",
     "docs/03-koji-kenshu/procedure-review.md",
     "docs/03-koji-kenshu/schedule-review.md",
@@ -433,6 +434,7 @@
    "amendment_enforcement_date": "2026-12-18",
    "pages": [
     "docs/03-koji-kenshu/asbuilt-review.md",
+    "docs/03-koji-kenshu/change-review.md",
     "docs/03-koji-kenshu/material-receiving.md",
     "docs/03-koji-kenshu/schedule-review.md",
     "docs/03-koji-kenshu/sekou-kanri.md",
@@ -442,6 +444,7 @@
    "anchors": [
     "Mp-Ch_2-Se_1-At_3",
     "Mp-Ch_3-Se_1-At_19",
+    "Mp-Ch_3-Se_1-At_19_2",
     "Mp-Ch_3-Se_1-At_19_3",
     "Mp-Ch_3-Se_1-At_19_5",
     "Mp-Ch_3-Se_1-At_19_6",
