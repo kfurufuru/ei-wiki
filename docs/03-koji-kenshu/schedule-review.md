@@ -347,6 +347,7 @@ last_verified: 2026-12-29
 
 - [施工管理（発注者側）](sekou-kanri.md) — 立会いポイント・定例会・変更管理
 - [施工要領書・試験要領書の見かた](procedure-review.md) — 工程表と同じ時期に受け取る書類
+- [停電計画の見かた](outage-plan-review.md) — 停電の範囲・残る電源・復電の条件
 - [停電作業](../05-hozen/outage-work.md) — 停電から復電までの手順
 - [設備投資フロー](../04-sekkei/investment-flow.md) — 課題の把握から引継ぎまでの流れと、稟議に付ける大日程
 - [工事完了後の受入実務](../03-keiso/koji-kanryo.md) — 試運転と検収
