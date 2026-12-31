@@ -207,6 +207,7 @@
    "amendment_enforcement_date": "2026-10-01",
    "pages": [
     "docs/03-keiso/level.md",
+    "docs/03-koji-kenshu/schedule-review.md",
     "docs/03-koji-kenshu/sekou-kanri.md",
     "docs/03-koji-kenshu/site-patrol.md",
     "docs/04-sekkei/spec-writing.md",
@@ -234,7 +235,8 @@
     "Mp-Ch_5-Se_2-At_57",
     "Mp-Ch_5-Se_2-At_57_2",
     "Mp-Ch_5-Se_2-At_57_3",
-    "Mp-Ch_6-At_59"
+    "Mp-Ch_6-At_59",
+    "Mp-Ch_6-At_61"
    ]
   },
   "347CO0000000318": {
@@ -243,12 +245,14 @@
    "amendment_enforcement_date": "2026-10-01",
    "pages": [
     "docs/03-keiso/level.md",
+    "docs/03-koji-kenshu/schedule-review.md",
     "docs/03-koji-kenshu/site-patrol.md",
     "docs/04-sekkei/spec-writing.md",
     "docs/10-safety/special-education.md"
    ],
    "anchors": [
     "Mp-At_14_2",
+    "Mp-At_20",
     "Mp-At_4",
     "Mp-At_6"
    ]
@@ -557,11 +561,14 @@
    "revision_id": "347M50002000034_20260401_508M60000100003",
    "amendment_enforcement_date": "2026-04-01",
    "pages": [
+    "docs/03-koji-kenshu/schedule-review.md",
     "docs/03-koji-kenshu/site-patrol.md"
    ],
    "anchors": [
     "Mp-Ch_2-Se_2-At_29",
-    "Mp-Ch_3-Se_2-At_74_2"
+    "Mp-Ch_3-Se_2-At_74_2",
+    "Mp-Ch_8-Se_2-At_221",
+    "Mp-Ch_8-Se_2-At_222"
    ]
   },
   "347M50002000042": {
