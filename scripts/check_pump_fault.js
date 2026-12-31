@@ -2,6 +2,7 @@
 /* 「ポンプ故障対応シミュレータ」（docs/06-trouble/pump-fault-lab.html）の故障27件を調べる。
  *
  * 画面と同じクリック処理を、画面に出ているボタンから押す。立体は動かさない。
+ *   置き場所: 教材が使う欄と「測る」「リセット」のボタンが HTML に1つずつあり、hidden でない
  *   証拠   : 27件とも、全部の記録で原因が1つに絞れる。決め手の測定がその方式にある
  *   案内   : 「次にすること」のボタンだけを押し、危険0回・誤答0回で復旧まで着く
  *   危険   : 停電前に触る、保護具なしで測る、などの近道（TRAP）が、必ず「危険」になる
@@ -9,7 +10,7 @@
  *   無作為 : 種を固定した乱数で約27,000回押し、停電・検電・保護具の順番を飛ばした記録が無い
  * 正しい順番は、教材の判定を写さず、押す前の状態からここで計算し直して比べる。
  * 文の意味は機械で読めない。安全を左右する文は KEEP に、復旧の並びは ORDER に置き、変わったら止める。
- * 見ていない物: 立体の絵、KEEP に無い文の正しさ、測定値が現実に近いか。
+ * 見ていない物: 立体の絵、CSS で隠れたボタン、KEEP に無い文の正しさ、測定値が現実に近いか。
  * KEEP の文を直すときは、直した文が正しいかを人が確かめてから、KEEP も同じ PR で直す。
  *
  *   node scripts/check_pump_fault.js --self-test   # 教材をわざと壊し、検出できるか確かめる
@@ -26,6 +27,7 @@ const KEEP = [
   '機器の接地線は「戻す」、作業のために付けた接地（短絡接地器具・接地棒）は「外す」。', '残したまま電気を入れると、短絡する。', '作業用に付けた接地は、付けた本人が全部外しました。',
   'もう一度停電・施錠・検電をしてから、軸継手とカバーを付ける。', '正常に近い値が出ることもある',
   // 直し方・考え方の結論
+  '触る所を検電する', '電源は、人と設備の確認が全部終わってから入れる。',
   'たたいて直さない。', '測らずに設定を上げると、過負荷のモーターを焼く。', "'減速時間を元の値に戻す。", '電源を切って施錠し、モーターへ行く線の2本を入れ替える。',
   "['dis','10分以上待ち、直流電圧が下がったことを確かめる','I']", 'インバータの待ち時間（10分以上待って電圧を確かめる）',
   '停止ボタンが切るのは、接触器のコイルだけである。', '飛ばしてはいけない。', 'リセットは修理ではない。', '電気が来ている接触器は、押し込んではいけない。',
@@ -63,6 +65,7 @@ function load(src) {
     const b = { dataset: k === 'id' ? {} : { [k]: v }, id: k === 'id' ? v : '', isConnected: true, closest: q => q === 'button,[data-z]' ? b : null };
     on.click({ target: b });
   };
+  X.ids = () => Object.keys(el); X.IN = IN;
   X.text = () => el.sy.textContent; X.html = () => IN.map(i => el[i].innerHTML).join('') + el.log.innerHTML + el.fin.innerHTML + el.story.innerHTML;
   return X;
 }
@@ -72,7 +75,11 @@ class Found extends Error {}
 function scan(src, first) {
   const errs = new Map(), n = { 案内の最長: 0, 無作為: 0, 近道: 0 }, E = (why, at) => { if (!errs.has(why)) errs.set(why, at); if (first) throw new Found(why) };
   const X = load(src), all = ['M', 'I'].flatMap(m => X.causesOf(m).map(c => [m, c]));
-  const shownText = src.replace(/<!--[\s\S]*?-->/g, '').replace(/\/\*[\s\S]*?\*\//g, '');
+  const shownText = src.replace(/<!--[\s\S]*?-->/g, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"])\/\/.*$/gm, '$1');
+  const html = shownText.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, ''), tag = id => html.match(new RegExp(`<[^>]*\\sid="${id}"[^>]*>`, 'g')) || [];
+  for (const id of X.ids()) if (tag(id).length !== 1) E('教材が使う欄が、HTML に1つでない', `${id} ${tag(id).length} 個`);
+  for (const id of ['p0', 'play', 'go', 're', ...X.IN]) if (tag(id).length !== 1 || /\shidden\b|display:\s*none/.test(tag(id)[0])) E('操作の欄かボタンが、無いか隠れている', id);
+  if (!/^<button\b.*\sdata-go="1"/.test(tag('go')[0]) || !/^<button\b/.test(tag('re')[0])) E('「測る」か「リセット」がボタンでない', 'go・re');
   if (X.REST.map(r => r[0]).join('\n') !== ORDER.join('\n')) E('復旧の並びが正解と違う', X.REST.map(r => r[0].slice(0, 8)).join(' → '));
   for (const k of KEEP) if (!shownText.includes(k)) E('KEEP の文が無いか、変わっている', k);
   if (all.length !== 27) E('故障の数が27件でない', String(all.length));
@@ -183,12 +190,12 @@ function scan(src, first) {
   if (!X.S.trialed) E('確認運転まで進めない', 'Idecel');
   watch('1回だけ', 'k', 'trial'); if (X.S.tq) E('責任者へ報告しないで、2回目の確認運転ができた', 'Idecel');
   /* 異常があるまま確認運転へ進めない */
-  for (const [m, c] of [['I', 'insM'], ['M', 'insC'], ['I', 'jam'], ['I', 'wopen'], ['I', 'decel'], ['M', 'phase']]) {
+  for (const [m, c] of [['I', 'insM'], ['I', 'insC'], ['I', 'jam'], ['I', 'wopen'], ['I', 'decel'], ['M', 'phase'], ['M', 'src'], ['M', 'over']]) {
     X.start(m, c); const zz = ps => ps.flatMap(([a, b]) => [['z', a], ['z', b]]), C = [['R1', 'M2'], ['S1', 'M4'], ['T1', 'M6']];
-    const seen = c === 'decel' ? [['k', 'param']] : c === 'phase' ? [['s', 'ppe'], ['g', 'AC'], ...zz([['R1', 'S1'], ['S1', 'T1'], ['R1', 'T1']])] : [];
-    const con = c === 'phase' ? [...zz(C), ['h', 'push'], ...zz(C), ['h', 'push']] : [];
+    const seen = c === 'decel' ? [['k', 'param']] : m === 'M' ? [...(c === 'over' ? [['k', 'valve']] : []), ['s', 'ppe'], ['g', 'AC'], ...zz([['R1', 'S1'], ['S1', 'T1'], ['R1', 'T1']])] : [];
+    const con = m === 'M' ? [...zz(C), ['h', 'push'], ...zz(C), ['h', 'push']] : [];
     [...seen, ...cut(m), ['s', 'dep'], ['k', 'shaft'], ['k', 'ir'], ['g', 'OHM'], ['z', 'U'], ['z', 'V'], ['z', 'V'], ['z', 'W'], ['z', 'U'], ['z', 'W'], ...con, ['k', 'trial']].forEach(p => watch('異常のまま確認運転 ' + m + c, ...p));
-    if (![...(c === 'phase' ? ['v1', 'cont'] : []), 'shaft', 'ir', 'wind'].every(q => X.S.seen.includes(q))) E('確認運転の前提がそろわず、調べられない', m + c);
+    if (![...(m === 'M' ? ['v1', 'cont'] : []), 'shaft', 'ir', 'wind'].every(q => X.S.seen.includes(q))) E('確認運転の前提がそろわず、調べられない', m + c);
     if (X.S.tq) { E('異常があるのに、確認運転へ進めた', m + c); watch('異常のまま確認運転 ' + m + c, 'l', 'each') }
   }
 
@@ -209,7 +216,7 @@ function scan(src, first) {
   return { errs, n };
 }
 
-/* わざと壊す: [何を, 元の文, 壊した文] */
+/* わざと壊す: [何を, 元の文, 壊した文, （2か所目の元の文, 壊した文）] */
 const BREAK = [
   ['停電の判定を外す', 'const elec=()=>S.st.brk&&', 'const elec=()=>true||S.st.brk&&'],
   ['検電の判定を外す', "(S.m==='M'||S.st.dis)&&S.st.chk;", "(S.m==='M'||S.st.dis);"],
@@ -239,6 +246,16 @@ const BREAK = [
   ['復旧の並びを入れ替える', "const REST=[", "const REST=[['遮断器が「切」にあることを見てから入れ、保護をリセットする',''],"],
   ['地絡のまま確認運転', "if(c==='insM'||c==='insC')return no('地絡の保護", "if(false)return no('地絡の保護"],
   ['軸の異常のまま確認運転', "if(observe(S.m,c,'shaft')[0]!=='ok'||", 'if(false&&'],
+  ['ケーブルの地絡だけ確認運転を許す', "if(c==='insM'||c==='insC')return no('地絡の保護", "if(c==='insM')return no('地絡の保護"],
+  ['電源の欠相が見つかった後の確認運転', "||rec('v1','lost')", ''],
+  ['弁の全開が見つかった後の確認運転', "||rec('valve','full')", ''],
+  ['検電を見るだけにする', '触る所を検電する', '触る所を見る'],
+  ['ヒューズの注意を行コメントへ移す', 'このポンプの遮断器を切っても、上流のヒューズには電気が来ている。', '', '\nconst REST=[', '\n// このポンプの遮断器を切っても、上流のヒューズには電気が来ている。\nconst REST=['],
+  ['安全の欄を消す', '<div class="sf" id="sf"></div>', ''],
+  ['図面の欄の名前を変える', '<svg id="sheet"', '<svg id="sheet2"'],
+  ['原因の欄を隠す', 'id="ca"></div>', 'id="ca" hidden></div>'],
+  ['測るボタンを消す', '<button class="main" data-go="1" id="go">同じ所をもう一度測る</button>', ''],
+  ['リセットのボタンを消す', '<button class="red" id="re">リセットして、もう一度運転する</button>', ''],
   ['接点の異常が見つかった後の確認運転', "if(rec('cont','bad')||", 'if('],
   ['減速時間の異常が見つかった後の確認運転', "||rec('param','short'))", ')'],
   ['待ち時間を短くする', "['dis','10分以上待ち", "['dis','1分以上待ち"],
@@ -262,9 +279,9 @@ if (process.argv.includes('--self-test')) {
   let bad = 0;
   const base = [...scan(src).errs.keys()]; // 壊していない教材で落ちるなら、下の「検出」は何も証明しない
   if (base.length) { console.log('[NG] 壊していない教材に誤りがある: ' + base.join(' / ')); process.exit(1) }
-  for (const [name, a, b] of BREAK) {
-    if (src.split(a).length !== 2) { console.log(`[NG] 壊す場所が1つに決まらない: ${name}`); bad++; continue }
-    let hit; try { hit = [...scan(src.replace(a, () => b), true).errs.keys()] } catch (e) { hit = [e instanceof Found ? e.message : '例外: ' + e.message] }
+  for (const [name, a, b, a2, b2] of BREAK) {
+    if (src.split(a).length !== 2 || a2 && src.split(a2).length !== 2) { console.log(`[NG] 壊す場所が1つに決まらない: ${name}`); bad++; continue }
+    let hit; try { hit = [...scan(a2 ? src.replace(a, () => b).replace(a2, () => b2) : src.replace(a, () => b), true).errs.keys()] } catch (e) { hit = [e instanceof Found ? e.message : '例外: ' + e.message] }
     if (!hit.length || hit[0].startsWith('例外')) { console.log(`[NG] 検出できない: ${name} ${hit}`); bad++ }
     else if (process.argv.includes('-v')) console.log(`${name} → ${hit.join(' / ')}`);
   }
