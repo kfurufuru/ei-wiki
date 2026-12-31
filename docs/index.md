@@ -24,8 +24,8 @@ audience:
 
 | 症状（タップで詳細記事へ） | 最初に確認 |
 |-----|-----------|
-| [遮断器がトリップした / OCRが動作した](01-koatsu/relay.md "保護継電器") | トリップ表示灯の色・OCR表示窓を目視 |
-| [地絡警報が出た](01-koatsu/relay.md "保護継電器（GR/DGR）") | GR/DGRの動作表示・構外地絡か構内かを判定 |
+| [遮断器がトリップした / OCRが動作した](06-trouble/power.md "電源トラブル") | トリップ表示灯の色・OCR表示窓を目視 |
+| [地絡警報が出た](06-trouble/power.md "電源トラブル") | GR/DGRの動作表示・構外地絡か構内かを判定 |
 | [モーターが起動しない](06-trouble/motor.md "モータートラブル") | 現場盤のサーマルリレーとMCの動作確認 |
 | [インバータがエラーコードを表示する](06-trouble/inverter.md "インバータトラブル") | エラーコードをマニュアルで確認・過電流か過電圧かを判定 |
 | [4-20mAが振り切れる（0mA / 20mA以上）](06-trouble/signal.md "計装信号トラブル") | 0mAなら断線疑い、20mA以上なら電源側を確認 |
@@ -66,7 +66,7 @@ audience:
 
     仕様書から図面・計算・規格確認。新規導入・改造検討の判断軸。
 
-    [:octicons-arrow-right-24: 設計フローへ](04-sekkei/investment-flow.md)
+    [:octicons-arrow-right-24: 設計・見積の一覧へ](04-sekkei/index.md)
 
 - :material-shield-alert: **安全・作業許可**
 

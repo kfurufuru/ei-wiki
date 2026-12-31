@@ -9,6 +9,8 @@ audience:
   - 電気担当
   - 計装担当
 last_verified: 2026-12-03
+search:
+  boost: 0.5
 ---
 
 # 設計標準書 17章 ケーブル・配線路（ひな形）

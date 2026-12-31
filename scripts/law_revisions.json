@@ -396,7 +396,9 @@
    ],
    "anchors": [
     "Mp-At_2",
-    "Mp-At_32"
+    "Mp-At_32",
+    "Mp-At_4",
+    "Mp-At_5"
    ]
   },
   "354M50000400074": {
@@ -407,6 +409,8 @@
     "docs/08-energy/energy-law.md"
    ],
    "anchors": [
+    "Mp-At_17",
+    "Mp-At_23",
     "Mp-At_35",
     "Mp-At_36",
     "Mp-At_4"
