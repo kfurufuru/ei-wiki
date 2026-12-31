@@ -425,4 +425,5 @@ ping と arp の「無応答」「出ない」の候補と、「途中から最�
 - [機能安全（SIS/SIL）](../03-keiso/sis-sil.md) — SIL・投票構成・プルーフテスト・バイパス管理
 - [PLC 基礎](../02-teiatsu/plc.md) — 構成・I/O 割付・ラダー命令・通信・バッテリー
 - [調節計・記録計](../03-keiso/controller.md) — RS-485/Modbus RTU 設定・終端抵抗
+- [コネクタ・端子の見分け方](../reference/connector-terminal.md) — RJ45・D-sub 9 ピンの口の見分け方
 - [制御セキュリティの現場チェック](../10-safety/ot-security.md) — 切り分けで見る制御セキュリティの観点

@@ -282,6 +282,7 @@ nav:
       - 工程表の見かた: 03-koji-kenshu/schedule-review.md
       - 施工要領書・試験要領書の見かた: 03-koji-kenshu/procedure-review.md
       - 停電計画の見かた: 03-koji-kenshu/outage-plan-review.md
+      - 工事中の変更・追加の決めかた: 03-koji-kenshu/change-review.md
       - 届いた機器・材料の見かた: 03-koji-kenshu/material-receiving.md
       - 工事中の現場の見回りかた: 03-koji-kenshu/site-patrol.md
       - 工事写真の見かた: 03-koji-kenshu/photo-review.md
@@ -345,4 +346,5 @@ nav:
     - 計算ツール集: reference/calculators.md
     - ケーブル許容電流表: reference/ampacity.md
     - 電気の規模感（桁のはしご）: reference/scale-ladder.md
+    - コネクタ・端子の見分け方: reference/connector-terminal.md
     - 記事鮮度監査: reference/audit-status.md
