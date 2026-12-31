@@ -423,3 +423,27 @@
     display: revert !important;
   }
 }
+
+/* ============================================================
+   Pass 6 — スマホの表に「右に続きがある」ことを示す影（2026-12-31）
+   表が枠より広いときだけ、右端に影が出る。右端まで動かすと、地の色が影を隠す。
+   表に背景色があると影が表の下に隠れるので、狭い画面では表の背景を透明にする。
+   ============================================================ */
+@media screen and (max-width: 700px) {
+  .md-typeset__scrollwrap {
+    background:
+      linear-gradient(to left, var(--md-default-bg-color) 30%, transparent) right/40px 100% no-repeat local,
+      linear-gradient(to left, var(--md-default-fg-color--lighter), transparent) right/16px 100% no-repeat scroll;
+  }
+  .md-typeset table:not([class]) {
+    background-color: transparent;
+  }
+  /* 文字の多い図は縮めず、枠の中だけを横に動かす。
+     紙では横に動かせないので、印刷には効かせない（screen の中に置く）。 */
+  .md-typeset .ei-scrollfig {
+    overflow-x: auto;
+  }
+  .md-typeset .ei-scrollfig > svg {
+    min-width: 680px;
+  }
+}

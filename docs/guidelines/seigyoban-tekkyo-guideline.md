@@ -314,8 +314,16 @@ flowchart TD
      図で、色を CSS 変数に置換すると凡例と札の対応が壊れる。塗り面は自前の配色を保持し、
      ページ背景の上に直接置く文字（表題・警告2箇所・ケーブル名）だけを 2026-07-28 に
      テーマ変数へ移行済み（それ以前はダークモードで表題が不可視だった）。
-     図は <figure> ではなく <div> 配下のため width/height 省略でも潰れない。 -->
-<div>
+     図は <figure> ではなく <div> 配下のため width/height 省略でも潰れない。
+     狭い画面では縮めずに最小幅を保ち、枠の中だけを横に動かす（2026-12-31）。
+     最小幅は ui-polish.css の .ei-scrollfig で画面だけに効かせる。ここに min-width を書くと、
+     紙に印刷したときに図の右側（凡例と「切断禁止」）が切れる。 -->
+
+スマホでは、図を横に動かして見ます。**図の右側に、凡例と「切断禁止」の注意があります。**
+
+**死線札だけでは切りません。**死線札と撤去札の2枚がそろい、切断の直前に検電し直してから切ります（4-1節と6-2節）。
+
+<div class="ei-scrollfig">
 <svg viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="制御盤撤去の札付けイメージ図">
   <text x="20" y="26" font-size="15" font-weight="bold" style="fill: var(--md-default-fg-color)" font-family="sans-serif">札付けイメージ — 盤に出入りする全ケーブルを見える化する</text>
 
@@ -354,7 +362,7 @@ flowchart TD
 
   <!-- 不明ケーブル -->
   <line x1="500" y1="250" x2="640" y2="280" stroke="#37474f" stroke-width="2.5"/>
-  <rect x="545" y="240" width="52" height="18" fill="#f9a825" rx="2"/>
+  <rect x="545" y="240" width="52" height="18" fill="#ffee58" stroke="#8d6e00" stroke-width="1.2" rx="2"/>
   <text x="571" y="253" font-size="10" fill="#263238" text-anchor="middle" font-family="sans-serif">不明札</text>
   <text x="660" y="295" font-size="12" font-weight="bold" style="fill: var(--ei-fig-warn)" font-family="sans-serif">行先不明？ → 切断禁止</text>
 
@@ -373,10 +381,10 @@ flowchart TD
   <text x="552" y="350" font-size="12" font-weight="bold" fill="#263238" font-family="sans-serif">凡例（札の色）</text>
   <rect x="552" y="360" width="30" height="14" fill="#c62828" rx="2"/>
   <text x="590" y="371" font-size="11" fill="#37474f" font-family="sans-serif">活線＝触るな・切断禁止</text>
-  <rect x="552" y="382" width="30" height="14" fill="#f9a825" rx="2"/>
+  <rect x="552" y="382" width="30" height="14" fill="#ffee58" stroke="#8d6e00" stroke-width="1.2" rx="2"/>
   <text x="590" y="393" font-size="11" fill="#37474f" font-family="sans-serif">不明＝調査中・切断禁止</text>
   <rect x="552" y="404" width="30" height="14" fill="#ffffff" stroke="#607d8b" stroke-width="1.5" rx="2"/>
-  <text x="590" y="415" font-size="11" fill="#37474f" font-family="sans-serif">死線確認済＝切断可</text>
+  <text x="590" y="415" font-size="11" fill="#37474f" font-family="sans-serif">死線確認済＝撤去札と再検電で切断可</text>
   <rect x="552" y="426" width="30" height="14" fill="#2e7d32" rx="2"/>
   <text x="590" y="437" font-size="11" fill="#37474f" font-family="sans-serif">残置＝切らずに養生（要検電）</text>
 </svg>

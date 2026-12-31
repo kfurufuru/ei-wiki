@@ -52,7 +52,7 @@ last_verified: 2026-09-18
 !!! warning "地絡は OCR では検出しない"
     OCR（過電流継電器）が検出するのは短絡・過負荷で、地絡を検出するのは GR / DGR です。
     動作表示を読み違えると切り分けの方向を丸ごと間違えます。
-    整定・試験の詳細は[保護継電器](../01-koatsu/relay.md)を参照してください。
+    整定の詳細は[保護継電器](../01-koatsu/relay.md)、試験の手順は[保護リレー試験手順](../guidelines/protective-relay-test.md)を参照してください。
 
 ---
 
@@ -181,7 +181,7 @@ last_verified: 2026-09-18
 
 ### 本ページが正典の範囲
 
-- 本ページは停電・瞬停・トリップの**初動切り分けと復電の運用手順**の正典です。保護継電器の種類・整定・試験は[保護継電器](../01-koatsu/relay.md)、絶縁抵抗の印加電圧・判定値は[絶縁抵抗管理](../05-hozen/insulation-management.md)、UPS 機器そのものは[UPS・無停電電源](../02-teiatsu/ups.md)が正典で、本ページでは数値を再記述しません。
+- 本ページは停電・瞬停・トリップの**初動切り分けと復電の運用手順**の正典です。保護継電器の種類・整定は[保護継電器](../01-koatsu/relay.md)、その試験の手順は[保護リレー試験手順](../guidelines/protective-relay-test.md)、絶縁抵抗の印加電圧・判定値は[絶縁抵抗管理](../05-hozen/insulation-management.md)、UPS 機器そのものは[UPS・無停電電源](../02-teiatsu/ups.md)が正典で、本ページでは数値を再記述しません。
 
 ### 一次照合済みの条項（正典側で照合済みの値の再掲）
 
@@ -208,7 +208,7 @@ last_verified: 2026-09-18
 
 ### 正典参照
 
-- 保護継電器（OCR/GR/DGR・整定・試験） → [保護継電器](../01-koatsu/relay.md)／絶縁抵抗の判定境界・印加電圧 → [絶縁抵抗管理](../05-hozen/insulation-management.md)／UPS の劣化・試験 → [UPS・無停電電源](../02-teiatsu/ups.md)／受変電の構成 → [受変電設備概論](../01-koatsu/juhenden.md)
+- 保護継電器（OCR/GR/DGR・整定） → [保護継電器](../01-koatsu/relay.md)／保護継電器の試験 → [保護リレー試験手順](../guidelines/protective-relay-test.md)／絶縁抵抗の判定境界・印加電圧 → [絶縁抵抗管理](../05-hozen/insulation-management.md)／UPS の劣化・試験 → [UPS・無停電電源](../02-teiatsu/ups.md)／受変電の構成 → [受変電設備概論](../01-koatsu/juhenden.md)
 
 照合日: 2026-08-06（省令第58条値の正典一致確認・UVR とメガーの危険側欠落2件の是正まで。新規の法令照合なし）。
 
