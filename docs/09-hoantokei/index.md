@@ -35,7 +35,7 @@ audience:
 
 ## 関連セクション
 
-- [08-energy/](../08-energy/index.md) — 省エネ法対応（エネルギー管理士との役割分担）
+- [08-energy/](../08-energy/index.md) — 省エネ法対応（エネルギー管理者との役割分担）
 - [10-safety/](../10-safety/index.md) — 電気安全・停電作業手順
 
 ---
