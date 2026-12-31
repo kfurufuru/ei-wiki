@@ -173,6 +173,7 @@ flowchart TD
 
 ## 関連ページ
 
+- [停電計画の見かた](../03-koji-kenshu/outage-plan-review.md) — 請負者の計画書で、残る電源と復電の条件を読む
 - [工程表の見かた](../03-koji-kenshu/schedule-review.md) — 停電の時間割に、引き返す時刻を入れる
 - [他部門調整ノウハウ](coordination.md) — 停電承認取得・製造課への影響説明・事前連絡のタイムライン
 - [定期点検](periodic-inspection.md) — 停電作業中に実施する年次点検項目と記録方法
