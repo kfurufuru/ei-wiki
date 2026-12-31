@@ -99,7 +99,8 @@ last_verified: 2026-09-18
 
 #### 裸圧着端子使用の場合
 
-1. 電線サイズに合ったYまたはO端子を選定する
+1. 接続する機器の説明書で「適合圧着端子」の欄を見て、電線サイズに合ったO端子（丸形）またはY端子（先開形）を選定する
+    - Y端子や、絶縁スリーブ付きの端子を使えない機器があります。形の違いと例は [コネクタ・端子の見分け方](../reference/connector-terminal.md#terminals)
 2. 被覆ストリップ後、端子に挿入して圧着する
 3. 圧着マーク（刻印）が均等に入っていることを確認
 
@@ -309,6 +310,7 @@ last_verified: 2026-09-18
 
 ## 関連ページ
 
+- [コネクタ・端子の見分け方](../reference/connector-terminal.md)
 - [盤設計](../04-sekkei/panel-design.md)
 - [図面の番号の見かた](../04-sekkei/drawing-number-check.md)
 - [制御回路](../02-teiatsu/control-circuit.md)

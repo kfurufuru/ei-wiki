@@ -25,6 +25,7 @@
     "docs/guidelines/grounding-inspection.md",
     "docs/guidelines/panel-wiring.md",
     "docs/guidelines/seigyoban-tekkyo-guideline.md",
+    "docs/reference/connector-terminal.md",
     "docs/reference/glossary.md"
    ],
    "anchors": [
@@ -32,6 +33,7 @@
     "Mp-Ch_1-Se_1-At_2",
     "Mp-Ch_1-Se_3-Ss_1-At_10",
     "Mp-Ch_1-Se_3-Ss_1-At_11",
+    "Mp-Ch_1-Se_3-Ss_1-At_7",
     "Mp-Ch_1-Se_3-Ss_2-At_14",
     "Mp-Ch_1-Se_3-Ss_2-At_15",
     "Mp-Ch_2-Se_1-At_21",
