@@ -2,7 +2,8 @@
 /* 「ポンプ故障対応シミュレータ」（docs/06-trouble/pump-fault-lab.html）の故障27件を調べる。
  *
  * 画面と同じクリック処理を、画面に出ているボタンから押す。立体は動かさない。
- *   置き場所: 教材が使う欄と「測る」「リセット」のボタンが HTML に1つずつあり、hidden でない
+ *   置き場所: 教材が使う欄が HTML に1つずつある。操作・文・記録の欄と「測る」「リセット」のボタン、
+ *            それを包む main・aside に、hidden・disabled・inert が付いていない
  *   証拠   : 27件とも、全部の記録で原因が1つに絞れる。決め手の測定がその方式にある
  *   案内   : 「次にすること」のボタンだけを押し、危険0回・誤答0回で復旧まで着く
  *   危険   : 停電前に触る、保護具なしで測る、などの近道（TRAP）が、必ず「危険」になる
@@ -78,7 +79,9 @@ function scan(src, first) {
   const shownText = src.replace(/<!--[\s\S]*?-->/g, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"])\/\/.*$/gm, '$1');
   const html = shownText.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, ''), tag = id => html.match(new RegExp(`<[^>]*\\sid="${id}"[^>]*>`, 'g')) || [];
   for (const id of X.ids()) if (tag(id).length !== 1) E('教材が使う欄が、HTML に1つでない', `${id} ${tag(id).length} 個`);
-  for (const id of ['p0', 'play', 'go', 're', ...X.IN]) if (tag(id).length !== 1 || /\shidden\b|display:\s*none/.test(tag(id)[0])) E('操作の欄かボタンが、無いか隠れている', id);
+  const off = t => !t || /\s(hidden|disabled|inert)\b|display:\s*none/i.test(t);
+  for (const id of ['p0', 'play', 'say', 'sy', 'log', 'go', 're', ...X.IN]) if (off(tag(id)[0])) E('操作の欄かボタンが、無いか隠れている', id);
+  for (const t of ['main', 'aside']) if (off((html.match(new RegExp(`<${t}\\b[^>]*>`)) || [])[0])) E('操作の欄かボタンが、無いか隠れている', t);
   if (!/^<button\b.*\sdata-go="1"/.test(tag('go')[0]) || !/^<button\b/.test(tag('re')[0])) E('「測る」か「リセット」がボタンでない', 'go・re');
   if (X.REST.map(r => r[0]).join('\n') !== ORDER.join('\n')) E('復旧の並びが正解と違う', X.REST.map(r => r[0].slice(0, 8)).join(' → '));
   for (const k of KEEP) if (!shownText.includes(k)) E('KEEP の文が無いか、変わっている', k);
@@ -254,6 +257,9 @@ const BREAK = [
   ['安全の欄を消す', '<div class="sf" id="sf"></div>', ''],
   ['図面の欄の名前を変える', '<svg id="sheet"', '<svg id="sheet2"'],
   ['原因の欄を隠す', 'id="ca"></div>', 'id="ca" hidden></div>'],
+  ['記録の欄を隠す', '<ul id="log">', '<ul id="log" hidden>'],
+  ['操作の欄を包む所ごと隠す', '<aside>', '<aside HIDDEN>'],
+  ['測るボタンを押せなくする', 'data-go="1" id="go">', 'data-go="1" id="go" disabled>'],
   ['測るボタンを消す', '<button class="main" data-go="1" id="go">同じ所をもう一度測る</button>', ''],
   ['リセットのボタンを消す', '<button class="red" id="re">リセットして、もう一度運転する</button>', ''],
   ['接点の異常が見つかった後の確認運転', "if(rec('cont','bad')||", 'if('],
