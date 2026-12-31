@@ -21,7 +21,7 @@ last_verified: 2026-08-06
 | [キュービクルの中を歩く](cubicle-3d/index.html) | 操作できる 3D 教材。機器の見分け方・停電と復電の順番・事故のときにどれが開くか（解説と根拠は[受変電設備概論](juhenden.md)） |
 | [変圧器](transformer.md) | 変圧器の構造・仕様・点検項目 |
 | [遮断器・断路器](breaker.md) | VCB・DS の操作手順・点検 |
-| [保護継電器](relay.md) | 過電流（OCR）・地絡（GR/DGR）・不足電圧（UVR）継電器の整定・試験 |
+| [保護継電器](relay.md) | 過電流（OCR）・地絡（GR/DGR）・不足電圧（UVR）継電器の整定（試験の手順は[保護リレー試験手順](../guidelines/protective-relay-test.md)） |
 | [保護協調](coordination.md) | 保護協調図の読み方・整定の考え方 |
 | [高圧ケーブル](hv-cable.md) | CVケーブル仕様・敷設・接続 |
 | [高圧モーター](hv-motor.md) | 高圧誘導電動機の仕様・絶縁管理 |

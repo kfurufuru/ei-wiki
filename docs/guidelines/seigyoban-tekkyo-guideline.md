@@ -279,9 +279,9 @@ flowchart TD
 | 札 | 色（推奨） | 意味 | 取るべき行動 |
 |----|----------|------|-------------|
 | **活線札** | 赤 | 通電中 | 触れない・切断禁止。停電確認後に死線札へ付け替える |
-| **死線札** | 白または青 | 停電・無電圧を確認済み | 切断可（ただし切断直前に毎回再検電） |
+| **死線札** | 白または青 | 停電・無電圧を確認済み | **これだけでは切らない**。撤去札とそろい、6-1節の条件をすべて満たし、切断の直前に再検電してから切る |
 | **不明札** | 黄 | 行先・用途・活殺のいずれかが未確定 | **切断禁止**・調査継続 |
-| **撤去札** | 橙 | 本工事で撤去する対象 | 死線札とセットになって初めて切断可 |
+| **撤去札** | 橙 | 本工事で撤去する対象 | **これだけでも、死線札とそろっただけでも切らない**。切る条件は死線札の行と同じ |
 | **残置札** | 緑 | 撤去せず活かしたまま残す（**別の電源から充電されていることがある**） | 切断禁止・養生して保護。無電圧と決めつけず検電する |
 | **仮番号札** | 白（番号のみ） | 調査中の一時識別。線番が読めないケーブルに、まず通し番号を振る | 調査票のNoと一致させる。判定が付いたら正式な札に置き換える |
 | **操作禁止札** | 赤（事業場の規定様式） | 開放したブレーカー・開閉器 | 投入禁止。施錠（ロックアウト）と併用 |
@@ -310,12 +310,20 @@ flowchart TD
 
 ### 4-4. 図解: 札付けのイメージ
 
-<!-- lint-ok: SVG5 本図は札の色（赤=活線／橙=不明／白=死線／緑=残置）そのものが情報の
+<!-- lint-ok: SVG5 本図は札の色（赤=活線／黄=不明／白=死線／緑=残置）そのものが情報の
      図で、色を CSS 変数に置換すると凡例と札の対応が壊れる。塗り面は自前の配色を保持し、
      ページ背景の上に直接置く文字（表題・警告2箇所・ケーブル名）だけを 2026-07-28 に
      テーマ変数へ移行済み（それ以前はダークモードで表題が不可視だった）。
-     図は <figure> ではなく <div> 配下のため width/height 省略でも潰れない。 -->
-<div>
+     図は <figure> ではなく <div> 配下のため width/height 省略でも潰れない。
+     狭い画面では縮めずに最小幅を保ち、枠の中だけを横に動かす（2026-12-31）。
+     最小幅は ui-polish.css の .ei-scrollfig で画面だけに効かせる。ここに min-width を書くと、
+     紙に印刷したときに図の右側（凡例と「切断禁止」）が切れる。 -->
+
+スマホでは、図を横に動かして見ます。**図の右側に、凡例と「切断禁止」の注意があります。**
+
+**死線札だけでは切りません。**死線札と撤去札の2枚がそろい、6-1節の条件をすべて満たし、切断の直前に検電し直してから切ります（4-1節・6-1節・6-2節）。
+
+<div class="ei-scrollfig">
 <svg viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="制御盤撤去の札付けイメージ図">
   <text x="20" y="26" font-size="15" font-weight="bold" style="fill: var(--md-default-fg-color)" font-family="sans-serif">札付けイメージ — 盤に出入りする全ケーブルを見える化する</text>
 
@@ -354,7 +362,7 @@ flowchart TD
 
   <!-- 不明ケーブル -->
   <line x1="500" y1="250" x2="640" y2="280" stroke="#37474f" stroke-width="2.5"/>
-  <rect x="545" y="240" width="52" height="18" fill="#f9a825" rx="2"/>
+  <rect x="545" y="240" width="52" height="18" fill="#ffee58" stroke="#8d6e00" stroke-width="1.2" rx="2"/>
   <text x="571" y="253" font-size="10" fill="#263238" text-anchor="middle" font-family="sans-serif">不明札</text>
   <text x="660" y="295" font-size="12" font-weight="bold" style="fill: var(--ei-fig-warn)" font-family="sans-serif">行先不明？ → 切断禁止</text>
 
@@ -373,10 +381,10 @@ flowchart TD
   <text x="552" y="350" font-size="12" font-weight="bold" fill="#263238" font-family="sans-serif">凡例（札の色）</text>
   <rect x="552" y="360" width="30" height="14" fill="#c62828" rx="2"/>
   <text x="590" y="371" font-size="11" fill="#37474f" font-family="sans-serif">活線＝触るな・切断禁止</text>
-  <rect x="552" y="382" width="30" height="14" fill="#f9a825" rx="2"/>
+  <rect x="552" y="382" width="30" height="14" fill="#ffee58" stroke="#8d6e00" stroke-width="1.2" rx="2"/>
   <text x="590" y="393" font-size="11" fill="#37474f" font-family="sans-serif">不明＝調査中・切断禁止</text>
   <rect x="552" y="404" width="30" height="14" fill="#ffffff" stroke="#607d8b" stroke-width="1.5" rx="2"/>
-  <text x="590" y="415" font-size="11" fill="#37474f" font-family="sans-serif">死線確認済＝切断可</text>
+  <text x="590" y="415" font-size="11" fill="#37474f" font-family="sans-serif">死線確認済＝撤去札と再検電で切断可</text>
   <rect x="552" y="426" width="30" height="14" fill="#2e7d32" rx="2"/>
   <text x="590" y="437" font-size="11" fill="#37474f" font-family="sans-serif">残置＝切らずに養生（要検電）</text>
 </svg>
