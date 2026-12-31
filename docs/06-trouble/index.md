@@ -23,6 +23,9 @@ audience:
 
 <input type="search" class="ei-tablefilter" placeholder="症状キーワードで絞り込む（例: トリップ / ノイズ / 振動）" aria-label="症状で絞り込む" hidden>
 
+!!! tip "故障の探し方を練習する"
+    [ポンプ故障対応シミュレータ（操作できる教材）](pump-fault-lab.html) で、ポンプに隠れた故障を、聞き取り・図面・テスター・クランプメーターで突き止める練習ができます。
+
 ---
 
 ## 電源・受変電 {#power}

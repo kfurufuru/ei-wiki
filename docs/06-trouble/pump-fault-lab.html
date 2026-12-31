@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ポンプ故障対応シミュレータ</title>
+<meta name="description" content="ポンプの故障27件を、図面・聞き取り・テスター・クランプメーターで突き止め、安全に復旧する順番まで練習する操作教材"><meta name="robots" content="noindex, nofollow">
+<style>
+:root{color-scheme:dark;--bg:#0f1114;--pn:#181b20;--ink:#f3f4f5;--sub:#b4bac1;--line:#3b4149;--blue:#7cc4f5;--bf:#1268a8;--yel:#ffd21a;--red:#ff8b8b}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;overflow-x:clip}
+main{display:grid;grid-template-columns:minmax(0,1fr) 430px;height:100dvh}
+#top{display:flex;flex-direction:column;background:#0a0b0d}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:pan-y;cursor:grab}
+#stage canvas{display:block;position:absolute;inset:0}
+h1{position:absolute;left:22px;top:16px;margin:0;font-size:clamp(20px,2.6vw,34px);line-height:1.1;font-weight:800;pointer-events:none;text-shadow:0 2px 12px #000}
+#rst{position:absolute;right:14px;top:12px;background:#181b20cc}
+#tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#tags b{position:absolute;left:0;top:0;font-size:13px;line-height:1.3;padding:2px 7px;border-radius:4px;background:#0f1114d9;color:#fff;white-space:nowrap;will-change:transform}
+#tags i{position:absolute;left:0;top:0;height:2px;background:#fff;box-shadow:0 0 0 1px #0f1114;transform-origin:0 50%}#tags i::before{content:'';position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #0f1114}
+#tags b.y{background:var(--yel);color:#15181b}#tags b.r{background:#c01722}#tags b.g{background:#0d7d2c}
+#say{margin:0;padding:12px 22px;min-height:5.6em;font-size:17px;font-weight:700;line-height:1.55;background:var(--pn);border-top:3px solid var(--yel);display:flex;align-items:center}
+aside{overflow-y:auto;background:var(--pn);border-left:1px solid var(--line);padding:16px 20px 32px}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:18px}
+button{font-family:inherit;font-weight:700;font-size:16px;line-height:1.35;color:var(--blue);background:none;border:2px solid #3d7299;border-radius:6px;min-height:44px;padding:8px 13px;cursor:pointer;text-align:left}
+.back{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+nav button{font-size:14px;padding:6px 2px;text-align:center}
+button:hover:enabled{background:#15354b}button[aria-pressed=true],button[aria-current],button.main,button.ok{background:var(--bf);border-color:var(--bf);color:#fff}
+button:disabled{opacity:.5;cursor:default}button.ok:disabled{opacity:1}button.ng:disabled{opacity:1;color:var(--red);border-color:var(--red);text-decoration:line-through}
+button.red{background:#c01722;border-color:#c01722;color:#fff}button.red:hover:enabled{background:#93101a}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+h2{font-size:23px;line-height:1.35;margin:0 0 12px;font-weight:800;text-wrap:balance}p{margin:0 0 12px}
+.g{margin-bottom:14px}.g>b{display:block;margin-bottom:6px}.opts{display:flex;flex-wrap:wrap;gap:8px}
+.ask{border-top:2px solid var(--line);margin-top:18px;padding-top:14px}.ask strong{display:block;margin-bottom:10px;line-height:1.55}.why{margin-top:10px}.why:empty{display:none}
+.tx{border-top:2px solid var(--line);margin-top:18px;padding-top:14px}
+input[type=range]{width:100%;height:44px;accent-color:#3b9fe0;margin:0;display:block}
+.chain{list-style:none;padding:0;margin:0 0 8px}.chain li{display:grid;grid-template-columns:minmax(0,1fr) 5.6em;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:5px 0;line-height:1.4;font-weight:700}
+.chain small{display:block;font-weight:400;font-size:14px;color:var(--sub)}.chain button{width:100%;text-align:center;padding-inline:4px}
+.chain output{display:grid;place-items:center;min-height:44px;font-size:18px;font-weight:800;background:#0a0b0d;border-radius:6px}
+ul.l{padding-left:1.2em;margin:0 0 12px}ul.l li{margin-bottom:8px}
+.must{background:#c01722;margin:22px -20px 0;padding:18px 20px 8px}.must h3{margin:0 0 8px;font-size:18px}.must a{color:#fff}
+details{margin-top:18px;color:var(--sub);font-size:14px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--ink);font-weight:700;font-size:16px}a{color:var(--blue)}
+#msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;pointer-events:none}#msg[hidden]{display:none}
+@media(max-width:899px){html{scroll-padding:calc(min(56dvh,620px) + 10px) 0 10px}main{display:block;height:auto}#top{position:sticky;top:0;z-index:2;height:56dvh;max-height:620px}#say{font-size:15px;padding:8px 16px;min-height:6.4em}aside{border:0;overflow:visible;padding:14px 16px 32px}.must{margin-inline:-16px;padding-inline:16px}h1{left:12px;top:5px;font-size:16px}#rst{right:8px;top:6px;font-size:14px}}
+@media(max-width:899px) and (max-height:500px) and (min-width:600px){html{scroll-padding:0}main{display:grid;grid-template-columns:minmax(0,1fr) 340px;height:100dvh}#top{position:static;height:auto;max-height:none}aside{overflow-y:auto}#say{min-height:4.6em;font-size:14px}}
+.st{background:#0a0b0d;border-radius:6px;padding:9px 12px;margin:0 0 14px;line-height:1.55}.st b{overflow-wrap:anywhere}h2,h3{word-break:auto-phrase}
+#stage button{position:static}#vw{position:absolute;right:10px;top:10px;display:flex;gap:6px}#vw button{background:#181b20e0;font-size:14px;padding:6px 11px}#vw button[aria-pressed=true]{background:var(--bf)}
+#top h1{max-width:calc(100% - 270px)}
+section h3:not(.must h3){font-size:18px;margin:22px 0 8px;padding-top:14px;border-top:2px solid var(--line)}
+section h3 small{display:block;font-weight:400;font-size:14px;color:var(--sub);line-height:1.5}
+.ck{display:grid;gap:6px}.ck button{width:100%}.ck button.seen{border-color:var(--line);color:var(--ink)}.ck button.seen::after{content:'  記録済み';font-size:13px;font-weight:400;color:var(--sub)}
+.sf{display:grid;gap:6px}.sf button::before{content:'□';margin-right:.5em}.sf button.on::before{content:'✓'}.sf button.on{background:#0d5c25;border-color:#0d5c25;color:#fff}
+#log{padding:0;list-style:none;margin:0}#log li{border-bottom:1px solid var(--line);padding:7px 0;line-height:1.55}#log b{display:block;font-size:14px;color:var(--sub);font-weight:400}#log:empty::after{content:'まだ何も記録していません。';color:var(--sub)}
+.ca{display:grid;gap:6px}.ca button{width:100%}.ca button.x{opacity:.55;text-decoration:line-through}
+.warn{background:#c01722;color:#fff;padding:11px 14px;margin:0 0 8px;font-weight:700;line-height:1.55}
+.good{background:#0d5c25;color:#fff;padding:12px 14px;margin:0 0 12px;line-height:1.6}.good b{display:block;font-size:18px}
+.rd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin:0 0 14px}.rd div{background:#0a0b0d;padding:8px 12px}.rd b{font-size:25px;line-height:1.2;white-space:nowrap}.rd small{display:block;font-size:14px;color:var(--sub)}
+#hq{width:100%;display:block;background:#0a0b0d;margin-bottom:6px}#hq text{fill:#d5dade;font-size:13px;font-family:inherit}
+#jmp{position:sticky;top:-16px;z-index:1;background:var(--pn);margin:14px -20px 0;padding:10px 20px;border-bottom:1px solid var(--line)}#say{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px}#jt{font-size:14px;color:var(--yel);line-height:1.4}#jt:empty{display:none}#say.bad #jt{color:#fff}#sheet{width:100%;display:block;background:#f4f5f2;border-radius:4px;touch-action:manipulation}#sheet .w path,#sheet .w rect,#sheet .w circle{fill:none;stroke:#15181b;stroke-width:1.6}#sheet text{font-size:12px;fill:#15181b;font-family:inherit}#sheet .d{fill:#15181b!important}#sheet .s{font-size:12px;font-weight:800}#sheet .s0{font-size:9px}#sheet .b{font-size:14px;font-weight:800}#sheet g[data-z]{cursor:pointer;outline:0}#sheet .h{fill:transparent}#sheet g[data-z]:focus-visible .h{stroke:#1268a8;stroke-width:3}#sheet .t{fill:#fff;stroke:#1268a8;stroke-width:3}#sheet .r{fill:#d0121f;stroke:#d0121f}#sheet .k{fill:#15181b;stroke:#15181b}#prb{font-weight:700;margin:8px 0}#rng,#tgl{margin-bottom:8px}#rng button{font-size:15px}#jmp .opts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}#jmp button{font-size:14px;padding:6px 2px;text-align:center}#ha,#hs,#ckb,#hz,#clh,#hl,#hc{scroll-margin-top:75px}#say{outline:0}#say.bad{background:#7d1119}label b{display:flex;justify-content:space-between}
+@media(max-width:899px){#vw{right:6px;top:auto;bottom:6px}#top h1{max-width:none;left:12px;top:8px;font-size:17px}#jmp{top:min(48dvh,620px);margin-inline:-16px;padding-inline:16px}#ha,#hs,#ckb,#hz,#clh,#hl,#hc{scroll-margin-top:60px}#top{height:48dvh}.dr #top{height:31dvh;min-height:215px}html:has(.dr){scroll-padding-top:max(31dvh,215px)}.dr #vw,.dr #tags{display:none}.dr #jmp{top:max(31dvh,215px)}.dr #hz{padding-top:6px;margin-top:8px}html{scroll-padding:calc(min(48dvh,620px) + 10px) 0 10px}}
+@media(max-width:899px) and (max-height:500px) and (min-width:600px){#top{height:auto}#jmp{top:0}#vw{top:6px;bottom:auto}html{scroll-padding:0}}
+.back{display:inline-flex;align-items:center;min-height:44px;font-size:14px}.must a{color:#fff}
+</style></head><body><main><div id="top"><div id="stage"><div id="msg">立体のポンプを準備しています…</div><div id="tags" aria-hidden="true"></div><h1>ポンプ故障対応シミュレータ</h1><div id="vw"></div></div><p id="say" role="status" aria-live="polite" tabindex="-1"><span id="sy"></span><small id="jt"></small></p></div>
+<aside><a class="back" href="./">← 電気計装Wiki「症状逆引き」へ戻る</a><nav id="nav" aria-label="画面"></nav>
+<section id="p0">
+<h2>隠れた故障を突き止め、安全に復旧する</h2>
+<p class="st" id="story"></p>
+<div class="opts" id="newc"></div>
+<div id="play">
+<div id="jmp"><div class="opts"><button data-j="hs">安全</button><button data-j="ckb">見る</button><button data-j="hz">図面</button><button data-j="hl">記録</button><button data-j="hc">原因</button></div></div>
+<h3 id="ha">オペレータに聞く<small>最初に聞きます。思い違いもあるので、現物で確かめます。</small></h3><div class="ck" id="asks"></div>
+<h3 id="hs">止める・安全にする<small>順番があります。上から行います。電源に触る測定の前には、保護具が要ります。</small></h3><div class="sf" id="sf"></div>
+<div id="ckb"></div>
+<h3 id="hz">図面とテスター<small>レンジを選び、端子を2つ押すと測ります。赤、黒の順です。</small></h3>
+<div class="opts" id="rng"></div>
+<svg id="sheet" viewBox="0 0 360 304" aria-label="回路の図面"></svg>
+<p id="prb"></p><div class="opts" id="tgl"></div><button class="main" data-go="1" id="go">同じ所をもう一度測る</button>
+<h3 id="clh">クランプメーター<small id="clq"></small></h3><div class="ck" id="cl"></div>
+<h3 id="hl">記録<small>押した結果がここに残ります。</small></h3><ul id="log"></ul>
+<h3 id="hc">原因はどれですか<small id="cah"></small></h3><div class="ca" id="ca"></div>
+<p style="margin-top:10px"><button id="hint" aria-pressed="false">記録と合わない原因に線を引く</button></p>
+<h3>近道に見える操作</h3><button class="red" id="re">リセットして、もう一度運転する</button>
+</div>
+<div id="fin" hidden></div>
+<details><summary>故障を選んで見る（答えが見えます）</summary><div class="ck" id="pick"></div></details>
+</section>
+<section id="p1" hidden>
+<h2>弁と回転速度を動かし、普段の値を体で覚える</h2>
+<div class="opts" id="fm" style="margin-bottom:12px"></div>
+<div class="rd" id="rd"></div>
+<label id="ffl" for="ff"><b>周波数<span id="ffv"></span></b><input type="range" id="ff" min="0" max="50" value="50"></label>
+<label for="fv"><b>吐出弁の開度<span id="fvv"></span></b><input type="range" id="fv" min="0" max="100" value="60"></label>
+<div class="g" style="margin-top:8px"><b>不具合を起こす</b><div class="opts" id="fx"></div></div>
+<svg id="hq" viewBox="0 0 390 250" role="img" aria-label="ポンプの曲線と配管の曲線。交わる点が、いまの運転の点"></svg>
+<p>ポンプは、2本の線が交わる点で運転します。周波数を下げると、ポンプの線が下がります。</p>
+<h3>試すと分かること</h3><ul class="l">
+<li><b>弁を閉める。</b>流量は0になり、電流は小さくなる。圧力は上がる。</li>
+<li><b>弁を全開にする。</b>流量が増え、電流が定格を超える。圧力は下がる。</li>
+<li><b>インバータで周波数を 20 Hz にする。</b>軸は回っているのに、水が出ない。圧力が、水を持ち上げる高さに届かない。</li>
+<li><b>ストレーナーを詰まらせる。</b>吸込の圧力だけが大きく下がる。</li></ul>
+</section>
+<section id="p2" hidden>
+<h2>現場では、この順で動く</h2>
+<ol class="l" style="padding-left:1.4em"><li><b>オペレータに聞く。</b>何をしていたか、何を変えたか、もうリセットしたか。急ぐ危険があれば、止めるのが先。</li><li><b>止めて、人を近づけない。</b>煙・漏れ・遮断器の動作があれば、調べずに連絡する。</li><li><b>リセットの前に記録する。</b>表示、流量・圧力・電流、弁の位置。</li><li><b>症状を分ける。</b>回らない、水が出ない、保護で止まる、止まらない。</li><li><b>見るだけで分かることを、先に全部見る。</b>水が出ていないポンプは、音と回転の向きを見たら、長く回さずに止める。</li><li><b>触る前に、停電・施錠・検電。</b></li><li><b>原因を直してから、リセットする。</b></li><li><b>順番どおりに復旧し、3線の電流を記録する。</b></li></ol>
+<div class="must"><h3>この画面と現場の違い</h3><ul class="l"><li>この画面でできても、実物の盤やポンプを触ってよい印にはなりません。電圧がかかった所の測定は、低圧電気取扱の<a href="../10-safety/special-education/">特別教育</a>を受け、職場で認められた人が、絶縁用保護具を着けて行います。</li><li>停電の手順は、短く縮めてあります。制御の電源が別の所から来ている盤では、そちらも切って施錠します。正しい手順は<a href="../10-safety/lockout-tagout/">LOTO</a>と<a href="../05-hozen/outage-work/">停電作業</a>のページにあります。</li><li>絶縁抵抗を測る前後の放電と、電子部品の切り離しは、この画面では省いています。実物では省けません。<a href="../05-hozen/insulation-management/">絶縁管理</a>のページに従ってください。</li><li>待ち時間、測定の方法、判定の値は、実機の取扱説明書と社内の基準に従ってください。</li><li>実際の故障は、2つ以上重なることがあります。ここでは1つだけです。</li><li>煙、焦げた臭い、薬液の漏れがあるときは、調べずに離れて連絡してください。この訓練には出てきません。</li></ul></div>
+<details open><summary>前提と、確かめた範囲</summary><ul class="l"><li>設備は架空です。三相 200 V・3.7 kW・定格 14.6 A の渦巻ポンプで、普段は約 300 L/min です。流量・圧力・電流は、簡単な式で計算した例です。逆回転と空気の吸い込みの値は、傾向を見せるために置いた数値です。</li><li>接触器の故障、電流の大小、音の表れ方は、一般的な保全の知識で作りました。メーカーの資料とは照合していません（原本未照合）。</li><li>インバータの待ち時間（10分以上待って電圧を確かめる）は<a href="https://dl.mitsubishielectric.co.jp/dl/fa/document/catalog/inv/l06039/l06039m.pdf">三菱電機 F700 のカタログ</a>、締切運転の害、絶縁抵抗 1 MΩ以下で電源を切ること、軸継手を外して回転の向きを見ることは<a href="https://product-standard-pump.ebara.com/files/handbook/SZ/SZ_manual.pdf">荏原 SZ 型の取扱説明書</a>で確かめました。</li><li>図面は、一般的な直入れ回路とインバータ回路の例です。端子の番号や部品の並びは、職場の盤と違います。実際は、その盤の図面を使ってください。</li><li>インバータの「入力の信号」は、接点が閉じると入る方式（直流 24 V）の例です。</li><li>関連: <a href="motor/">モータートラブル</a>、<a href="inverter/">インバータトラブル</a>、<a href="../02-teiatsu/control-parts-lab.html">さわる制御部品</a></li></ul></details>
+</section>
+</aside></main>
+<script src="../01-koatsu/cubicle-3d/three-r128.min.js"></script>
+<script>/* ==== model ==== */
+/* ポンプの計算と、故障ごとの「見た・測った結果」。画面には触らない。
+   数値はすべて架空の例: 三相200 V・3.7 kW・定格14.6 A・50 Hz の渦巻ポンプ、普段 300 L/min */
+const RATED=14.6;
+/* f:周波数 v:吐出弁の開度% o:{str:吸込の詰まり, air:空気, rev:逆回転} */
+function pumpOp(f,v,o={}){
+  const n=f/50,Hs=6,R=v<2?Infinity:1.15e-5*Math.pow(v/100,-6.07);
+  let H0=34*n*n,a=6.667e-5;
+  if(o.rev){H0*=.5;a*=2}
+  if(o.str)a=2.2e-3;
+  if(o.air){H0*=.32;a=1e-3}
+  const Q=n<=0||R===Infinity||H0<=Hs?0:Math.sqrt((H0-Hs)/(a+R));
+  const H=n<=0?0:Math.max(0,H0-a*Q*Q),q=Q/300;
+  const P=n<=0?0:(.8*n*n*n+2.1*q*n*n)*(o.air?.8:1),T=n>0?P/n/3.7:0;
+  const I=n<=0?0:Math.sqrt(42.25+166.4*T*T);
+  const Ps=n<=0?.02:o.str?.02-7.4e-6*Q*Q:o.air?.005:.02-.005*q;
+  /* 止まっているときの吐出側は、逆止弁の下流の水柱で残る */
+  const Pd=n<=0?.06:Math.max(.06,Ps+H*.0098);
+  return{Q,H,I,Ps,Pd,H0,a,R,P};
+}
+const Vn=60,OK=pumpOp(50,Vn);
+const r1=x=>x.toFixed(1),r2=x=>x.toFixed(2),r0=x=>String(Math.round(x/10)*10);
+
+/* kind: run=回っているが水がおかしい trip=保護で止まった nostart=起動しない weld=止まらない */
+const CAUSES={
+ closed:{m:'MI',kind:'run',n:'吐出弁が閉まっている',must:['valve'],op:[50,0],
+  fix:'ポンプを止めた状態で、製造担当と確かめて、吐出弁を印の位置まで開ける。ポンプの中の液が熱くなっていれば、冷めるまで抜き口を開けない。',
+  why:'水が流れないと、電流は普段より小さくなる。小さい電流は「楽に回っている」印ではない。締切運転は液を熱くし、ポンプを壊す。'},
+ str:{m:'MI',kind:'run',n:'吸込側のストレーナーが詰まっている',must:['str'],op:[50,Vn,{str:1}],
+  fix:'ストレーナーを外して掃除する。詰まらせた物が何で、どこから来たかも調べる。',
+  why:'吸込の圧力だけが大きく下がるのが決め手。水が足りないポンプの中で泡が生まれてつぶれ、砂利のような音が出る。'},
+ air:{m:'MI',kind:'run',n:'吸込槽の液面が低く、空気を吸っている',must:['level'],op:[50,Vn,{air:1}],
+  fix:'液面を戻し、ポンプと吸込管の空気を抜く。液面が下がった理由（補給弁・液面計）も直す。',
+  why:'圧力の針が揺れ、電流も小さく揺れる。液面を見れば数秒で分かる。電気を測る前に見る場所である。'},
+ rev:{m:'MI',kind:'run',n:'逆回転している（配線の入れ替わり）',must:['rot'],op:[50,Vn,{rev:1}],
+  fix:'電源を切って施錠し、モーターへ行く線の2本を入れ替える。軸継手を外し、モーターだけを一瞬回して向きを確かめる。',
+  why:'渦巻ポンプは逆に回っても水が少し出る。「出たから正しい」とは言えない。配線を触った後は、最初に向きを見る。インバータでは、入力側を入れ替えても向きは変わらない。'},
+ over:{m:'MI',kind:'trip',n:'吐出弁の開けすぎで、流れすぎている',must:['valve','shaft'],op:[50,100],
+  fix:'吐出弁を印の位置まで絞る。印が無かったなら、正しい開度の印を付ける。',
+  why:'渦巻ポンプは、流れすぎると電流が増える。「弁を開ければ楽になる」は逆である。'},
+ jam:{m:'MI',kind:'trip',n:'異物のかみ込みで、軸が重い',must:['shaft'],
+  fix:'ポンプを分解して異物を取り、羽根車と軸受の傷を見る。異物が入った経路も塞ぐ。',
+  why:'軸が動かないのに電圧をかけると、大きな電流が流れ続ける。リセットを繰り返すと、モーターやインバータを壊す。'},
+ insM:{m:'MI',kind:'trip',n:'モーターの絶縁が悪くなっている',must:['ir2'],
+  fix:'モーターを交換するか、専門業者へ修理に出す。水がかかった跡や、端子箱の浸水も調べる。',
+  why:'線をつないだまま測ると、モーターとケーブルのどちらが悪いか分からない。端子箱で切り離して、別々に測る。'},
+ insC:{m:'MI',kind:'trip',n:'モーターへ行くケーブルの絶縁が悪くなっている',must:['ir2'],
+  fix:'ケーブルを引き直す。傷んだ場所（こすれ・熱・浸水）を探し、同じ道筋を通るほかのケーブルも見る。',
+  why:'「地絡だからモーターが悪い」と決めて交換しても、ケーブルが悪ければ直らない。切り離して測ると分かる。'},
+ wopen:{m:'MI',kind:'trip',n:'モーターの巻線が1相切れている',must:['wind'],
+  fix:'端子の緩みでないことを確かめてから、モーターを交換する。欠相で焼けた跡がないかも見る。',
+  why:'対地の絶縁抵抗が良くても、巻線の断線は見つからない。絶縁と巻線の抵抗は、別の検査である。'},
+ phase:{m:'M',kind:'trip',n:'電磁接触器の接点が1極、導通しない',must:['cont'],
+  fix:'接触器を交換する。なぜ接点が荒れたか（起動の回数、ばたつき）も調べる。',
+  why:'3本のうち1本が切れると、モーターはうなるだけで回れない。接触器は「入った」ように見えるので、音と電流で気づく。'},
+ src:{m:'M',kind:'trip',n:'電源側で1相が切れている（上流のヒューズ切れ）',must:['v1'],
+  fix:'上流のヒューズを3本とも調べ、切れた原因を取り除いてから、決められた定格のヒューズに替える。同じ電源のほかの機械も確かめる。',
+  why:'接触器の手前で電圧がそろっていなければ、盤の中をいくら調べても原因は見つからない。まず入口を測る。'},
+ coil:{m:'M',kind:'nostart',n:'電磁接触器のコイルが切れている',must:['coil'],
+  fix:'接触器（またはコイル）を交換する。コイルの電圧の種類が同じ物を使う。',
+  why:'コイルに電圧が来ているのに入らないなら、制御回路は役目を果たしている。悪いのは接触器である。'},
+ lock:{m:'M',kind:'nostart',n:'液面スイッチが引っかかり、インターロックが働いたまま',must:['chain'],
+  fix:'液面スイッチの浮きの引っかかりを取り除き、上げ下げして接点が動くことを確かめる。',
+  why:'液面は正常なのに、スイッチの接点が開いていた。線で飛ばすと動くが、本当に液が無くなったときに空運転になる。飛ばしてはいけない。'},
+ thset:{m:'M',kind:'trip',n:'サーマルの設定値が低すぎる',must:['set','trial'],
+  fix:'電気担当の責任者が、銘板の定格電流に合わせて設定を直す。いつ、誰が、なぜ変えたかも確かめる。',
+  why:'設定を疑うのは、電流を測って普段どおりと分かってからである。測らずに設定を上げると、過負荷のモーターを焼く。'},
+ weld:{m:'M',kind:'weld',n:'電磁接触器の接点が溶けて、くっついている',must:['cont'],op:[50,Vn],
+  fix:'接触器を交換する。溶けた原因（短絡、ばたつき、多すぎる起動）も探す。たたいて直さない。',
+  why:'停止ボタンが切るのは、接触器のコイルだけである。接点がくっつくと、上流の遮断器でしか止められない。'},
+ lowf:{m:'I',kind:'run',n:'圧力センサーの値が実際より高く、速度が下がりすぎている',must:['sens'],op:[18,Vn],
+  fix:'圧力センサーと導圧管（詰まり・弁の閉め忘れ）を調べ、校正するか交換する。それまでは製造担当と決めた手動の周波数で運転する。',
+  why:'インバータは指令どおりに働いていた。圧力は回転速度のおよそ2乗に比例するので、速度が低いと、回っていても水は出ない。'},
+ decel:{m:'I',kind:'trip',n:'減速時間が短すぎる',must:['param'],
+  fix:'減速時間を元の値に戻す。早く止める必要があるなら、制動抵抗などを含めてメーカーに相談する。',
+  why:'急に減速すると、モーターが発電機になり、電気がインバータに戻って直流電圧が上がる。起きたのが「減速中」という記録が決め手になる。'},
+ stopin:{m:'I',kind:'nostart',n:'外部からの出力遮断の信号が入ったまま',must:['cmd'],
+  fix:'出力遮断の信号を出している元（インターロック・非常停止の戻し忘れ）を調べ、理由が無くなったことを確かめて戻す。',
+  why:'アラームが無くても、インバータは「止まる理由」を画面に出している。本体の故障と決める前に、指令と入力の表示を読む。'}
+};
+const causesOf=m=>Object.keys(CAUSES).filter(k=>CAUSES[k].m.includes(m));
+const STORY={
+ closed:'運転中のポンプで「流量が出ていない」と連絡が来ました。昨日、配管の作業がありました。',
+ str:'運転中のポンプで「流量が減った」と連絡が来ました。',
+ air:'運転中のポンプで「流量が不安定だ」と連絡が来ました。',
+ rev:'電気工事の後に運転を始めたら「水の出が悪い」と連絡が来ました。',
+ over:'運転中のポンプが止まりました。保護が働いたようです。',
+ jam:'起動したら、すぐに止まりました。保護が働いたようです。',
+ insM:'運転中のポンプが、突然止まりました。',insC:'運転中のポンプが、突然止まりました。',
+ wopen:'起動したら、すぐに止まりました。保護が働いたようです。',
+ phase:'起動したら、すぐに止まりました。保護が働いたようです。',
+ src:'起動したら、すぐに止まりました。保護が働いたようです。',
+ coil:'起動ボタンを押しても、ポンプが動きません。',lock:'起動ボタンを押しても、ポンプが動きません。',
+ thset:'運転中のポンプが止まりました。今週、同じことが3回起きています。',
+ weld:'停止ボタンを押しても、ポンプが止まりません。',
+ lowf:'自動運転中のポンプで「水が来ていない」と連絡が来ました。',
+ decel:'停止の操作をしたら、止まる途中で異常の表示が出ました。',
+ stopin:'運転の操作をしても、ポンプが動きません。画面に異常の表示は無いようです。'};
+
+/* 調べる所。c: v=見るだけ b=通電したまま測る a=停電・施錠・検電の後 */
+const CHECKS=[
+ ['disp','v','MI','盤の表示（保護・アラーム）','panel'],
+ ['trend','v','MI','運転の記録（流量・圧力・電流）','all'],
+ ['valve','v','MI','吐出弁の開度','valve'],
+ ['level','v','MI','吸込槽の液面','tank'],
+ ['sound','v','MI','ポンプのそばで音を聞く','pump'],
+ ['rot','v','MI','回転の向き（矢印と比べる）','pump'],
+ ['con','v','M','電磁接触器が入っているか','panel'],
+ ['set','v','M','サーマルの設定値と銘板','panel'],
+ ['cmd','v','I','インバータの指令と入力の表示','panel'],
+ ['param','v','I','加速・減速時間の設定','panel'],
+ ['sens','v','I','圧力センサーの値と現場の圧力計','gauge'],
+ ['v1','b','MI','電源の電圧（3つの線の間）','panel'],
+ ['coil','b','M','接触器のコイルの電圧','panel'],
+ ['chain','b','M','制御回路の接点を、電圧で順に測る','panel'],
+ ['shaft','a','MI','軸を手で回す','pump'],
+ ['str','a','MI','ストレーナーを開けて見る','suction'],
+ ['cont','a','M','接触器の接点を見て、導通を測る','panel'],
+ ['ir','a','MI','絶縁抵抗（線と大地の間）','motor'],
+ ['ir2','a','MI','端子箱で切り離し、別々に絶縁を測る','motor'],
+ ['wind','a','MI','巻線の抵抗（3つの線の間）','motor'],
+ ['trial','t','MI','確認運転を1回だけ行い、3線の電流を測る','panel']];
+const CK=Object.fromEntries(CHECKS.map(c=>[c[0],c]));
+
+/* [分類, 表示する文]。分類が同じなら、その測定では見分けられない */
+function observe(m,c,k){
+  const X=CAUSES[c],inv=m==='I',ins=c==='insM'||c==='insC',hum=['jam','wopen','phase','src'].includes(c);
+  const o=X.op&&pumpOp(...X.op);
+  switch(k){
+  case'disp':
+    if(inv)return{jam:['oc','「過電流」。起動した瞬間に出た。'],over:['ol','「過負荷」（モーターの過熱を計算で見る保護）。一定速の運転中に出た。'],insM:['gf','「地絡」。運転中に出た。'],insC:['gf','「地絡」。運転中に出た。'],wopen:['opl','「出力欠相」。起動した時に出た。'],decel:['ov','「過電圧」。減速中に出た。']}[c]||['none','アラームは出ていない。'];
+    if(ins)return['elb','漏電遮断器が落ちている。サーマルは働いていない。'];
+    return X.kind==='trip'?['th','サーマルが働いている。遮断器は入ったまま。']:['none','サーマルも遮断器も働いていない。'];
+  case'trend':
+    if(c==='air')return['air','流量 '+r0(o.Q)+' L/min 前後、吐出 '+r2(o.Pd)+' MPa 前後、吸込 '+r2(o.Ps)+' MPa、電流 '+r1(o.I)+' A 前後。どれも揺れている。'];
+    if(X.kind==='run'||c==='over')return[c,(c==='over'?'止まる直前: ':'')+'流量 '+r0(o.Q)+' L/min、吐出 '+r2(o.Pd)+' MPa、吸込 '+r2(o.Ps)+' MPa、電流 '+r1(o.I)+' A。'];
+    if(hum)return inv&&c==='wopen'?['zero','起動した直後に止まった。流量は0のまま。']:inv?['start','起動した瞬間に大きな電流。流量は0のまま。']:['start','起動から止まるまで、大きな電流が流れ続けた。流量は0のまま。'];
+    if(X.kind==='nostart')return['zero','起動の操作をした後も、電流0 A、流量0のまま。'];
+    if(c==='weld')return['norm','停止の操作をした後も、流量300 L/min、吐出 '+r2(OK.Pd)+' MPa、電流 '+r1(OK.I)+' A のまま。'];
+    if(c==='decel')return['norm','停止の操作をするまで、流量・圧力・電流は普段どおり。'];
+    return['norm','止まる直前まで、流量・圧力・電流は普段どおり。'];
+  case'valve':return c==='closed'?['shut','閉まっている。締切運転なので、すぐ止める。']:c==='over'?['full','印の位置より大きく開いている（全開）。']:['ok','印の位置どおり（60%）。'];
+  case'level':return c==='air'?['low','吸込口が見えそうなほど低い。空気を吸うので、すぐ止める。']:['ok','普段の高さ。'];
+  case'sound':
+    if(c==='str'||c==='air')return['grav','砂利が混じったような、ガラガラという音がする。'];
+    if(c==='closed')return['quiet','水の流れる音がしない。ポンプの外側が普段より熱そう（触らない）。'];
+    if(X.kind==='run'||c==='weld')return c==='lowf'?['slow','回る音が普段より低く、静か。水の流れる音がしない。']:['ok','ガラガラという音や、こする音はしない。'];
+    if(c==='over')return['ogr','居合わせた人の話: 止まる前は、ガラガラという音が大きかった。'];
+    if(hum&&!inv)return['hum','居合わせた人の話: 「ブーン」とうなるだけで、回らずに止まった。'];
+    return['stop','止まっていて音はしない。居合わせた人も、変な音は聞いていない。'];
+  case'rot':return c==='rev'?['rev','矢印と逆に回っている。羽根車を留めるねじが緩むことがあるので、すぐ止める。']:X.kind==='run'||c==='weld'?['ok','矢印と同じ向き。']:['stop','止まっているので、いまは分からない。'];
+  case'con':return c==='weld'?['weld','停止を押したのに、入ったままで離れない。']:X.kind==='run'?['on','入っている。']:X.kind==='nostart'?['no','起動を押しても入らない。音もしない。']:['off','離れている。止まる前は入っていた、と居合わせた人が言う。'];
+  case'set':return c==='thset'?['low','設定 9.0 A。モーターの銘板は 14.6 A。']:['ok','設定 14.6 A。モーターの銘板と同じ。'];
+  case'cmd':
+    if(c==='stopin')return['bx','周波数指令 50 Hz、運転指令は入。「出力遮断」の入力も入っていて、出力は 0 Hz。'];
+    if(c==='lowf')return['lo','運転中。自動制御の周波数指令 18 Hz、出力も 18 Hz。'];
+    return X.kind==='run'?['ok','運転中。周波数指令 50 Hz、出力も 50 Hz。']:['al','アラームで止まっている。周波数指令は 50 Hz、「出力遮断」の入力は切。'];
+  case'param':return c==='decel'?['short','加速 20 秒、減速 1 秒。設備の台帳では、減速は 20 秒。']:['ok','加速 20 秒、減速 20 秒。設備の台帳と同じ。'];
+  case'sens':return c==='lowf'?['bad','制御に使うセンサーは 0.31 MPa、現場の圧力計は '+r2(o.Pd)+' MPa。合っていない。']:['ok','センサーの値と現場の圧力計は、ほぼ同じ。'];
+  case'v1':
+    if(c==='src')return['lost','接触器の手前で、R-S は 201 V。S-T と T-R は、ほぼ 0 V（実物では、低くて定まらない値になることもある）。'];
+    if(ins&&!inv)return['dead','漏電遮断器が落ちているので、二次側はどこも 0 V。'];
+    return['ok',(inv?'インバータの入力側':'接触器の手前')+'で、201 V・200 V・202 V。そろっている。'];
+  case'coil':
+    if(ins)return['0','0 V。漏電遮断器が落ちて、制御の電源も無い。'];
+    if(X.kind==='run')return['200','200 V。接触器を入れる電圧が来ている。'];
+    if(c==='coil')return['200','起動を押している間、200 V。それでも接触器は入らない。'];
+    if(c==='lock')return['0','起動を押しても 0 V。'];
+    if(c==='weld')return['0','0 V。停止の指令は、コイルまで届いている。'];
+    return['0','0 V。サーマルの接点が、制御回路を切っている。'];
+  case'chain':
+    if(ins)return['dead','制御の電源が無いので、測れない。'];
+    if(c==='lock')return['fl','「液面スイッチ」の接点の所で、電圧が消える。ほかの接点は正常。'];
+    if(X.kind==='trip')return['th','サーマルの接点の所で、電圧が消える。ほかの接点は正常。'];
+    if(c==='weld')return['stop','停止ボタンの所で、電圧が消える。正しい動き。'];
+    return['ok','コイルの手前まで、すべての接点が電圧を通している。'];
+  case'shaft':return c==='jam'?['heavy','途中で引っかかり、手では回らない。']:['ok','軽く回る。引っかかりは無い。'];
+  case'str':return c==='str'?['bad','網の目が、ごみでほとんど塞がっている。']:['ok','少し汚れているが、詰まってはいない。'];
+  case'cont':return c==='phase'?['bad','1極だけ接点が黒く荒れ、導通しない。残りの2極は正常。電源を切って検電したので、指で動かして確かめられた。電気が来ている接触器は、押し込んではいけない。']:c==='weld'?['weld','離れているはずの状態で、3極とも導通する。接点が溶けている。']:['ok','3極とも、離れた時は導通せず、入れた時は導通する。'];
+  case'ir':return ins?['bad',(inv?'インバータから線を外して測った。':'')+'モーターとケーブルを合わせて 0.2 MΩ。']:['ok',(inv?'インバータから線を外して測った。':'')+'モーターとケーブルを合わせて 80 MΩ。'];
+  case'ir2':return c==='insM'?['m','モーターだけ 0.2 MΩ、ケーブルだけ 100 MΩ以上。']:c==='insC'?['c','モーターだけ 90 MΩ、ケーブルだけ 0.2 MΩ。']:['ok','モーターもケーブルも 80 MΩ以上。'];
+  case'wind':return c==='wopen'?['bad',(inv?'インバータから線を外して測った。':'')+'U-V 0.9 Ω、V-W と W-U は測れないほど大きい（つながっていない）。']:['ok',(inv?'インバータから線を外して測った。':'')+'0.9 Ω・0.9 Ω・0.9 Ω。そろっている。'];
+  case'trial':
+    if(c==='over')return['hi','3線とも '+r1(pumpOp(50,100).I)+' A。始動の後も下がらない。すぐ止めた。'];
+    if(c==='phase'||c==='src')return['lost','うなるだけで回らない。1線は 0 A、残りの2線は振り切れた。すぐ止めた。'];
+    if(c==='decel')return['ok','運転中は、3線とも '+r1(OK.I)+' A。ゆっくり止める手順で止めた。'];
+    return['ok','3線とも '+r1(OK.I)+' A。定格より小さく、普段どおり。'];
+  }
+}
+/* この訓練の筋書きとは違うが、現実には起こり得る結果。これで原因を否定しない */
+const RUNS=['ok','grav'];
+const ALT={disp:{I:{insM:['oc'],insC:['oc'],jam:['ol'],wopen:['oc','ol']}},trend:{MI:{insM:['start'],insC:['start'],wopen:['start','zero']}},
+ sound:{MI:{str:['ok','grav','ogr'],air:['ok','grav','ogr'],rev:RUNS,closed:['grav'],over:['stop','grav'],jam:['stop','ogr','hum'],wopen:['stop','hum'],insM:['ogr'],insC:['ogr'],thset:['ogr'],decel:['ogr']}}};
+const fits=(m,cause,k,c)=>{const r=observe(m,cause,k)[0];if(observe(m,c,k)[0]===r)return true;const a=ALT[k];return !!a&&Object.keys(a).some(q=>q.includes(m)&&(a[q][c]||[]).includes(r))};
+/* 見た結果と矛盾しない原因だけを残す */
+const consistent=(m,cause,seen,c)=>seen.every(k=>fits(m,cause,k,c));
+const remaining=(m,cause,seen)=>causesOf(m).filter(c=>consistent(m,cause,seen,c));
+if(typeof module!=='undefined')module.exports={pumpOp,OK,CAUSES,CHECKS,CK,STORY,observe,fits,causesOf,remaining,consistent,RATED};
+</script>
+<script>/* ==== tools ==== */
+/* 図面・テスター・クランプメーター・聞き取り。回路は一般的な直入れ／インバータ回路の例 */
+/* --- 回路の計算（画面には触らない） --- */
+const PHS={R:[200/Math.sqrt(3),0],S:[-100/Math.sqrt(3),-100],T:[-100/Math.sqrt(3),100]};
+const CHAIN=['c1','c2','c3','c4','c5'];
+/* s: {power, start, closed(接触器), push} 閉じている部品の一覧を返す */
+function wires(c,s){
+  const on=s.closed||s.push||c==='weld',w=[];
+  w.push(['R1','c1'],['c1','c2']);if(s.start||s.closed)w.push(['c2','c3']);if(c!=='lock')w.push(['c3','c4']);
+  if(!(CAUSES[c].kind==='trip'&&c!=='insM'&&c!=='insC'))w.push(['c4','c5']);
+  [['R1','M2'],['S1','M4'],['T1','M6']].forEach((e,i)=>{if(on&&!(c==='phase'&&i===2))w.push(e)});
+  w.push(['M2','U'],['M4','V'],['M6','W']);
+  const load=[];if(c!=='coil')load.push(['c5','S1',480]);['U','V','W'].forEach((n,i)=>{if(!(c==='wopen'&&i===2))load.push([n,'N0',.45])});
+  return{w,load};
+}
+function groups(w){const p={},f=a=>p[a]===undefined||p[a]===a?a:f(p[a]);w.forEach(([a,b])=>{p[f(a)]=f(b)});return f}
+/* 2点の間の電圧。null は、どこにもつながらず定まらない */
+function volt(c,s,a,b){
+  const{w,load}=wires(c,s),g=groups(w),V={};if(!s.power)return 0;
+  for(const[n,q]of[['R1','R'],['S1','S'],['T1','T']])if(!(n==='T1'&&c==='src'))V[g(n)]=PHS[q];
+  const set=(n,v)=>{if(!V[g(n)])V[g(n)]=v};
+  if(c!=='coil'){if(V[g('S1')])set('c5',V[g('S1')])}
+  const m=load.filter(l=>l[1]==='N0').map(l=>l[0]),k=m.filter(n=>V[g(n)]).map(n=>V[g(n)]);
+  if(k.length){const z=[0,1].map(i=>k.reduce((t,v)=>t+v[i],0)/k.length);m.forEach(n=>set(n,z))}
+  if(g(a)===g(b))return 0;const x=V[g(a)],y=V[g(b)];
+  const mw=n=>m.some(q=>g(q)===g(n));if(!x&&!y&&mw(a)&&mw(b))return 0;
+  return x&&y?Math.hypot(x[0]-y[0],x[1]-y[1]):null;
+}
+/* 停電中の抵抗。遮断器は開いている */
+function ohm(c,s,a,b){
+  const{w,load}=wires(c,{...s,closed:false,start:false}),E=[...w.map(e=>[...e,0]),...load],D={[a]:0},q=[a];
+  while(q.length){const n=q.shift();for(const[x,y,r]of E)for(const[u,v]of[[x,y],[y,x]])if(u===n&&(D[v]===undefined||D[v]>D[n]+r)){D[v]=D[n]+r;q.push(v)}}
+  return D[b]===undefined?Infinity:D[b];
+}
+
+/* --- 聞き取り。[見つけ方, 答え]。思い違いも混ざる（lie: 現物と違う話） --- */
+const ASKS=[['op','その時、何をしていましたか'],['ch','最近、変えたことや工事はありましたか'],['sm','音や熱さに、気づいたことはありますか'],['bf','前にも同じことがありましたか'],['rs','もうリセットや再起動をしましたか']];
+const SAID={
+ closed:{op:'いつもどおり運転していた。急に流量が出ないと気づいた。',ch:'昨日、配管の作業があった。弁は元に戻したと聞いている。',sm:'ポンプの近くが、いつもより熱い気がする。',lie:'「弁は元に戻した」と聞いたが、吐出弁は閉まっていた。人づての話だった。'},
+ str:{op:'いつもどおり運転していた。流量が少しずつ減った。',ch:'先週、槽の掃除をした。',sm:'今朝から、ガラガラと音がする。',bf:'半年前にもあった。その時はどう直したか、分からない。'},
+ air:{op:'槽から別の設備へも液を送っていた。',ch:'何も変えていない。',sm:'音が大きくなったり、小さくなったりする。',lie:null},
+ rev:{op:'工事の後の、最初の運転だった。',ch:'昨日、電気工事でモーターの線を外した。',sm:'特に変わった音はしない。水は出ているので、向きは合っていると思う。',lie:'「水が出ているから、向きは合っている」という話は、間違いだった。逆に回っても、水は少し出る。'},
+ over:{op:'下流から「流量を増やしてほしい」と言われていた。',ch:'何も変えていない。',sm:'止まる前は、音が大きかった。',lie:'「何も変えていない」という話だったが、吐出弁は印より大きく開いていた。'},
+ jam:{op:'起動ボタンを押した。',ch:'昨日、ストレーナーの掃除をした。',sm:'「ブーン」とうなっただけで、すぐ止まった。',smI:'すぐ止まったので、よく分からない。',rs:'1回だけリセットして起動した。すぐ止まった。'},
+ insM:{op:'いつもどおり運転していた。急に止まった。',ch:'今朝、床を水で洗った。',sm:'変な音はしなかった。'},
+ insC:{op:'いつもどおり運転していた。急に止まった。',ch:'先月、近くで配管の工事があった。',sm:'変な音はしなかった。',lie:null},
+ wopen:{op:'起動ボタンを押した。',ch:'何も変えていない。',sm:'回らなかったと思う。'},
+ phase:{op:'起動ボタンを押した。',ch:'最近、起動と停止の回数が増えた。',sm:'「ブーン」という音だけして、回らなかった。'},
+ src:{op:'起動ボタンを押した。',ch:'昨日の夜、停電があった。',sm:'「ブーン」という音だけして、回らなかった。'},
+ coil:{op:'起動ボタンを押した。何も起きない。',ch:'何も変えていない。',sm:'ボタンを押しても、盤から音がしない。'},
+ lock:{op:'起動ボタンを押した。何も起きない。',ch:'昨日、槽の中を掃除した。',sm:'ボタンを押しても、盤から音がしない。',lie:null},
+ thset:{op:'いつもどおり運転していた。',ch:'先週、盤の点検があった。設定は触っていないと聞いた。',sm:'音は普段と同じ。',bf:'今週3回目。',rs:'前の2回は、リセットしたら動いた。',lie:'「設定は触っていない」と聞いたが、サーマルの設定は銘板より低かった。'},
+ weld:{op:'停止ボタンを押した。何度押しても止まらない。',ch:'最近、起動と停止の回数が増えた。',sm:'音は普段と同じ。'},
+ lowf:{op:'自動運転のままにしていた。',ch:'先週、圧力計の点検があった。',sm:'回る音が、いつもより静か。',lie:null},
+ decel:{op:'停止の操作をした。',ch:'「早く止まるようにしてほしい」と頼んだことがある。',sm:'止まる時に変な音はしない。',bf:'先週から、止めるたびに出る。',rs:'リセットして、また使っていた。'},
+ stopin:{op:'運転の操作をした。何も起きない。',ch:'さっき、近くの非常停止を押した人がいる。もう戻したと聞いた。',sm:'音はしない。',lie:'「非常停止は戻した」と聞いたが、出力遮断の信号は入ったままだった。'}};
+const said=(c,k)=>k==='sm'&&S.m==='I'&&SAID[c].smI||SAID[c][k]||{bf:'無いと思う。',rs:['run','weld'].includes(CAUSES[c].kind)?'していない。回ったままにしてある。':'していない。止まったままにしてある。',sm:'分からない。'}[k];
+
+/* --- 測る道具 --- */
+const TKEY=['v1','coil','chain','cont','wind'];
+const PNAME={R1:'R',S1:'S',T1:'T',M2:'2',M4:'4',M6:'6',U:'U',V:'V',W:'W',c1:'1番',c2:'2番',c3:'3番',c4:'4番',c5:'A1',P:'P(+)',NN:'N(−)',STF:'運転',MRS:'出力遮断',SD:'共通'};
+const RNG={AC:'交流電圧',DC:'直流電圧',OHM:'抵抗・導通'};
+/* 2とU、4とV、6とWは、サーマルを通してつながった同じ点 */
+const CAN={M2:'U',M4:'V',M6:'W'},pk=(a,b)=>[CAN[a]||a,CAN[b]||b].sort().join('-');
+function record(k,own){if(S.seen.includes(k))return'';const t=own||observe(S.m,S.c,k)[1];if(own)S.own[k]=own;S.seen.push(k);S.log.push(['まとめ: '+CK[k][3],t]);return' まとめ: '+t}
+function got(r,a,b){return S.mm[r+':'+pk(a,b)]}
+function pair3(r,ps,sfx=''){return ps.every(([a,b])=>got(r+sfx,a,b)!==undefined)}
+const V3=[['R1','S1'],['S1','T1'],['R1','T1']],C3=[['R1','M2'],['S1','M4'],['T1','M6']],W3=[['U','V'],['V','W'],['U','W']];
+function sum(){ /* 必要な測定がそろったら、記録にまとめる */
+  let o='';const m=S.m,c=S.c;
+  if(pair3('AC',V3))o+=record('v1');
+  if(pair3('OHM',W3))o+=record('wind');
+  if(m==='M'){
+    if(pair3('OHM',C3)&&(c==='weld'||pair3('OHM',C3,'p')))o+=record('cont');
+    if(c==='phase'&&got('OHMp','T1','M6')===Infinity)o+=record('cont','接触器を押し込んでも、T と 6 の間が OL。この接点は導通しない。');
+    if(c==='coil'&&got('OHM','c5','S1')===Infinity)o+=record('coil','停電して抵抗を測ると、コイルの両端が OL。コイルの中で切れている。');
+    const el=[['c1','c2','停止ボタン'],['c3','c4','液面スイッチ'],['c4','c5','サーマル']];
+    if(el.every(e=>got('OHM',e[0],e[1])!==undefined)&&!['weld','insM','insC'].includes(c)){const z=el.find(e=>got('OHM',e[0],e[1])===Infinity);o+=record('chain',z?'停電して導通を測ると、「'+z[2]+'」の接点だけが開いている。ほかは正常。':'停電して導通を測ると、停止ボタン・液面スイッチ・サーマルの接点は、どれもつながっている。')}
+    const dead=observe(m,c,'coil')[1].startsWith('0 V。漏電');
+    if(dead&&got('AC','c1','S1')!==undefined){o+=record('coil')+record('chain')}
+    const q=got('ACs','c5','S1');if(q!==undefined&&!dead)o+=record('coil');
+    if(q!==undefined&&q>100)o+=record('chain');
+    const lv=n=>got('ACs',n,'S1'),i=CHAIN.findIndex((n,j)=>j<4&&(lv(n)>100&&lv(CHAIN[j+1])!==undefined&&lv(CHAIN[j+1])<50||got('ACs',n,CHAIN[j+1])>100));
+    if(i>=0)o+=record('chain');
+  }
+  return o;
+}
+function measure(){
+  if(S.phase!=='play')return;const st=S.st,x=X(),c=S.c,m=S.m,[a,b]=S.pr,r=S.rng;
+  const no=t=>{say(t);draw()},dg=t=>{danger(t);draw()};VS.view='panel';VS.meter='';
+  if(!r)return no('先に、テスターのレンジを選びます。');if(!b)return no('図面の端子を2つ選びます。赤と黒の測定棒を当てる所です。');
+  const name=PNAME[a]+' と '+PNAME[b],inC=['STF','MRS','SD'],dc=['P','NN'],motor=['U','V','W'],ctl=[a,b].every(n=>inC.includes(n));
+  const put=(k,v,t)=>{S.mm[k+':'+pk(a,b)]=v;const s=sum();S.log.push(['テスター（'+RNG[r]+'）'+name,t]);say(name+'の間: '+t+s);if(S.run&&x.kind==='run'){S.hot+=2;if(S.hot>=5&&!S.hotd){S.hotd=true;danger('すぐ止めるべき状態のまま、ポンプを回し続けて測定している。測る前に止める。')}}draw()};
+  if(r==='OHM'){
+    if(!st.brk)return dg('電気が来ている回路に、抵抗のレンジで測定棒を当てた。テスターの中を電流が流れ、焼けたり短絡したりする。抵抗と導通は、停電・施錠・検電の後に測る。');
+    if(!elec())return dg(m==='I'&&!st.dis?'インバータの中に電気が残っているのに、抵抗のレンジで当てようとした。':'検電しないまま、抵抗のレンジで当てようとした。別の電源が来ていることがある。');
+    if(m==='I'&&!(motor.includes(a)&&motor.includes(b)))return no('インバータの端子の抵抗は、取扱説明書に決められた方法で測ります。ここでは、線を外したモーター側（U・V・W）だけを測ります。');
+    const v=ohm(c,{push:S.push},a,b),t=v===Infinity?'OL（つながっていない）':v===0?'0.0 Ω（つながっている）':v.toFixed(1)+' Ω';VS.meter=v===Infinity?'OL':v.toFixed(1)+' Ω';if(motor.includes(a)&&motor.includes(b))VS.view='motor';
+    const off=m==='I'&&!S.off;if(m==='I')S.off=true;
+    return put('OHM'+(S.push?'p':''),v,(off?'インバータから線を外し、先を絶縁してから測った。':'')+(S.push?'接触器を指で押し込んで、':'')+t);
+  }
+  if(!st.ppe)return dg('保護具と資格を確かめずに、電圧がかかった所を測ろうとした。感電する。');
+  if(S.push&&elec()){VS.meter='0 V';return no('停電しているので 0 V です。接点の導通は、「抵抗・導通」のレンジで測ります。')}
+  if(S.push)return dg('電気が来ているかもしれない接触器を、押し込んだまま測ろうとした。保護を通らずにモーターが回り出す。押し込むのは、停電・施錠・検電の後だけにする。');
+  if(x.kind==='weld'&&S.run)return dg('止まらないポンプのまま、測定を始めようとした。まず上流の遮断器で切り、停電の手順をしてから調べる。');
+  if(m==='I'&&(dc.includes(a)||dc.includes(b))){
+    if(!(dc.includes(a)&&dc.includes(b)))return no('P(+) と N(−) は、2つの間を直流で測ります。');
+    if(r!=='DC'){VS.meter='?';return no('ここは直流です。交流のレンジの表示で「電気が無い」と判断してはいけません。直流電圧のレンジで測ります。')}
+    const v=!st.brk?280:st.dis?0:210;VS.meter='DC '+v+' V';return put('DC',v,v+' V。'+(st.brk&&!st.dis?'遮断器を切った直後は、まだ電気が残っている。待って測り直す。':''));
+  }
+  if(m==='I'&&(inC.includes(a)||inC.includes(b))){
+    if(!ctl||!(a==='SD'||b==='SD'))return no('入力の信号は、「共通」の端子との間で測ります。');
+    if(r!=='DC')return no('入力の信号は、直流 24 V の回路です。直流電圧のレンジで測ります。');
+    if(st.brk){VS.meter='DC 0 V';return no('停電しているので 0 V です。信号の入・切は、電源があるときに測ります。')}
+    const k=a==='SD'?b:a,on=k==='STF'?!st.cmd&&c!=='decel'&&(S.run||x.kind!=='run'):c==='stopin',v=on?0:24;VS.meter='DC '+v+' V';return put('DC',v,v+' V。接点が'+(on?'閉じていて、信号が入っている。':'開いていて、信号は入っていない。'));
+  }
+  if(st.brk){VS.meter='0 V';return no('遮断器を切って施錠しているので、0 V です。電圧を調べるなら、人を離して電源を戻します。')}
+  if(m==='I'&&(motor.includes(a)||motor.includes(b))){VS.meter='?';return no('インバータの出力は、細かく切り刻まれた電圧です。普通のテスターでは正しい値が出ないことがあります。使える計器を取扱説明書で確かめます。ここでは、画面の表示と、モーター側の抵抗で調べます。')}
+  if(r==='DC'){VS.meter='0 V';return no('この回路は交流です。直流のレンジでは 0 V に近い表示になりますが、電気が無いという意味ではありません。交流電圧のレンジで測り直します。')}
+  const power=!(m==='M'&&(c==='insM'||c==='insC')),s=m==='M'?{power,start:S.start,closed:S.run}:{power},v0=m==='I'?200:volt(c,s,a,b),v=v0&&Math.abs(v0-200)<1?({'R1-S1':201,'R1-T1':202}[pk(a,b)]||200):v0,t=v===null?'0〜数十 V で定まらない':Math.round(v)+' V';
+  VS.meter=v===null?'定まらず':'AC '+Math.round(v)+' V';const sf=S.start||S.run?'s':'',val=v===null?0:v;S.mm['AC:'+pk(a,b)]=val;put('AC'+sf,val,(S.start?'起動を押している間、':'')+t);
+}
+function toggle(h){
+  if(S.phase!=='play')return;
+  if(h==='push'){S.push=!S.push;S.start=false;if(S.push&&!elec()){S.push=false;danger('停電・施錠・検電をしないまま、接触器を押し込もうとした。保護を通らずにモーターが回り出す。')}else say(S.push?'停電を確かめたので、接触器を指で押し込みました。離れた時と入れた時の、両方の導通を比べます。':'接触器から指を離しました。');draw();return}
+  if(S.start){S.start=false;say('起動ボタンから手を離しました。');draw();return}
+  if(S.st.brk){say('電源を切って施錠しているので、起動を押しても何も起きません。');return}
+  if(['run','weld'].includes(X().kind)){say('このポンプは起動できています。起動の回路を調べる症状ではありません。');return}
+  if(S.trialed){say('確認運転の後です。もう一度起動を押すと、本当に回り出します。');return}
+  if(!S.okst){S.okst=true;say('起動を押しながら測るので、突然回り出すことがあります。軸のカバーが付いていること、人が離れたこと、弁と液が運転できる状態であることを確かめます。確かめたら、もう一度押します。');draw();return}
+  S.start=true;S.push=false;S.st.cmd=false;say('人を離し、合図をして、もう1人が起動ボタンを押しています。'+(observe(S.m,S.c,'con')[0]==='no'?'接触器は入りません。':'保護が働いたままなので、接触器は入りません。'));draw();
+}
+/* クランプ */
+function clamp(l){
+  if(S.phase!=='play')return;const x=X(),m=S.m,inv=m==='I';VS.view='panel';
+  if(S.tq){return trial(l)}
+  if(!S.st.ppe){danger('保護具と資格を確かめずに、電気が来ている線へ手を近づけた。');draw();return}
+  if(x.kind==='weld'&&S.run){danger('止まらないポンプのまま、測定を始めようとした。まず上流の遮断器で切る。');draw();return}
+  const o=S.run&&x.op?pumpOp(...x.op):null;let t,v='0.0 A';
+  if(!o)t='0.0 A。止まっているので、電流は流れていない。';
+  else if(l==='bad')t='インバータの出力を、対応していないクランプで挟んだ。値がふらつき、画面の出力電流と合わない。真の実効値を測れて、インバータの出力に使えると書いてある物を使う。';
+  else if(l==='all')t='ほぼ 0 A。3本をまとめて挟むと、行きと帰りの電流が打ち消し合う。運転の電流は、1本ずつ挟んで測る。（まとめて挟むのは、専用のクランプで漏れ電流を調べる方法）';
+  else{v=o.I.toFixed(1)+' A';t=v+'。普段は '+OK.I.toFixed(1)+' A、定格は '+RATED+' A。';S.cl[l]=1}
+  VS.meter=l==='bad'&&o?'?':v;S.log.push(['クランプ: '+(l==='all'?'3本まとめて':l==='bad'?'対応していない物で U':'1本（'+l+'）'),t]);
+  if(S.run&&x.kind==='run'){S.hot+=1;if(S.hot>=6&&!S.hotd){S.hotd=true;danger('すぐ止めるべき状態のまま、ポンプを回し続けて測定している。見る物を見たら止める。');draw();return}}
+  say(t);draw();
+}
+/* 確認運転: 挟み方を決めてから運転する */
+function trial(l){
+  S.tq=S.rep=S.off=false;S.st={ppe:true,cmd:true};S.trialed=true;S.start=S.push=false;const r=observe(S.m,S.c,'trial'),pre='（責任者の了解を得て、外した線を戻し、復旧の確認をしてから1回だけ運転）';VS.view='panel';
+  if(l==='all'||l==='bad'){S.note.push('確認運転で、クランプの挟み方か種類を間違え、1回の運転を無駄にした。');const t=l==='all'?'ほぼ 0 A。3本まとめて挟んだので、電流が打ち消し合った。何も分からないまま、1回の運転を使った。':'値がふらついて読めない。インバータの出力に使えないクランプだった。何も分からないまま、1回の運転を使った。';VS.meter=l==='all'?'0 A':'?';S.log.push(['確認運転',t]);say(t);draw();return}
+  S.seen.push('trial');S.log.push(['確認運転（3本を1本ずつ測った）',pre+r[1]]);VS.meter=r[0]==='lost'?'0 A':(r[1].match(/[\d.]+ A/)||[''])[0];say(pre+r[1]);draw();
+}
+function ask(k){if(S.phase!=='play')return;const t=said(S.c,k);if(!S.asked.includes(k)){S.asked.push(k);S.log.push(['オペレータの話: '+ASKS.find(a=>a[0]===k)[1],'「'+t+'」'])}say('「'+t+'」');draw()}
+
+/* --- 図面 --- */
+const LK_=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}L${x2} ${y2}"/>`,TX=(x,y,t,a='start',c='')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${t}</text>`;
+const NC=(x,y)=>LK_(x,y+8,x,y+12)+LK_(x,y+33,x,y+37)+LK_(x,y+33,x+9,y+11)+LK_(x,y+12,x+10,y+12),NO=(x,y)=>LK_(x,y+8,x,y+12)+LK_(x,y+33,x,y+37)+LK_(x,y+33,x-10,y+13);
+const PM={R1:[34,62],S1:[84,62],T1:[134,62],M2:[34,122],M4:[84,122],M6:[134,122],U:[34,200],V:[84,200],W:[134,200],c1:[262,62],c2:[262,107],c3:[262,152],c4:[262,197],c5:[262,242]},
+ PI={R1:[34,62],S1:[84,62],T1:[134,62],U:[34,200],V:[84,200],W:[134,200],P:[214,62],NN:[290,62],STF:[190,200],MRS:[245,200],SD:[318,200]};
+function sheet(){
+  const m=S.m,P=m==='M'?PM:PI,DOT=(x,y)=>`<circle class="d" cx="${x}" cy="${y}" r="3.5"/>`;let g='';
+  [34,84,134].forEach((x,i)=>{g+=LK_(x,14,x,20)+LK_(x,40,x,54)+LK_(x,40,x-9,22)+LK_(x,200,84,228)});g+=TX(4,11,'漏電遮断器');
+  if(m==='M'){
+    [34,84,134].forEach(x=>{g+=NO(x,66).replace(/a/g,'a')+LK_(x,103,x,114)+LK_(x,130,x,146)+LK_(x,168,x,192)});
+    g+='<rect x="18" y="146" width="132" height="22"/>'+TX(84,162,'サーマル THR','middle')+TX(146,95,'MC');
+    g+=LK_(262,30,262,54)+LK_(34,50,34,46)+LK_(34,46,188,46)+LK_(188,46,188,30)+LK_(188,30,262,30)+'<rect x="256" y="35" width="12" height="17"/>'+TX(275,47,'ヒューズ');
+    g+=NC(262,62)+TX(250,89,'停止','end')+NO(262,107)+TX(246,134,'起動','end')+LK_(262,107,322,107)+LK_(322,107,322,111)+NO(322,107)+LK_(322,144,322,152)+LK_(322,152,262,152)+TX(330,134,'MC')+NC(262,152)+TX(250,179,'液面スイッチ','end')+NC(262,197)+TX(250,224,'THR','end');
+    g+=LK_(262,250,262,258)+'<rect x="240" y="258" width="44" height="22"/>'+TX(262,274,'MC','middle')+TX(290,274,'コイル')+LK_(262,280,262,296)+LK_(262,296,167,296)+LK_(167,296,167,54)+LK_(167,54,84,54)+TX(256,292,'A2（S と同じ点）','end')+DOT(34,46)+DOT(84,54)+TX(4,300,'● つながる点','start')+TX(4,286,'丸なしの交差は、つながらない','start','s0');
+  }else{
+    [34,84,134].forEach(x=>{g+=LK_(x,70,x,96)+(S.off?LK_(x,158,x,166)+LK_(x,182,x,192):LK_(x,158,x,192))});if(S.off)g+=TX(142,179,'線を外した');g+=LK_(214,70,214,96)+LK_(290,70,290,96);
+    g+='<rect x="14" y="96" width="336" height="62"/>'+TX(182,132,'インバータ','middle')+LK_(190,158,190,192)+LK_(245,158,245,192)+LK_(318,158,318,192)+TX(252,40,'直流の中間回路','middle')+NO(190,204)+NO(245,204)+LK_(190,241,318,241)+LK_(318,208,318,241)+DOT(245,241)+TX(252,262,'外部からの信号（直流24 V）','middle');
+  }
+  g+='<circle cx="84" cy="246" r="21"/>'+TX(84,252,'M','middle','b');
+  const z=Object.entries(P).map(([k,[x,y]])=>{const i=S.pr.indexOf(k),lx=k[0]==='c'?-12:12;return`<g data-z="${k}" role="button" tabindex="0" aria-label="端子 ${PNAME[k]}${i===0?'、赤を当てている':i===1?'、黒を当てている':''}"><circle class="h" cx="${x}" cy="${y}" r="20"/><circle class="t${i===0?' r':i===1?' k':''}" cx="${x}" cy="${y}" r="7"/>${TX(x+lx,y+5,PNAME[k],lx<0?'end':'start',['STF','MRS','SD'].includes(k)?'s':'b')}</g>`}).join('');
+  $('sheet').innerHTML=`<g class="w">${g}</g>${z}`;
+  $('rng').innerHTML=Object.entries(RNG).map(([k,t])=>btn(t,`data-g="${k}" aria-pressed="${S.rng===k}"`)).join('');
+  $('tgl').innerHTML=m==='M'?btn('起動ボタンを押してもらう',`data-h="start" aria-pressed="${!!S.start}"`)+btn('接触器を指で押し込む',`data-h="push" aria-pressed="${!!S.push}"`):'';
+  $('prb').textContent=S.pr.length?`赤: ${PNAME[S.pr[0]]}　黒: ${S.pr[1]?PNAME[S.pr[1]]:'（もう1つ選ぶ）'}`:'図面の端子を2つ押します。';
+  const q=m==='M'?['R','S','T']:['U','V','W'];$('clq').textContent=S.tq?'確認運転の間に、どう測るかを先に決めます。選ぶと、1回だけ運転します。':m==='M'?'挟む線を選びます。止まっていると 0 A です。':'挟むのは、インバータの出力側の線です。';
+  $('cl').innerHTML=(S.tq?btn('3本を、1本ずつ順に挟む','data-l="each"'):q.map(l=>btn(l+' を1本',`data-l="${l}"`)).join(''))+btn('3本まとめて挟む','data-l="all"')+(m==='I'?btn('インバータに対応していないクランプで挟む','data-l="bad"'):'');
+  $('asks').innerHTML=ASKS.map(([k,t])=>btn(t,`data-a="${k}"`,S.asked.includes(k)?'seen':'')).join('');
+}
+function probe(k){if(S.phase!=='play')return;if(S.pr.length===2)S.pr=[];if(S.pr[0]===k)S.pr=[];else S.pr.push(k);if(S.pr.length===2&&S.rng)return measure();say(S.pr.length===2?`赤を ${PNAME[S.pr[0]]}、黒を ${PNAME[S.pr[1]]} に決めました。レンジを確かめて「測る」を押します。`:S.pr.length?`赤を ${PNAME[k]} に決めました。黒を当てる端子を選びます。`:'選び直します。');draw()}
+/* 案内: 記録 k を作るための、次の1手 */
+function toolMove(k){
+  const L={v1:V3.map(p=>['AC','',p]),wind:W3.map(p=>['OHM','',p]),cont:[...C3.map(p=>['OHM','',p]),...(S.c==='weld'?[]:C3.map(p=>['OHM','p',p]))],coil:[['AC','s',['c5','S1']]],chain:['c1','c2','c3','c4','c5'].map(n=>['AC','s',[n,'S1']])}[k];
+  const T={v1:'図面で、接触器やインバータの手前の R・S・T を、2つずつ交流電圧で測る。',wind:'図面の U・V・W を、2つずつ抵抗で測る。',cont:'図面で、MC の接点の上と下（R と 2 など）を、抵抗・導通で1つずつ測る。'+'まず離れた状態で3つ、次に接触器を押し込んで3つ測る。',coil:'図面で、MC のコイルの両端（A1 と S）を、起動を押しながら交流電圧で測る。',chain:'図面で、黒を S に当てたまま、赤を1番から順に下へ動かし、電圧が消える所を探す。起動は押したままにする。'}[k];
+  const dead=S.m==='M'&&(S.c==='insM'||S.c==='insC'),e=L.find(([r,s,[a,b]])=>got(r+(s==='s'&&dead?'':s),a,b)===undefined);if(!e)return{d:{},t:T};
+  const[r,s,p]=e;let d;
+  if(S.rng!==r)d={g:r};else if(s==='s'&&!S.start&&!S.run&&!dead)d={h:'start'};else if((s==='p')!==!!S.push)d={h:'push'};
+  else if(S.pr.length===2&&pk(...S.pr)===pk(...p))d={go:'1'};else d={z:S.pr.length===1&&p.includes(S.pr[0])?p.find(n=>n!==S.pr[0]):p[0]};
+  return{d,t:T};
+}
+if(typeof module!=='undefined')Object.assign(module.exports,{volt,ohm});
+</script>
+<script>/* ==== app ==== */
+/* 画面と訓練の進行。立体（view.js）は VS だけを読む */
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const VS={tab:0,mode:'M',view:'all',f:0,valve:60,level:1,q:0,ps:.02,pd:.06,rev:false,air:false,lamp:'',screen:['',''],brk:true,lock:false,con:false,th:false,elb:false,hum:false,meter:'',depr:false};
+let S=null;const F={m:'I',f:50,v:60,on:true,str:0,air:0,rev:0};
+let solved=[];try{solved=JSON.parse(localStorage.getItem('pumpsim_solved')||'[]')}catch(e){}if(!Array.isArray(solved))solved=[];
+const say=(t,bad)=>{$('sy').textContent=t;$('say').className=bad?'bad':''};
+
+/* --- 安全の手順 --- */
+const STEPS=[['ppe','電気の資格と保護具を確かめ、2人で作業する'],['cmd','製造担当に伝え、起動指令を切って止める'],['brk','上流の遮断器を切り、施錠して札を付ける'],['dis','10分以上待ち、直流電圧が下がったことを確かめる','I'],['chk','触る所を検電する'],['dep','吸込・吐出の弁を閉めて施錠し、圧力を抜く']];
+const steps=()=>STEPS.filter(s=>!s[2]||s[2]===S.m);
+const elec=()=>S.st.brk&&(S.m==='M'||S.st.dis)&&S.st.chk;
+const X=()=>CAUSES[S.c];
+const danger=t=>{S.bad.push(t);say('危険: '+t,true)};
+
+function start(m,c){
+  document.body.classList.remove('dr');
+  S={m,c,seen:[],log:[],st:{},bad:[],note:[],hot:0,wrong:0,run:X0(c),phase:'play',hint:false,rst:[],re:0,trialed:false,pr:[],rng:'',start:false,push:false,mm:{},cl:{},asked:[],tq:false,own:{}};
+  VS.view='all';VS.meter='';$('play').hidden=false;$('fin').hidden=true;
+  say(X().kind==='run'?'ポンプは回っています。まず、見るだけで分かることを集めます。':X().kind==='weld'?'ポンプが止まりません。記録と停止の、どちらを先にするかも考えます。':'ポンプは止まっています。リセットする前に、記録を集めます。');draw();
+}
+const X0=c=>['run','weld'].includes(CAUSES[c].kind);
+function deal(m){const a=causesOf(m),r=a.filter(c=>!solved.includes(m+c)&&!(S&&S.m===m&&S.c===c)),b=r.length?r:a;start(m,b[Math.floor(Math.random()*b.length)])}
+
+function step(k){
+  if(S.phase!=='play')return;const st=S.st,has=k in st&&st[k];
+  if(k==='brk'&&has){ /* 復電 */
+    st.brk=st.dis=st.chk=st.dep=false;S.push=S.off=false;if(S.rng==='OHM')S.rng='AC';VS.meter='';
+    if(X().kind==='weld'){S.run=true;danger('起動の指令は切れているのに、電源を戻した瞬間に回り出した。接点がくっついていると、こうなる。人が離れたことを確かめてから戻す。')}
+    else say('外した線とカバーを戻し、工具が残っていないことと弁の位置を確かめ、人を離し、札と錠を外して電源を戻しました。起動指令は切れたままです。テスターは電圧のレンジに戻します。次に触る前には、停電の手順を最初からやり直します。');
+    draw();return}
+  if(has){say('もう済んでいます。電源を戻すときは「上流の遮断器」を押します。');return}
+  if(k==='brk'&&!st.cmd&&X().kind==='weld')st.cmd=true;
+  if(k==='brk'&&!st.cmd){say('先に、製造担当に伝えて起動指令を切ります。知らせずに切ると、工程が危なくなることがあります。');return}
+  if(k==='dis'&&!st.brk){say('先に、上流の遮断器を切ります。電源が入ったままでは、待っても直流の電気は抜けません。');return}
+  if(k==='chk'&&(!st.brk||S.m==='I'&&!st.dis)){say(!st.brk?'先に、上流の遮断器を切って施錠します。':'先に、10分以上待って直流電圧を確かめます。インバータの中には、電源を切った後も電気が残ります。');return}
+  if((k==='dis'||k==='chk')&&!st.ppe){danger('保護具と資格を確かめずに、電気が残っているかもしれない所を測ろうとした。検電が終わるまでは、電気が来ているものとして扱う。');draw();return}
+  if(k==='dep'&&!st.brk){say('先に、電源を切って施錠します。回っているポンプの弁を閉めると、締切運転になります。');return}
+  st[k]=true;
+  if(k==='cmd'){if(X().kind==='weld')say('停止の指令を切りましたが、ポンプは止まりません。上流の遮断器で切ります。');else{S.run=false;say(X0(S.c)?'ポンプが止まりました。音と回転の向きは、もう見られません。':'起動指令を切りました。これで、リセットしても勝手には回りません。')}}
+  if(k==='cmd'||k==='brk')S.start=false;
+  if(k==='brk'){S.run=false;VS.view='panel';say((X().kind==='weld'?'もう1人が製造担当に連絡しながら、':'')+'遮断器を切り、錠と札を付けました。'+(S.m==='I'?'画面は消えますが、中には電気が残っています。':'遮断器の手前側には、まだ電気が来ています。検電するまで、触ってはいけません。'))}
+  if(k==='dis'){VS.view='panel';VS.meter='DC 0 V';say('10分以上待ち、直流電圧が下がったことを測って確かめました。')}
+  if(k==='chk'){VS.view='panel';VS.meter='AC 0 V';say('検電器が正しく動くことを使う前後に確かめ、触る所に電圧が無いことを確かめました。')}
+  if(k==='ppe')say('有資格者2人で、絶縁用保護具を着けました。');
+  if(k==='dep'){VS.view='valve';if(!S.seen.includes('valve'))S.note.push('弁を閉める前に、元の開度を記録していなかった。');say('弁を閉めて施錠しました。'+(X().kind==='run'?'水が十分に流れていなかったポンプは中の液が熱いおそれがあるので、冷めるまで待ってから圧力を抜きました。':'圧力を抜きました。')+'逆流で軸が回ることも防げます。')}
+  draw();
+}
+
+function check(k){
+  if(S.phase!=='play')return;const[,lv,,name,view]=CK[k],st=S.st,c=S.c,x=X();VS.meter='';VS.view=view;
+  if(S.seen.includes(k)){say('記録済み: '+observe(S.m,c,k)[1]);draw();return}
+  const no=t=>{say(t);draw()},rec=(q,...v)=>S.seen.includes(q)&&v.includes(observe(S.m,c,q)[0]),stopNow=x.kind==='run'&&!S.run;
+  let pre='';
+  if(lv==='v'){
+    if(['sound','rot'].includes(k)&&(stopNow||x.kind==='weld'&&!S.run))return no('止めた後なので、もう分かりません。必要なら電源を戻し、もう一度運転することになります。止める前に見ておくべき所でした。');
+    if((k==='con'||k==='cmd')&&(stopNow||x.kind==='weld'&&!S.run))return no('運転中の状態は、止めたので見られません。');
+    if(S.m==='I'&&st.brk&&['disp','cmd','param','sens'].includes(k))return no('電源を切ったので、画面が消えています。電源を切る前に読むか、写真に残しておくべき所でした。電源を戻せば、履歴を読める機種が多くあります。');
+    if(k==='valve'&&st.dep){pre='（いまは作業のために閉めている。製造担当の操作記録で確かめた）'}
+    if(k==='cmd'&&st.cmd)pre='（起動指令を切る前の表示）';
+    if(S.m==='I'&&k==='disp'&&S.re&&x.kind==='trip')pre='（リセットしたので、履歴から読んだ）';
+  }
+  if(lv==='b'){
+    if(st.brk)return no('いまは電源を切って施錠しているので、電圧は測れません。測るなら、人を離して電源を戻します。');
+    if(!st.ppe){danger('保護具と資格を確かめずに、電圧がかかった所を測ろうとした。感電する。');draw();return}
+  }
+  if(lv==='b'){
+    if(x.kind==='weld'){danger('止まらないポンプのまま、測定を始めようとした。まず上流の遮断器で切り、停電の手順をしてから調べる。');draw();return}
+    if(k!=='v1'){
+      if(stopNow)return no('止めて接触器が離れているので、コイルにも制御回路にも電圧はありません。この症状では接触器は入っていたので、調べる必要は低い所です。');
+      if(!S.run&&c!=='insM'&&c!=='insC'){
+        if(!S.okst){S.okst=true;return no('起動を押しながら測るので、測っている間に突然回り出すことがあります。軸のカバーが付いていること、人が離れたこと、弁と液が運転できる状態であることを確かめます。確かめたら、もう一度押します。')}
+        pre='（人を離し、合図をして、測る間だけ起動を押した）'}
+    }
+  }
+  if(lv==='a'){
+    if(!elec()){danger(!st.brk?'電源を切って施錠しないまま、触ろうとした。感電や、突然の起動で巻き込まれるおそれがある。':S.m==='I'&&!st.dis?'遮断器を切っただけで、インバータの配線に触ろうとした。中に電気が残っている。':'検電しないまま触ろうとした。別の電源が来ていることがある。');draw();return}
+    if(['shaft','str'].includes(k)&&!st.dep){danger(k==='str'?'圧力を抜かずに、ストレーナーを開けようとした。液が噴き出す。':'弁を閉めて圧力を抜かないまま、軸に触ろうとした。逆流で軸が回り出すことがある。');draw();return}
+    if(k==='ir2'&&!S.seen.includes('ir'))return no('先に、モーターとケーブルを合わせた絶縁抵抗を測ります。良ければ、切り離す必要はありません。');
+  }
+  if(lv==='t'){
+    if(x.kind!=='trip')return no('保護が働いて止まった場合に、原因を調べるための運転です。この症状では使いません。');
+    if(c==='insM'||c==='insC')return no('地絡の保護が働いたときは、確認運転をしません。絶縁抵抗を測ります。');
+    if(!['shaft','ir','wind'].every(q=>S.seen.includes(q))){danger('軸・絶縁抵抗・巻線の抵抗を確かめる前に、もう一度運転しようとした。壊れた所に、さらに大きな電流が流れる。');draw();return}
+    if(observe(S.m,c,'shaft')[0]!=='ok'||observe(S.m,c,'wind')[0]!=='ok')return no('軸か巻線に異常が見つかっているので、確認運転はしません。');
+    if(rec('cont','bad')||rec('v1','lost')||rec('valve','full')||rec('param','short'))return no('原因になる異常が、もう見つかっています。直さずに運転すると、同じ故障を繰り返します。確認運転は、原因が分からないときだけの方法です。');
+    if(S.trialed&&!S.rep){S.rep=true;return no('1回だけの確認運転を、もう使いました。責任者に失敗したことを報告し、軸・絶縁・巻線を確かめ直して、もう一度了解を得ます。了解を得たら、もう一度押します。')}
+    if(S.trialed)S.note.push('確認運転をやり直した。「1回だけ」の約束を守れなかった。');
+    S.tq=true;say('運転する前に、電流の測り方を決めます。下の「クランプメーター」で、挟み方を選びます。');draw();const q=$('clh');if(q.scrollIntoView)q.scrollIntoView({block:'start'});return;
+  }
+  const r=observe(S.m,c,k);S.seen.push(k);if(S.m==='I'&&(k==='ir'||k==='ir2'))S.off=true;S.log.push([name,pre+r[1]]);
+  if(['v1','coil','ir','ir2','wind'].includes(k))VS.meter=(r[1].match(/(\d+(?:\.\d+)?)( MΩ| Ω| V)/)||['','',''])[0];
+  if(k==='chain')VS.meter=r[0]==='dead'?'AC 0 V':r[0]==='ok'?'AC 200 V':'AC 200→0 V';if(k==='trial')VS.meter=r[0]==='lost'?'0 A':(r[1].match(/[\d.]+ A/)||[''])[0];
+  if(S.run&&x.kind==='run'){if(rec('valve','shut')||rec('level','low')||rec('rot','rev'))S.hot++;if(lv!=='v')S.hot+=3;if(S.hot>=5&&!S.hotd){S.hotd=true;danger('すぐ止めるべき状態のまま、ポンプを回し続けている。水が流れないと液が熱くなり、軸封が傷む。逆回転では、羽根車のねじが緩む。見る物を見たら、測る前に止める。');draw();return}}
+  say(pre+r[1]);draw();
+}
+
+function restart(){
+  if(S.phase!=='play')return;const x=X(),c=S.c;VS.view='all';VS.meter='';
+  S.start=S.push=S.tq=false;
+  if(S.st.brk){say('遮断器を切って施錠しているので、運転できません。錠は、こういう操作から人を守ります。');return}
+  S.re++;
+  if(c==='insM'||c==='insC')danger(S.m==='M'?'漏電遮断器を入れ直した。すぐにまた落ちた。地絡の場所に、もう一度電気を流したことになる。':'リセットして運転した。すぐに「地絡」で止まった。インバータの中の部品を壊すことがある。');
+  else if(x.kind==='trip'){const sudden=!S.st.cmd;S.st.cmd=false;danger((sudden?'起動指令が入ったままリセットしたので、押した瞬間に回り出した。':'')+(c==='decel'?'運転はできたが、止めるとまた「過電圧」が出た。':c==='over'||c==='thset'?'しばらく回って、また止まった。':'起動した瞬間に、また止まった。')+'原因が残っているので、同じことが起きる。リセットは修理ではない。')}
+  else if(x.kind==='run'){const was=S.run;S.run=true;S.st.cmd=false;if(!was&&CAUSES[c].must.some(k=>S.seen.includes(k))){danger('異常を見つけて記録したのに、直さないまま、もう一度運転した。');draw();return}say(was?'すでに回っています。止めて動かし直しても、症状は変わりません。':'もう一度運転しました。症状は同じです。')}
+  else if(x.kind==='weld'){S.run=true;S.st.cmd=false;say('すでに回ったままです。止まらない機械に、運転の操作は意味がありません。')}
+  else{S.st.cmd=false;say('何も起きません。動かない原因が残っています。')}
+  draw();
+}
+
+function answer(g){
+  if(S.phase!=='play')return;const seen=S.seen;
+  if(seen.length<2){say('記録が足りません。まず、見るだけで分かることを2つ以上集めます。');return}
+  const d=seen.find(k=>!fits(S.m,S.c,k,g));
+  if(d&&S.own[d]){S.wrong++;say(`「${CAUSES[g].n}」は、記録と合いません。記録は「${S.own[d]}」です。`,true);return}
+  if(d){S.wrong++;say(`「${CAUSES[g].n}」なら、${CK[d][3]}は「${observe(S.m,g,d)[1]}」となるはずです。記録は「${observe(S.m,S.c,d)[1]}」なので、合いません。`,true);return}
+  const n=remaining(S.m,S.c,seen).length;
+  if(n>1){say(`いまの記録とは合っています。ただし、同じ記録になる原因が、ほかに ${n-1} つあります。見分けられる測定をしてから決めます。`);return}
+  const u=CAUSES[S.c].must.filter(k=>!seen.includes(k));
+  if(u.length){say('筋は通っています。ただし、消去法や表示だけで決めています。直す前に「'+u.map(k=>CK[k][3]).join('」と「')+'」で、現物を確かめます。');return}
+  if(S.run){say('筋は通っています。ただし、ポンプはまだ回っています。先に、製造担当に伝えて止めます。',true);return}
+  S.phase='fix';$('play').hidden=true;$('fin').hidden=false;S.rst=[];
+  if(!solved.includes(S.m+S.c)){solved.push(S.m+S.c);try{localStorage.setItem('pumpsim_solved',JSON.stringify(solved))}catch(e){}}
+  S.order=[3,0,5,2,6,1,4];say('原因が分かりました。次は、正しい順番で復旧します。');draw();$('p0').scrollIntoView({block:'start'});
+}
+
+/* --- 復旧: 正しい順に押す --- */
+const REST=[['必要な停電・施錠・検電をした上で、原因を直す','原因が残ったまま電気を入れると、同じ故障が起きる。'],['外した線・接地線・カバーを戻し、工具と測定線が残っていないか見る','電気を入れてから気づいても遅い。短絡や巻き込まれが起きる。'],['弁を印の位置に戻し、液を満たして空気を抜く','空のまま回すと、軸封が短い時間で傷む。起動するときの吐出弁の開け方は、取扱説明書に従う（閉めて起動し、すぐに少しずつ開ける機種がある）。'],['起動指令がすべて「切」か確かめ、人を離す','指令が入ったまま電源を入れると、その瞬間に回り出すことがある。'],['作業した全員が札と錠を外し、製造担当の了解を得る','錠が残っているのは、まだ誰かが作業している印である。'],['遮断器を入れ、保護をリセットする','電源は、人と設備の確認が全部終わってから入れる。'],['停止ボタンに1人付けて運転し、回転の向き・圧力・3線の電流を記録する','正常な値を残すと、次に故障したときに比べられる。']];
+function rest(i){
+  const n=S.rst.length;if(S.phase!=='fix'||i<n)return;
+  if(i!==n){S.rw=(S.rw||0)+1;say('まだ早い操作です。先に行うことが残っています。'+REST[i][1],true);return}
+  S.rst.push(i);say('正しい順番です。'+REST[i][1]);
+  if(i===0){VS.view='all';S.run=false}if(i===4)VS.view='panel';
+  if(i===6){S.phase='done';VS.view='all';say('復旧しました。流量 300 L/min、吐出 '+OK.Pd.toFixed(2)+' MPa、3線とも '+OK.I.toFixed(1)+' A。普段の値に戻りました。')}
+  draw();
+}
+
+/* --- 描画 --- */
+const NAV=['故障対応','動かしてみる','手順と前提'],ID=['drill','play','guide'];
+const btn=(t,a='',c='')=>`<button ${a} class="${c}">${t}</button>`;
+function go(i){VS.tab=i;document.body.classList.remove('dr');[0,1,2].forEach(n=>$('p'+n).hidden=n!==i);[...$('nav').children].forEach((b,n)=>n===i?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));VS.view='all';VS.meter='';
+  if(i===1){$('jt').textContent='';free()}else{$('jt').textContent='';say(i===0?$('say').dataset.d||'':'現場で動く順番と、この画面の前提です。');draw()}}
+/* 次の1手。原因の名前は言わない。d は押すボタン（s=安全 k=調べる c=原因） */
+function nextMove(){
+  const s=S.seen,x=X(),st=S.st,has=k=>s.includes(k),bad=(k,v)=>has(k)&&observe(S.m,S.c,k)[0]===v;
+  const step=(k,t)=>({d:{s:k},t:t||'「'+STEPS.find(a=>a[0]===k)[1]+'」を行う。'});
+  if(x.kind==='weld'&&S.run)return step('brk','止まらない機械は、上流の遮断器で切る。');
+  const one=remaining(S.m,S.c,s).length===1,need=CAUSES[S.c].must.filter(k=>!has(k));
+  if(one&&!need.length&&s.length>1)return S.run?step('cmd','ポンプを止めてから、原因を選ぶ。'):{d:{c:S.c},t:'記録に合う原因を選ぶ。'};
+  if(S.tq)return{d:{l:'each'},t:'クランプの挟み方を選ぶ。'};
+  if(S.asked.length<3){const k=ASKS.find(a=>!S.asked.includes(a[0]))[0];return{d:{a:k},t:'オペレータに話を聞く（あと '+(3-S.asked.length)+' つ）。'}}
+  if(!st.brk){const see=CHECKS.filter(c=>c[1]==='v'&&c[2].includes(S.m)&&!has(c[0])&&!(!S.run&&X0(S.c)&&['sound','rot','con','cmd'].includes(c[0]))).map(c=>c[0]);
+    /* 見つかるとすぐ止める物は、最後に見る */
+    const last=['valve','level','rot'],k=see.find(q=>!last.includes(q))||see[0];if(k&&!(S.run&&S.hot>=2))return{d:{k},t:'見るだけの確認を進める（残り '+see.length+' つ）。'}}
+  if(S.run)return step('cmd','ポンプを止める。');
+  const list=x.kind==='weld'?['cont','trend']:bad('ir','bad')?['ir2']:x.kind==='nostart'&&S.m==='M'?['coil','chain']:S.m==='M'&&!bad('disp','elb')?['v1','shaft','ir','wind','cont','trial']:['shaft','ir','wind','trial'];
+  const k=one&&need.length&&need[0]!=='trial'?need[0]:list.find(q=>!has(q));if(!k)return{d:{},t:'記録を読み直し、まだ調べていない所を確かめる。'};
+  const lv=CK[k][1];
+  if(lv==='v')return{d:{k},t:'運転の記録も確かめる。'};
+  if(lv==='b'&&st.brk)return step('brk','次は電圧を測る。「上流の遮断器」をもう一度押し、人を離して電源を戻す。');
+  if((lv==='a'||lv==='b')&&!st.ppe)return step('ppe');
+  if(lv==='a')for(const q of ['cmd','brk',...(S.m==='I'?['dis']:[]),'chk',...(['shaft','str'].includes(k)?['dep']:[])])if(!st[q])return step(q);
+  if(TKEY.includes(k))return toolMove(k);
+  return{d:{k},t:one&&lv!=='t'?'候補は1つに絞れた。「'+{v:'見るだけ',b:'電気を入れたまま測る',a:'電源を切ってから'}[lv]+'」の中から、現物で確かめる。':'「'+CK[k][3]+'」を行う。'};
+}
+const next=()=>S.phase==='play'?nextMove().t:'';
+const VW_N={all:'全体',panel:'盤',pump:'ポンプ'};
+function drawV(){$('vw').innerHTML=Object.entries(VW_N).map(([k,t])=>btn(t,`data-v="${k}" aria-pressed="${VS.view===k}"`)).join('')}
+function draw(){
+  drawV();if(VS.tab===1)return;$('say').dataset.d=$('sy').textContent;
+  const m=S.m,cs=causesOf(m),n=cs.filter(c=>solved.includes(m+c)).length;
+  $('story').innerHTML=`<b>${m==='M'?'電磁開閉器（マグネットスイッチ）':'インバータ'}で動かすポンプ</b><br>${STORY[S.c]}${m==='I'&&X().kind==='run'&&S.c!=='lowf'?'運転は手動で 50 Hz です。':''}<br><small>この方式の故障 ${cs.length} 件中、突き止めた数 ${n} 件</small>`;
+  $('jt').textContent=VS.tab===0&&next()?'次にすること: '+next():'';
+  $('newc').innerHTML=btn('マグネットの故障を出す','data-n="M"',m==='M'?'main':'')+btn('インバータの故障を出す','data-n="I"',m==='I'?'main':'');
+  $('sf').innerHTML=steps().map(([k,t])=>btn(k==='brk'&&S.st.brk?t+'（押すと電源を戻す）':t,`data-s="${k}" aria-pressed="${!!S.st[k]}"`,S.st[k]?'on':'')).join('');
+  const G=[['v','見るだけで分かること','止まる前にしか見られない物もあります。'],['a','電源を切ってから触る・測る','停電・施錠・検電の後です。軸とストレーナーは、圧力も抜きます。'],['t','最後の手段','軸・絶縁・巻線が正常で、責任者が認めたときに1回だけ。']];
+  $('ckb').innerHTML=G.map(([g,h,s])=>`<h3>${h}<small>${s}</small></h3><div class="ck">${CHECKS.filter(c=>c[1]===g&&c[2].includes(m)&&!TKEY.includes(c[0])).map(c=>btn(c[3],`data-k="${c[0]}"`,S.seen.includes(c[0])?'seen':'')).join('')}</div>`).join('');
+  $('log').innerHTML=[...S.log].reverse().map(([a,b])=>`<li><b>${a}</b>${esc(b)}</li>`).join('');
+  sheet();
+  $('cah').textContent='記録と矛盾する原因を選ぶと、どこが合わないかを答えます。';
+  $('hint').setAttribute('aria-pressed',S.hint);const rem=remaining(m,S.c,S.seen);
+  $('ca').innerHTML=cs.map(c=>btn(CAUSES[c].n,`data-c="${c}"`,S.hint&&!rem.includes(c)?'x':'')).join('');
+  $('pick').innerHTML=['M','I'].map(q=>`<b>${q==='M'?'マグネット':'インバータ'}</b>`+causesOf(q).map(c=>btn(CAUSES[c].n,`data-p="${q}${c}"`)).join('')).join('');
+  if(S.phase!=='play'){
+    const x=X(),done=S.phase==='done';
+    $('fin').innerHTML=`<h3>原因</h3><div class="good"><b>${x.n}</b>${x.why}</div><p><b>直し方:</b> ${x.fix}</p>`+(done?review():`<h3>復旧の順番<small>正しい順に押します。</small></h3><div class="ck">${S.order.filter(i=>!S.rst.includes(i)).map(i=>btn(REST[i][0],`data-r="${i}"`)).join('')}</div><ol class="l" style="margin-top:12px;padding-left:1.4em">${S.rst.map(i=>`<li>${REST[i][0]}</li>`).join('')}</ol>`)}
+  sync();
+}
+function review(){
+  const bad=S.bad.map(t=>`<p class="warn">${t}</p>`).join(''),nt=[...S.note];
+  if(S.re)nt.push(`原因を直す前に、再運転を ${S.re} 回押した。`);if(S.wrong)nt.push(`記録と合わない原因を ${S.wrong} 回選んだ。`);if(S.rw)nt.push(`復旧の順番を ${S.rw} 回間違えた。`);
+  if(!S.asked.length)nt.push('オペレータに、何も聞いていない。止まる直前を見たのは、その人だけである。');if(S.asked.length&&SAID[S.c].lie)nt.push('話と現物が違っていた: '+SAID[S.c].lie+'責めるためでなく、次に防ぐために確かめる。');
+  const v=CHECKS.filter(c=>c[1]==='v'&&c[2].includes(S.m)).map(c=>c[0]),fi=S.seen.findIndex(k=>CK[k][1]!=='v'),early=fi>=0&&v.filter(k=>['disp','trend','valve','level'].includes(k)&&!S.seen.slice(0,fi).includes(k));
+  if(early&&early.length)nt.push('測り始める前に見ていない物: '+early.map(k=>CK[k][3]).join('、')+'。見るだけの確認は安全で速い。先に済ませる。');
+  return`<h3>振り返り</h3>${bad?`<p><b>危険な操作 ${S.bad.length} 回。</b>現場なら、けがや故障になる操作です。原因が当たっても、ここが0回になるまで、もう一度行います。</p>${bad}`:'<p><b>危険な操作は0回でした。</b></p>'}${nt.length?`<ul class="l">${nt.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}<p>調べた回数は ${S.seen.length} 回です。</p><div class="opts">${btn('次の故障を出す',`data-n="${S.m}"`,'main')}${btn('同じ故障をもう一度',`data-p="${S.m}${S.c}"`)}</div>`;
+}
+/* 訓練の状態を立体へ写す */
+function sync(){
+  if(VS.tab===1)return;const m=S.m,c=S.c,x=X(),inv=m==='I',fixd=S.phase==='done'||S.phase==='fix'&&S.rst.length>0;
+  const o=S.phase==='done'?OK:!fixd&&S.run?(x.op?pumpOp(...x.op):OK):pumpOp(0,60);
+  VS.mode=m;VS.f=S.phase==='done'?50:!fixd&&S.run?(x.op?x.op[0]:50):0;VS.q=o.Q;VS.ps=o.Ps;VS.pd=S.st.dep&&S.phase==='play'?0:o.Pd;if(S.st.dep&&S.phase==='play')VS.ps=0;
+  VS.rev=c==='rev'&&!fixd;VS.air=(c==='air'||c==='str')&&S.run&&!fixd;VS.level=c==='air'&&!fixd?.27:1;
+  VS.valve=S.st.dep&&S.phase==='play'?0:fixd?60:c==='closed'?0:c==='over'?100:60;
+  const fix=S.phase==='fix',n=S.rst.length;VS.brk=fix&&n>0?n>=6:!S.st.brk;VS.lock=fix?n<5&&(n>0||!!S.st.brk):!!S.st.brk;if(S.phase==='done'){VS.brk=true;VS.lock=false}
+  const ins=c==='insM'||c==='insC';VS.elb=!inv&&ins&&!fixd;VS.th=!inv&&x.kind==='trip'&&!ins&&!fixd;VS.con=VS.f>0&&!inv||!inv&&c==='weld'&&!fixd;
+  VS.lamp=!VS.brk||VS.elb?'':VS.f>0?'g':x.kind==='trip'&&!fixd?'r':'';
+  const a={jam:'過電流',over:'過負荷',insM:'地絡',insC:'地絡',wopen:'出力欠相',decel:'過電圧'}[c];
+  VS.screen=!VS.brk?['','']:VS.f>0?[VS.f.toFixed(1)+' Hz',o.I.toFixed(1)+' A']:a&&!fixd?[a,'異常']:c==='stopin'&&!fixd?['0.0 Hz','出力遮断']:['0.0 Hz','停止'];
+}
+
+/* --- 動かしてみる --- */
+function free(){
+  drawV();const o=pumpOp(F.on?(F.m==='M'?50:F.f):0,F.v,F),f=F.on?(F.m==='M'?50:F.f):0;
+  $('fm').innerHTML=btn('マグネット','data-m="M" aria-pressed="'+(F.m==='M')+'"')+btn('インバータ','data-m="I" aria-pressed="'+(F.m==='I')+'"')+btn(F.on?'停止':'運転','data-m="on"',F.on?'red':'main');
+  $('ffl').hidden=F.m==='M';$('ffv').textContent=F.f+' Hz';$('fvv').textContent=F.v+'%';
+  const w=F.air&&f>0,ov=o.I>RATED;$('rd').innerHTML=[['流量',Math.round(o.Q)+' L/min','普段 約300'],['電流',o.I.toFixed(1)+' A',ov?'定格 14.6 A を超えた':'普段 '+OK.I.toFixed(1)+'／定格 14.6'],['吐出の圧力',o.Pd.toFixed(2)+' MPa','普段 '+OK.Pd.toFixed(2)],['吸込の圧力',(o.Ps<0?'−':'')+Math.abs(o.Ps).toFixed(2)+' MPa','普段 '+OK.Ps.toFixed(2)]].map(a=>`<div><small>${a[0]}</small><b>${a[1]}</b><small>${a[2]}</small></div>`).join('');
+  $('fx').innerHTML=[['str','ストレーナーの詰まり'],['air','液面が低い'],['rev','逆回転']].map(([k,t])=>btn(t,`data-x="${k}" aria-pressed="${!!F[k]}"`)).join('');
+  /* 図 */
+  const L=44,B=210,W=330,H=185,px=q=>L+q/700*W,py=h=>B-h/40*H,path=fn=>{let d='',p=0;for(let q=0;q<=700;q+=7){const h=fn(q);if(h<0||h>40)break;d+=(p++?'L':'M')+px(q).toFixed(1)+' '+py(h).toFixed(1)}return d};
+  const pc=q=>o.H0-o.a*q*q,sy=q=>6+(isFinite(o.R)?o.R*q*q:q>0?99:0);
+  $('hq').innerHTML=[0,10,20,30,40].map(h=>`<line x1="${L}" x2="${L+W}" y1="${py(h)}" y2="${py(h)}" stroke="#2b3036"/><text x="${L-6}" y="${py(h)+4}" text-anchor="end">${h}</text>`).join('')+[0,200,400,600].map(q=>`<text x="${px(q)}" y="${B+17}" text-anchor="middle">${q}</text>`).join('')+`<text x="8" y="16">押し上げる高さ m</text><text x="${L+W}" y="${B+34}" text-anchor="end">流量 L/min</text>`+(f>0?`<path d="${path(pc)}" fill="none" stroke="#7cc4f5" stroke-width="3"/>`:'')+`<path d="${path(sy)}" fill="none" stroke="#ffd21a" stroke-width="3"/><text x="${px(610)}" y="34" text-anchor="end" style="fill:#7cc4f5">青 ポンプ</text><text x="${px(610)+10}" y="34" style="fill:#ffd21a">黄 配管</text>`+(f>0?`<circle cx="${px(o.Q)}" cy="${py(o.H)}" r="7" fill="#fff" stroke="#0a0b0d" stroke-width="2"/>`:'');
+  say(f<=0?'止まっています。':w?(o.Q<1?'空気を吸っています。水は出ていません。針が揺れます。':'空気を吸っています。針と電流が揺れ、流量はほとんど出ません。'):o.Q<1?(F.v<2?'弁が閉まり、流量は0です。電流は小さい。この運転を続けると、液が熱くなりポンプが壊れます。':'回っていますが、水は出ません。圧力が、水を持ち上げる高さ（6 m）に届きません。'):F.str?o.Ps>-.02?'詰まりはありますが、流れが少ないので、吸込の圧力はあまり下がりません。':'吸込の圧力だけが大きく下がりました。電流が小さいのは、水が流れていないためです。':F.rev?'逆に回っています。水は少し出るので、流量だけでは気づきにくい状態です。':ov?'流れすぎです。電流が定格を超えました。このまま続けると、保護が働いて止まります。':f<50?'回転速度を下げたので、圧力と流量が下がりました。':F.v===60?'普段の運転です。この4つの値を覚えます。':'弁の開度を変えたので、運転の点が動きました。');
+  Object.assign(VS,{mode:F.m,f,valve:F.v,level:F.air?.27:1,q:o.Q,ps:o.Ps,pd:o.Pd,rev:!!F.rev,air:!!(F.air||F.str)&&f>0,brk:true,lock:false,con:F.m==='M'&&f>0,th:false,elb:false,lamp:f>0?'g':'',screen:[f.toFixed(1)+' Hz',f>0?o.I.toFixed(1)+' A':'停止'],meter:''});
+}
+
+/* --- 操作 --- */
+$('nav').innerHTML=NAV.map((t,i)=>btn(t,`data-t="${i}"`)).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-z]');if(!b)return;const d=b.dataset;if(S.tq&&!d.l&&(d.s||d.k||d.c||d.a||d.z||d.g||d.h||d.go))S.tq=false;const keep=b.closest('[id]')&&b.closest('[id]').id,at=Object.keys(d)[0];
+  if(d.t)history.replaceState(null,'','#'+ID[+d.t]),go(+d.t);else if(d.v){VS.view=d.v;drawV()}else if(d.n)deal(d.n);else if(d.p)start(d.p[0],d.p.slice(1)),$('p0').scrollIntoView({block:'start'});
+  else if(d.s)step(d.s);else if(d.k)check(d.k);else if(d.c)answer(d.c);else if(d.r)rest(+d.r);else if(d.a)ask(d.a);else if(d.z)probe(d.z);else if(d.g){S.rng=d.g;say('レンジを「'+RNG[d.g]+'」にしました。');draw()}else if(d.h)toggle(d.h);else if(d.l)clamp(d.l);else if(d.go)measure();else if(d.j){document.body.classList.toggle('dr',d.j==='hz');$(d.j).scrollIntoView({block:'start'})}else if(b.id==='re')restart();else if(b.id==='hint'){S.hint=!S.hint;draw()}
+  else if(d.m){if(d.m==='on')F.on=!F.on;else F.m=d.m;free()}else if(d.x){const v=!F[d.x];F.str=F.air=F.rev=0;F[d.x]=v?1:0;free()}
+  if(!b.isConnected&&at&&keep){const q=$(keep)&&$(keep).querySelector(`[data-${at}="${d[at]}"]`);if(q)q.focus({preventScroll:true})}});
+document.addEventListener('keydown',e=>{const z=e.target.closest&&e.target.closest('[data-z]');if(z&&(e.key==='Enter'||e.key===' ')){e.preventDefault();z.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+$('ff').oninput=e=>{F.f=+e.target.value;free()};$('fv').oninput=e=>{F.v=+e.target.value;free()};
+addEventListener('hashchange',()=>go(Math.max(0,ID.indexOf(location.hash.slice(1)))));
+start('M','closed');deal('M');go(Math.max(0,ID.indexOf(location.hash.slice(1))));
+</script>
+<script>/* ==== view ==== */
+/* 立体のポンプと盤。状態は app.js の VS だけを読む */
+{
+const fail=()=>{$('msg').innerHTML='<span>この環境では立体を表示できません。右（下）の操作と説明はそのまま使えます。</span>';};
+let rd;try{rd=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){}
+if(!rd)fail();else{
+const V=(x,y,z)=>new THREE.Vector3(x,y,z),st=$('stage'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+st.prepend(rd.domElement);rd.outputEncoding=THREE.sRGBEncoding;rd.toneMapping=THREE.ACESFilmicToneMapping;rd.toneMappingExposure=.82;rd.shadowMap.enabled=true;rd.shadowMap.type=THREE.PCFSoftShadowMap;
+const sc=new THREE.Scene,cam=new THREE.PerspectiveCamera(32,1,.5,400),col=h=>new THREE.Color(h).convertSRGBToLinear();
+sc.background=col('#0c0e11');sc.fog=new THREE.Fog(col('#0c0e11'),70,190);
+{const e=new THREE.Scene,B=(w,h,d,x,y,z,c,k)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({color:col(c).multiplyScalar(k),side:THREE.DoubleSide}));m.position.set(x,y,z);e.add(m)};
+B(40,40,40,0,0,0,'#23272d',1);B(12,.2,5,0,15,6,'#fff6e8',11);B(.2,14,5,-16,3,6,'#cfe4ff',5);B(.2,8,3,16,5,8,'#ffffff',6);B(16,1,.2,0,-6,17,'#9fb6cc',2);
+const p=new THREE.PMREMGenerator(rd);sc.environment=p.fromScene(e,.03).texture}
+const key=new THREE.DirectionalLight('#fff1dd',2.1);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.0006;key.shadow.normalBias=.03;sc.add(key,key.target,new THREE.HemisphereLight('#9db6d0','#1a1512',.25));
+const rim=new THREE.DirectionalLight('#6fb4ff',.7);sc.add(rim,rim.target);
+const M=(c,r=.45,m=0,o={})=>new THREE.MeshPhysicalMaterial({color:col(c),roughness:r,metalness:m,...o}),
+blue=M('#1c78bd',.36,0,{clearcoat:.35}),blueD=M('#0f4d7d',.45),yel=M('#ffb300',.38,0,{clearcoat:.4}),blk=M('#15171a',.5),gry=M('#7c848c',.5),wht=M('#dfe2e4',.42,0,{clearcoat:.2}),steel=M('#b8bec4',.32,.9),galv=M('#8f979e',.52,.75),alu=M('#c9ced3',.38,.85),cop=M('#d0692a',.26,1),brass=M('#e8b84a',.24,1),iron=M('#8d959d',.3,1),duct=M('#59616a',.6),cab=M('#1d4f9e',.4,0,{clearcoat:.3}),cabR=M('#a51c22',.45),floorM=M('#1b1e23',.34,.25),
+glass=new THREE.MeshPhysicalMaterial({color:col('#cfeaff'),roughness:.04,metalness:0,clearcoat:1,transparent:true,opacity:.13,depthWrite:false,side:THREE.DoubleSide,envMapIntensity:1.5});
+const add=(p,geo,mat,x=0,y=0,z=0,sh=true)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=sh&&!mat.transparent;m.receiveShadow=true;p.add(m);return m};
+const gc={},rb=(w,h,d,r=.12)=>{const k=[w,h,d,r]+'';if(gc[k])return gc[k];const b=Math.min(r,d/2.2),a=w/2-b,c=h/2-b,q=new THREE.Shape(),R=Math.max(.001,r-b+.02);q.moveTo(-a+R,-c);q.lineTo(a-R,-c);q.quadraticCurveTo(a,-c,a,-c+R);q.lineTo(a,c-R);q.quadraticCurveTo(a,c,a-R,c);q.lineTo(-a+R,c);q.quadraticCurveTo(-a,c,-a,c-R);q.lineTo(-a,-c+R);q.quadraticCurveTo(-a,-c,-a+R,-c);
+ const e=new THREE.ExtrudeGeometry(q,{depth:Math.max(.001,d-2*b),bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:3,curveSegments:4});e.translate(0,0,-(d-2*b)/2);return gc[k]=e};
+const bx=(p,w,h,d,m,x,y,z,r)=>add(p,rb(w,h,d,r),m,x,y,z),cy=(p,r,h,m,x,y,z,ax='y',r2=r)=>{const o=add(p,new THREE.CylinderGeometry(r2,r,h,36),m,x,y,z);if(ax==='z')o.rotation.x=Math.PI/2;if(ax==='x')o.rotation.z=Math.PI/2;return o};
+const tube=(p,pts,r,m)=>add(p,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(a=>V(...a)),false,'catmullrom',.35),Math.max(24,pts.length*14),r,10),m);
+const tex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;t.redraw=g=>{g(x,w,h);t.needsUpdate=true};t.redraw(f);return t};
+const lab=(p,t,w,h,x,y,z,bg='#ffd21a',fg='#15181b',fs=.62)=>{const k=tex(Math.round(160*w/h),160,(c,W,H)=>{c.fillStyle=bg;c.fillRect(0,0,W,H);c.fillStyle=fg;c.font=`800 ${H*fs}px "Hiragino Sans","Noto Sans JP",Arial,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(t,W/2,H*.54,W*.92)});return add(p,new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:k,roughness:.5}),x,y,z,false)};
+const gt=tex(128,128,(c)=>{const q=c.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,'rgba(255,255,255,1)');q.addColorStop(.25,'rgba(255,255,255,.45)');q.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=q;c.fillRect(0,0,128,128)});
+const glow=(p,c,s,x,y,z)=>{const m=new THREE.Sprite(new THREE.SpriteMaterial({map:gt,color:col(c),blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}));m.scale.set(s,s,1);m.position.set(x,y,z);p.add(m);return m};
+const led=(p,c,r,x,y,z,gs=r*9)=>{const m=new THREE.MeshStandardMaterial({color:col('#33393f'),emissive:col(c),emissiveIntensity:0,roughness:.3}),o=add(p,new THREE.SphereGeometry(r,20,14),m,x,y,z,false),w=glow(p,c,gs,x,y,z+r);w.visible=false;return{o,set(v){m.emissiveIntensity=v?2.6:0;w.visible=!!v;w.material.opacity=typeof v==='number'?v:.9}}};
+const flows=[],flow=(p,pts,c='#ffb52e',n=10,r=.07,sp=2.2)=>{const v=pts.map(a=>V(...a)),L=[0];for(let i=1;i<v.length;i++)L.push(L[i-1]+v[i].distanceTo(v[i-1]));const im=new THREE.InstancedMesh(new THREE.SphereGeometry(r,10,8),new THREE.MeshBasicMaterial({color:col(c).multiplyScalar(1.6),toneMapped:false}),n);im.frustumCulled=false;p.add(im);const f={on:false,v,L,im,n,sp,t:0};flows.push(f);return f};
+const m4=new THREE.Matrix4,tmp=V(0,0,0),runFlow=(f,d)=>{f.im.visible=f.on;if(!f.on)return;if(!still)f.t+=d*f.sp;const T=f.L[f.L.length-1];for(let i=0;i<f.n;i++){const q=(f.t+i*T/f.n)%T;let k=1;while(f.L[k]<q)k++;tmp.lerpVectors(f.v[k-1],f.v[k],(q-f.L[k-1])/(f.L[k]-f.L[k-1]));m4.setPosition(tmp);f.im.setMatrixAt(i,m4)}f.im.instanceMatrix.needsUpdate=true};
+const G=new THREE.Group;sc.add(G);
+const pipe=M('#5f7f95',.38,.35,{clearcoat:.3}),pumpM=M('#1f6f9e',.4,.1,{clearcoat:.35}),motM=M('#3d6b57',.42,.1,{clearcoat:.3}),conc=M('#4c5157',.85);
+/* 床と壁 */
+{const t=tex(1024,1024,(c,W,H)=>{c.fillStyle='#262a2f';c.fillRect(0,0,W,H);c.strokeStyle='#1c1f23';c.lineWidth=4;for(let i=0;i<=8;i++){c.beginPath();c.moveTo(i*128,0);c.lineTo(i*128,H);c.moveTo(0,i*128);c.lineTo(W,i*128);c.stroke()}});t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(5,3);
+const f=add(G,new THREE.PlaneGeometry(200,110),new THREE.MeshStandardMaterial({map:t,roughness:.55,metalness:.15}),0,0,0,false);f.rotation.x=-Math.PI/2;
+const w=tex(1024,512,(c,W,H)=>{const q=c.createLinearGradient(0,0,0,H);q.addColorStop(0,'#12161a');q.addColorStop(1,'#343c45');c.fillStyle=q;c.fillRect(0,0,W,H);c.fillStyle='rgba(0,0,0,.25)';for(let i=0;i<40;i++)c.fillRect(i*26,0,3,H)});add(G,new THREE.PlaneGeometry(200,60),new THREE.MeshBasicMaterial({map:w}),0,28,-16,false)}
+const Y=4.6,fl=(x,y,ax,r=1.35)=>cy(G,r,.4,steel,x,y,0,ax);
+/* 吸込槽: 前を透明にして液面を見せる */
+bx(G,10,.6,9,conc,-22,.3,0,.1);const tk=cy(G,4.3,12,glass,-22,6.6,0);tk.renderOrder=4;[.8,6.6,12.4].forEach(y=>{const o=add(G,new THREE.TorusGeometry(4.35,.16,10,60),steel,-22,y,0);o.rotation.x=Math.PI/2});
+const waterM=new THREE.MeshPhysicalMaterial({color:col('#2aa7e8'),roughness:.12,transparent:true,opacity:.62}),wat=add(G,new THREE.CylinderGeometry(4.15,4.15,1,48),waterM,-22,3,0,false);
+/* 吸込管・弁・ストレーナー */
+cy(G,.85,16.6,pipe,-9.6,Y,0,'x');[-17.6,-14.8,-12.6,-9.4,-6.6,-1.6].forEach(x=>fl(x,Y,'x'));
+const valve=(x,y,vert)=>{const g=new THREE.Group;g.position.set(x,y,0);G.add(g);const b=add(g,new THREE.SphereGeometry(1.35,28,20),pipe);if(vert)g.rotation.z=0;cy(g,.32,2.2,steel,0,0,1.6,'z');const h=new THREE.Group;h.position.z=2.9;g.add(h);bx(h,3.6,.5,.25,yel,.9,0,0,.1);cy(h,.5,.4,yel,0,0,0,'z');const k=new THREE.Group;k.position.set(0,-1.2,3.2);g.add(k);bx(k,1,1.1,.4,cabR,0,-.5,0,.12);const s=add(k,new THREE.TorusGeometry(.32,.09,8,20,Math.PI),steel,0,.05,0);k.visible=false;return{g,h,k}};
+const vs=valve(-13.7,Y,false);
+{const s=cy(G,1.25,3,pipe,-8,Y-1.2,1,'y');s.rotation.x=-.6;const c=cy(G,1.45,.4,steel,-8,Y-2.55,1.95,'y');c.rotation.x=-.6;add(G,new THREE.SphereGeometry(1.15,24,16),pipe,-8,Y,0)}
+/* 圧力計 */
+const gface=(max,neg)=>tex(512,512,(c)=>{c.fillStyle='#f4f5f2';c.beginPath();c.arc(256,256,256,0,7);c.fill();c.strokeStyle='#15181b';c.fillStyle='#15181b';c.textAlign='center';c.textBaseline='middle';c.font='800 50px Arial';const lo=neg?-.1:0;for(let i=0;i<=20;i++){const a=(225-270*i/20)*Math.PI/180,b=i%5===0;c.lineWidth=b?9:4;c.beginPath();c.moveTo(256+Math.cos(a)*225,256-Math.sin(a)*225);c.lineTo(256+Math.cos(a)*(b?185:200),256-Math.sin(a)*(b?185:200));c.stroke();if(b)c.fillText(+(lo+(max-lo)*i/20).toFixed(2),256+Math.cos(a)*140,256-Math.sin(a)*140)}c.font='700 44px Arial';c.fillText('MPa',256,350)});
+const gauge=(x,y,lo,hi)=>{const g=new THREE.Group;g.position.set(x,y,1.2);G.add(g);cy(g,1.75,.7,steel,0,0,0,'z');const f=add(g,new THREE.CircleGeometry(1.6,48),new THREE.MeshStandardMaterial({map:gface(hi,lo<0),roughness:.4}),0,0,.37,false);const n=new THREE.Group;n.position.z=.45;g.add(n);bx(n,1.25,.09,.05,cabR,.5,0,0,.02);cy(n,.14,.1,blk,0,0,0,'z');return{g,n,v:0,set(p){n.rotation.z=(225-270*Math.max(-.02,Math.min(1.02,(p-lo)/(hi-lo))))*Math.PI/180}}};
+cy(G,.18,2.6,steel,-4,Y+1.9,.4);const gs=gauge(-4,Y+4.3,-.1,.1);
+/* ポンプ・軸継手・モーター */
+const PG=new THREE.Group;G.add(PG);bx(G,18.5,1.2,6,conc,5,.6,0,.1);bx(G,17.5,.5,5,steel,5,1.4,0,.08);
+{const v=cy(PG,2.9,2.1,pumpM,.6,Y,0,'x');const t=add(PG,new THREE.TorusGeometry(2.45,1.05,18,56),pumpM,.6,Y,0);t.rotation.y=Math.PI/2;cy(PG,1.5,1.4,pumpM,-.9,Y,0,'x');cy(PG,1.25,3.2,pumpM,2.7,Y,0,'x',.95);cy(PG,1.15,2.4,pumpM,.6,Y+3.2,0);bx(PG,1.6,2.6,3,pumpM,.6,2.4,0,.15);bx(PG,1.2,3,2,pumpM,3.6,2.9,0,.12)}
+const shaft=new THREE.Group;shaft.position.set(5.2,Y,0);PG.add(shaft);cy(shaft,.42,3.4,steel,0,0,0,'x');[-.55,.55].forEach(x=>cy(shaft,1.05,.85,iron,x,0,0,'x'));for(let i=0;i<4;i++){const a=i*Math.PI/2,b=bx(shaft,2,.42,.42,i?blk:yel,0,Math.cos(a)*1,Math.sin(a)*1,.08);b.rotation.x=a}
+const guard=add(PG,new THREE.CylinderGeometry(1.6,1.6,2.7,32,1,true),glass,5.2,Y,0);guard.rotation.z=Math.PI/2;guard.renderOrder=5;
+{cy(PG,2.35,6.4,motM,10.4,Y,0,'x');for(let i=0;i<20;i++){const a=i*Math.PI/10,b=bx(PG,5.6,.42,.16,motM,10.4,Y+Math.sin(a)*2.5,Math.cos(a)*2.5,.03);b.rotation.x=Math.PI/2-a+Math.PI/2}cy(PG,2.5,.5,motM,7.2,Y,0,'x');cy(PG,2.6,1.2,blk,14,Y,0,'x');bx(PG,2.6,1.7,1.9,motM,9.6,Y+2.7,.9,.15);bx(PG,5,1.6,3.4,motM,10.4,2.2,0,.1);lab(PG,'3.7 kW 14.6 A',3.1,.72,11.7,Y,2.66,'#c9ced3','#15181b',.6)}
+const aM=new THREE.MeshBasicMaterial({color:col('#ffd21a')});
+/* 横向きの軸なので、矢印は軸継手の手前の面に「上へ／下へ」で示す */
+const strip=(up,c)=>{const g=new THREE.Group;bx(g,.32,1.5,.1,c,0,0,0,.02);const h=add(g,new THREE.ConeGeometry(.5,.8,4),c,0,1.05,0,false);if(!up)g.rotation.z=Math.PI;return g};
+const mark=strip(false,aM);mark.position.set(3.3,Y,1.45);PG.add(mark);
+/* 吐出管: 逆止弁・弁・流量計 */
+cy(G,.8,12.4,pipe,.6,Y+9.6,0);[Y+4.4,Y+7.6,Y+9.6].forEach(y=>fl(.6,y,'y',1.25));cy(G,1.2,1.7,pipe,.6,Y+8.6,0);lab(G,'▲ 逆止弁',2.3,.6,.6,Y+8.6,1.23,'#5f7f95','#fff',.6);
+add(G,new THREE.SphereGeometry(.95,24,16),pipe,.6,Y+15.4,0);cy(G,.8,28,pipe,-13.4,Y+15.4,0,'x');[-2.4,-5.2,-8.6,-12.4].forEach(x=>fl(x,Y+15.4,'x',1.25));
+const vd=valve(-3.8,Y+15.4,false);
+const fm=tex(512,220,()=>{});bx(G,3.2,2.2,1.6,blue,-10.5,Y+17.4,.2,.15);cy(G,1.15,3.4,blue,-10.5,Y+15.4,0,'x');add(G,new THREE.PlaneGeometry(2.8,1.2),new THREE.MeshBasicMaterial({map:fm,toneMapped:false}),-10.5,Y+17.5,1.03,false);
+bx(G,2.2,.35,.35,steel,1.6,Y+6,.4,.05);const gd=gauge(3.6,Y+6.4,0,.4);
+/* 水の粒 */
+const wS=flow(G,[[-17.6,Y,.95],[-2,Y,.95]],'#58c8ff',14,.17,4),wD=flow(G,[[.6,Y+4,.95],[.6,Y+15.4,.95],[-27,Y+15.4,.95]],'#58c8ff',30,.17,4);
+/* 盤 */
+const PX=24,CP=new THREE.Group;CP.position.set(PX,0,-1);G.add(CP);
+bx(CP,13,1,5.5,conc,0,.5,0,.1);bx(CP,12.4,20,.4,M('#aeb6bd',.5,.2),0,11.2,-2.2,.1);[-6.1,6.1].forEach(x=>bx(CP,.3,20,4.6,M('#aeb6bd',.5,.2),x,11.2,0,.05));bx(CP,12.4,.3,4.6,M('#aeb6bd',.5,.2),0,21.2,0,.05);bx(CP,12.4,.3,4.6,M('#aeb6bd',.5,.2),0,1.2,0,.05);bx(CP,11.4,19,.2,wht,0,11.2,-1.8,.05);
+const door=new THREE.Group;door.position.set(6.2,11.2,2.3);door.rotation.y=1.95;CP.add(door);bx(door,12,20,.4,M('#aeb6bd',.5,.2),-6,0,0,.1);
+/* 遮断器 */
+const br=new THREE.Group;br.position.set(-2.4,17.6,-1);CP.add(br);bx(br,4.6,4.6,1.8,blk,0,0,0,.15);bx(br,3.6,1.9,.3,gry,0,.1,.95,.06);const lev=bx(br,.9,1,.9,wht,0,.5,1.4,.1);lab(br,'漏電遮断器',3.8,.62,0,-1.6,.95,'#dfe2e4');const trip=lab(br,'落ちている',3.8,.72,0,1.65,.97,'#c01722','#fff');
+const LK=new THREE.Group;LK.position.set(0,-.4,1.9);br.add(LK);bx(LK,1.1,1.2,.5,cabR,.0,-.35,0,.12);add(LK,new THREE.TorusGeometry(.36,.1,8,20,Math.PI),steel,0,.25,0);{const t=lab(LK,'操作禁止',2.9,1.1,2.2,-.6,.1,'#fff','#c01722',.66);t.rotation.z=-.08}
+/* 表示灯 */
+const lg=led(CP,'#26ff6a',.5,3,18.7,-1.2,5),lr=led(CP,'#ff3030',.5,3,16.6,-1.2,5);lab(CP,'運転',1.6,.6,4.6,18.7,-1.6,'#dfe2e4');lab(CP,'故障',1.6,.6,4.6,16.6,-1.6,'#dfe2e4');
+/* 接触器とサーマル */
+const MG=new THREE.Group;CP.add(MG);bx(MG,6,5.4,1.8,wht,-1.4,11,-.9,.2);const wm=bx(MG,3.4,2.6,.5,blk,-1.4,11.1,.2,.1),pl=bx(MG,2.5,1.5,.7,M('#2f8fe0',.4),-1.4,11.1,.5,.1);[-3.1,-1.4,.3].forEach(x=>{bx(MG,.95,.6,.5,brass,x,13.2,-.1,.05);bx(MG,.95,.6,.5,brass,x,8.8,-.1,.05);cy(MG,.16,2,x<-2?cabR:x<0?wht:cab,x,14.4,-.6)});
+bx(MG,5.6,3.2,1.7,blk,-1.4,6.4,-.9,.15);cy(MG,.65,.3,wht,-2.9,6.6,.05,'z');bx(MG,.9,.12,.12,cabR,-2.9,6.6,.25,.02);const tf=bx(MG,.9,.9,.3,M('#ff7a1a',.4,0,{emissive:col('#ff5a00'),emissiveIntensity:.9}),.2,6.6,.1,.06);bx(MG,1.1,1.1,.12,gry,.2,6.6,-.02,.03);lab(MG,'電磁接触器',3.6,.62,3.6,11,-1.6,'#dfe2e4');lab(MG,'サーマル',3,.62,3.6,6.4,-1.6,'#dfe2e4');
+/* インバータ */
+const IV=new THREE.Group;CP.add(IV);bx(IV,7.4,10,2.6,M('#3b444d',.45),-.8,9.4,-.4,.3);bx(IV,6.6,1.1,2.7,blk,-.8,5.1,-.4,.1);for(let i=0;i<9;i++)bx(IV,5.4,.14,.1,blk,-.8,6.3+i*.33,.95,.02);const is=tex(512,300,()=>{});add(IV,new THREE.PlaneGeometry(5.6,3.3),new THREE.MeshBasicMaterial({map:is,toneMapped:false}),-.8,12,.94,false);bx(IV,1.4,.7,.3,gry,-2.4,9.7,1,.08);bx(IV,1.4,.7,.3,M('#0d7d2c',.5),-.6,9.7,1,.08);bx(IV,1.4,.7,.3,cabR,1.2,9.7,1,.08);
+/* 盤からモーターへ */
+tube(G,[[PX-1.4,4.6,-1.4],[PX-1.4,1.8,.6],[PX-6,.35,2.4],[14,.35,4],[10,1.4,4.2],[9.6,Y+1.4,3.2],[9.6,Y+2.5,2]],.28,blk);
+/* 測定器 */
+const TM=new THREE.Group;TM.position.set(PX+3.4,11.4,4.6);TM.rotation.set(-.1,-.3,.04);G.add(TM);bx(TM,5,7.4,1.6,yel,0,0,0,.5);bx(TM,4.3,6.7,1.7,blk,0,0,.1,.35);const dt=tex(512,220,()=>{});add(TM,new THREE.PlaneGeometry(3.8,1.63),new THREE.MeshBasicMaterial({map:dt,toneMapped:false}),0,2,.98,false);cy(TM,1.1,.4,gry,0,-.9,1.1,'z');bx(TM,.25,1.4,.3,wht,0,-.75,1.4,.05);
+
+/* 視点: c=見る点 w,h=枠の大きさ d=向き */
+const VW={all:{c:[1,11.2,0],w:61,h:28,d:[.12,.2,1]},panel:{c:[PX,11,0],w:17,h:23,d:[-.1,.05,1]},pump:{c:[5,Y+.8,0],w:22,h:12,d:[-.12,.25,1]},motor:{c:[8.8,Y+.6,0],w:16,h:11,d:[.1,.25,1]},suction:{c:[-8.4,Y+1,0],w:16,h:12,d:[.1,.2,1]},valve:{c:[-5,Y+15.8,0],w:18,h:9,d:[.1,.12,1]},tank:{c:[-19.5,6.8,0],w:17,h:15,d:[.15,.15,1]},gauge:{c:[0,Y+4.6,0],w:15,h:12,d:[.05,.12,1]}};
+let yaw=0,pit=0,zm=1,cp=V(0,0,60),ct=V(0,0,0),first=true,pv='';
+const goal=()=>{let v=VW[VS.view]||VW.all;const t=Math.tan(cam.fov*Math.PI/360),D=Math.max(v.h/2/t,v.w/2/(t*cam.aspect))*zm+2,d=V(...v.d).normalize(),a=Math.atan2(d.x,d.z)+yaw,b=Math.max(-.02,Math.min(1.1,Math.asin(d.y)+pit)),c=V(...v.c);return[c.clone().add(V(Math.sin(a)*Math.cos(b),Math.sin(b),Math.cos(a)*Math.cos(b)).multiplyScalar(D)),c,D]};
+key.position.set(-14,44,38);key.target.position.set(2,6,0);{const o=key.shadow.camera;o.left=-38;o.right=38;o.top=30;o.bottom=-26;o.near=1;o.far=110;o.updateProjectionMatrix()}key.shadow.normalBias=.08;rim.position.set(40,24,-12);rim.target.position.set(0,6,0);
+const size=()=>{const w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;rd.setPixelRatio(Math.min(devicePixelRatio,2));rd.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};const ro=new ResizeObserver(size);ro.observe(st);size();
+let dn=null;st.onpointerdown=e=>{if(e.target.closest('button,a'))return;dn={x:e.clientX,y:e.clientY,yaw,pit};st.setPointerCapture(e.pointerId)};st.onpointermove=e=>{if(!dn)return;yaw=Math.max(-.9,Math.min(.9,dn.yaw-(e.clientX-dn.x)*.006));if(e.pointerType==='mouse')pit=Math.max(-.3,Math.min(.8,dn.pit+(e.clientY-dn.y)*.005))};st.onpointerup=st.onpointercancel=()=>dn=null;
+st.addEventListener('wheel',e=>{e.preventDefault();zm=Math.max(.45,Math.min(1.5,zm*(1+e.deltaY*.001)))},{passive:false});
+/* 札: [id, 文, 点, 出す視点] */
+const TG=[['tk','吸込槽',[-22,13.8,0],'all tank'],['st','ストレーナー',[-8,Y-4,3],'all suction'],['vs','吸込弁',[-13.7,Y+2.6,2],'suction'],['gs','吸込の圧力計',[-4,Y+6.7,1],'all suction gauge'],['gd','吐出の圧力計',[4.6,Y+9.1,1],'all gauge'],['pu','ポンプ',[.2,.4,4],'all pump gauge'],['sh','軸継手',[5.2,Y+2.4,1],'pump motor'],['mo','モーター',[11.4,.4,4],'all pump motor'],['vd','吐出弁',[-3.8,Y+12.9,2],'all valve'],['fl','流量計',[-10.5,Y+19.4,1],'all valve'],['pa','盤',[PX,22.4,0],'all'],['ya','黄色の矢印が正しい向き',[3.3,1.9,4.4],'pump']],tagE={};
+const tags=()=>{const w=st.clientWidth,h=st.clientHeight,nar=w<560;TG.forEach(([id,t,p,vs])=>{let e=tagE[id];const on=vs.split(' ').includes(VS.view)&&!(nar&&VS.view==='all'&&['st','gs','fl'].includes(id));if(!on){if(e)e.hidden=true;return}if(!e){e=tagE[id]=document.createElement('b');e.textContent=t;$('tags').append(e)}e.hidden=false;const q=V(...p).project(cam),tw=e.offsetWidth/2+4,x=Math.max(tw,Math.min(w-tw,(q.x+1)/2*w)),y=Math.max(14,Math.min(h-14,(1-q.y)/2*h));e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`})};
+let k1='',k2='',k3='';const txt=(t,s,bg,fg,fs)=>t.redraw((c,W,H)=>{c.fillStyle=bg;c.fillRect(0,0,W,H);c.fillStyle=fg;c.textAlign='center';c.textBaseline='middle';s.forEach((l,i)=>{c.font=`800 ${fs}px "Hiragino Sans","Noto Sans JP",Arial,sans-serif`;c.fillText(l,W/2,H*(s.length===1?.55:.3+i*.42),W*.92)})});
+const cur={f:0,q:0,ps:.02,pd:.06,lv:1,vd:60,k:0};let last=performance.now(),T=0,ready=false,lost=false;
+rd.domElement.addEventListener('webglcontextlost',()=>{lost=true;rd.domElement.style.display='none';$('tags').hidden=true;$('msg').innerHTML='<span>立体の表示が止まりました。ページを開き直すと戻ります。操作と説明はそのまま使えます。</span>';$('msg').hidden=false});
+const frame=t=>{requestAnimationFrame(frame);const d=Math.min(.05,Math.max(0,(t-last)/1000));last=t;T+=d;if(document.hidden||lost)return;const q=still?1:1-Math.exp(-d*3.2),e=still?1:1-Math.exp(-d*5);
+ if(pv!==VS.view){pv=VS.view;yaw=pit=0;zm=1}
+ const[gp,gt2,D]=goal();if(first){cp.copy(gp);ct.copy(gt2);first=false}cp.lerp(gp,e);ct.lerp(gt2,e);cam.position.copy(cp);cam.lookAt(ct);cam.updateMatrixWorld();sc.fog.near=D*1.5;sc.fog.far=D*4.5;
+ for(const[a,b]of[['f',VS.f],['q',VS.q],['ps',VS.ps],['pd',VS.pd],['lv',VS.level],['vd',VS.valve]])cur[a]+=(b-cur[a])*q;
+ const j=VS.air&&VS.f>0?(still?.4:Math.sin(T*23)*.6+Math.sin(T*37)*.4):0;gs.set(cur.ps+j*.008);gd.set(cur.pd+j*.03);
+ if(!still)shaft.rotation.x+=(VS.rev?-1:1)*cur.f*.11*d*2;PG.position.y=still?0:VS.air&&VS.f>0?Math.sin(T*60)*.03:0;
+ const lh=11*cur.lv;wat.scale.y=lh;wat.position.y=.75+lh/2;
+ vd.h.rotation.z=Math.PI/2*(1-cur.vd/100);vs.h.rotation.z+=((VS.tab===0&&VS.lock&&VS.valve===0&&VS.pd===0?Math.PI/2:0)-vs.h.rotation.z)*q;const vl=VS.tab===0&&VS.lock&&VS.pd===0;vd.k.visible=vs.k.visible=vl;
+ wS.on=wD.on=cur.q>12;wS.sp=wD.sp=.6+cur.q/60;
+ lev.position.y+=((VS.brk&&!VS.elb?.5:-.3)-lev.position.y)*e;trip.visible=VS.elb;LK.visible=VS.lock;lg.set(VS.lamp==='g');lr.set(VS.lamp==='r');MG.visible=VS.mode==='M';IV.visible=VS.mode==='I';pl.position.z+=((VS.con?.12:.55)-pl.position.z)*e;tf.visible=VS.th;
+ const a=VS.screen+'';if(a!==k1){k1=a;const al=VS.lamp==='r';txt(is,VS.screen,VS.brk?(al?'#5a0f14':'#0d2a3a'):'#0a0c0e',al?'#ff9a9a':'#9fe0ff',96)}
+ const f=Math.round(cur.q/10)*10+' L/min';if(f!==k2){k2=f;txt(fm,[f],'#0d2a3a','#9fe0ff',92)}
+ TM.visible=!!VS.meter;if(VS.meter!==k3){k3=VS.meter;txt(dt,[k3||'-'],'#b9c9b4','#101410',k3.length>8?76:104)}
+ flows.forEach(o=>runFlow(o,d));rd.render(sc,cam);tags();if(!ready){ready=true;$('msg').hidden=true}};
+requestAnimationFrame(frame);}
+}
+</script>
+</body></html>
