@@ -52,6 +52,11 @@ srv.listen(0, async () => {
       over.push(await p.evaluate(() => Math.max(document.documentElement.scrollWidth - innerWidth, document.querySelector('#flat').scrollWidth - document.querySelector('#flat').clientWidth)));
       if (SHOT) await p.screenshot({ path: `${SHOT}/${w}_${m}.png` });
     }
+    if (h < 500) {
+      const b = await p.evaluate(() => { document.querySelector('#app').scrollIntoView(); const a = document.querySelector('#stage').getBoundingClientRect(), s = document.querySelector('#side').getBoundingClientRect(); return [a.right <= s.left + 1, a.height, innerHeight - s.top]; });
+      ok(`${w}px 横向きでは図と説明が左右に並び、説明が画面の高さいっぱい見える`, b[0] && b[1] <= h && b[2] >= h - 2, b.join());
+      if (SHOT) await p.screenshot({ path: `${SHOT}/${w}_side.png` });
+    }
     ok(`${w}px 横にはみ出さない`, over.every(v => v <= 0), over.join());
     // 部品当て: 名前を隠したまま、図の記号を実際に押して正解できる。名前が読み上げにも出ない
     const hid = await p.evaluate(() => [...document.querySelectorAll('#sld g[data-id]')].every(g => /^記号 \d+$/.test(g.getAttribute('aria-label')) && [...g.querySelectorAll('text')].every(t => getComputedStyle(t).display == 'none')));
@@ -143,7 +148,7 @@ srv.listen(0, async () => {
     ok('読み込み中に手で 2D にした人を、3D へ戻さない', await flat(p) && await p.isVisible('#to3'));
     await p.close();
   };
-  await Promise.all([...[[390, 844], [1280, 900]].map(wide), ...[['何も押していない人は 3D へ戻る', null, false], ['2D で進めた人は 2D のまま、釦が出る', '[data-m=op]', true], ['キーボードで進めた人も 2D のまま', 'key', true]].map(late), early()]);
+  await Promise.all([...[[390, 844], [1280, 900], [844, 390], [568, 320]].map(wide), ...[['何も押していない人は 3D へ戻る', null, false], ['2D で進めた人は 2D のまま、釦が出る', '[data-m=op]', true], ['キーボードで進めた人も 2D のまま', 'key', true]].map(late), early()]);
   {
     const p = await open(gl); await p.goto(U); await ready(p); await p.waitForTimeout(300);
     ok('普段は 3D のまま', !await flat(p));
