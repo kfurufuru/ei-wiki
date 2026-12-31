@@ -126,7 +126,7 @@ last_verified: 2026-09-18
 </figure>
 
 - 接地点は **DCS（制御盤）側の1点のみ**
-- フィールド側は絶縁テープ等でシールド端末を絶縁処理する
+- フィールド側は絶縁テープ等でシールド端末を絶縁処理する（つなぎ方は下の[シールドの端末処理とドレン線](#shield-termination)）
 - 補償導線のシールドも同様
 
 !!! note "片端接地の例外"
@@ -134,12 +134,86 @@ last_verified: 2026-09-18
 
     - **高周波ノイズが問題になるケーブル**（インバータのモーターケーブル、通信ケーブルなど）: 両端や多点で接地することがある
     - **信号源が現場側で接地されている回路**（接地形の熱電対など）: 盤側でも接地すると2点接地になる
+    - **電磁しゃへい付きのケーブル**（鉄テープ入り）: 両端で接地する（下の[シールドで減るノイズ、減りにくいノイズ](#shield-limit)）
 
     接地方式ごとの使い分けは [接地・ノイズトラブル](../06-trouble/grounding-noise.md) を参照してください。
 
 !!! note "グランドと接地の違いがあいまいな場合"
     「グランド（基準電位）」と「接地（大地接続）」の区別、グランドの種類（FG/SG/AGND/DGND/PGND）は
     [グランドと接地](grounding-gnd.md) で整理しています。
+
+### シールドの端末処理とドレン線 { #shield-termination }
+
+ドレン線（ドレンワイヤ、drain wire）は、シールドの層に沿って入っている**接地用の裸の銅線**です。アルミ箔のシールドでは、この線を端子につないで接地します。信号線ではないので、信号の＋・−の端子にはつなぎません。
+
+<figure>
+<svg viewBox="0 0 330 462" width="330" height="462" role="img"
+     aria-labelledby="fig-shield-term-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="fig-shield-term-title">ドレン線のつなぎ方。上から順に、伝送器、中継箱、制御盤が並ぶ。信号線2本は伝送器から中継箱を通って制御盤までつながる。ドレン線は、伝送器の手前で切りそろえて絶縁し、中継箱では端子で次のケーブルのドレン線へつなぎ、制御盤の接地端子の1点だけで接地する。</title>
+  <g style="stroke: var(--md-default-fg-color); fill: none" stroke-width="1.5">
+    <rect x="20" y="10" width="130" height="50" rx="4"/>
+    <rect x="20" y="180" width="130" height="66" rx="4"/>
+    <rect x="20" y="346" width="130" height="66" rx="4"/>
+    <line x1="60" y1="46" x2="60" y2="380"/>
+    <line x1="80" y1="46" x2="80" y2="380"/>
+  </g>
+  <g style="stroke: var(--md-default-fg-color); fill: none" stroke-width="1.8" stroke-dasharray="5 3">
+    <line x1="115" y1="90" x2="115" y2="380"/>
+  </g>
+  <g style="stroke: var(--md-default-fg-color); fill: none" stroke-width="1.8">
+    <line x1="107" y1="86" x2="123" y2="86"/>
+    <line x1="115" y1="380" x2="115" y2="432"/>
+    <line x1="101" y1="432" x2="129" y2="432"/>
+    <line x1="106" y1="438" x2="124" y2="438"/>
+    <line x1="111" y1="444" x2="119" y2="444"/>
+  </g>
+  <g style="stroke: var(--md-default-fg-color); fill: var(--md-default-bg-color)" stroke-width="1.5">
+    <circle cx="60" cy="46" r="4"/>
+    <circle cx="80" cy="46" r="4"/>
+    <circle cx="60" cy="222" r="4"/>
+    <circle cx="80" cy="222" r="4"/>
+    <circle cx="115" cy="222" r="4"/>
+    <circle cx="60" cy="380" r="4"/>
+    <circle cx="80" cy="380" r="4"/>
+    <circle cx="115" cy="380" r="4"/>
+  </g>
+  <g style="fill: var(--md-default-fg-color)" font-size="13">
+    <text x="85" y="31" text-anchor="middle">伝送器</text>
+    <text x="85" y="201" text-anchor="middle">中継箱</text>
+    <text x="85" y="367" text-anchor="middle">制御盤</text>
+    <text x="52" y="135" text-anchor="end">信号線</text>
+    <text x="125" y="135" text-anchor="start">ドレン線</text>
+    <text x="52" y="301" text-anchor="end">信号線</text>
+    <text x="125" y="301" text-anchor="start">ドレン線</text>
+    <text x="166" y="28" text-anchor="start" font-weight="bold">1 現場側</text>
+    <text x="166" y="48" text-anchor="start">切りそろえて絶縁する</text>
+    <text x="166" y="68" text-anchor="start">ケースに触れさせない</text>
+    <text x="166" y="196" text-anchor="start" font-weight="bold">2 中継箱</text>
+    <text x="166" y="216" text-anchor="start">ドレン線どうしを</text>
+    <text x="166" y="236" text-anchor="start">端子でつなぐ</text>
+    <text x="166" y="256" text-anchor="start">箱では接地しない</text>
+    <text x="166" y="362" text-anchor="start" font-weight="bold">3 盤側（受信側）</text>
+    <text x="166" y="382" text-anchor="start">接地端子へつなぐ</text>
+    <text x="166" y="402" text-anchor="start">接地はこの1点だけ</text>
+  </g>
+</svg>
+<figcaption>アナログ信号で、盤側の1点で接地する場合のつなぎ方。破線がシールド（ドレン線）。</figcaption>
+</figure>
+
+場所ごとの処理は次のとおりです。接地する場所が図面で違うときは、図面に従います。
+
+1. **現場側（伝送器側）**: シールドとドレン線を短く切りそろえ、伝送器のケースに触れないように絶縁します。触れると2か所で接地した形になり、上の図のグラウンドループができます。**伝送器のケースの接地は別の物なので、外しません。**
+2. **中継箱**: 入ってくるケーブルと出ていくケーブルのドレン線を、端子でつなぎます。ここで切れていると、現場側のシールドは接地されません。むき出しのドレン線は絶縁し、箱の金属に触れさせません。
+3. **盤側（受信側）**: ドレン線を、図面で決めた接地端子につなぎます。接地するのはこの1点だけです。
+
+### シールドで減るノイズ、減りにくいノイズ { #shield-limit }
+
+シールドを付けて接地しても、ノイズが必ず消えるわけではありません。ノイズの入り方で、効く対策が変わります。
+
+- **電圧の高い線などからの静電誘導**: 銅やアルミのシールドを、1点で接地して減らします。接地しないままのシールドや、両端で接地したシールドは、効果が大きく落ちたり、かえって誘導を拾ったりします
+- **動力線の電流が作る磁束による誘導**: 心線を2本ずつより合わせたケーブル（対より）を使い、動力線から離します。シールドで減らすなら、鉄テープと銅テープを重ねた「電磁しゃへい」のケーブルを選びます。上の1点接地とは違い、**両端で接地**します。そのままでは大地との輪ができるので、両端の地電位差をなくすことが条件です
+
+型式を選ぶときは、対よりかどうかを先に見ます。CVV-S はシールド付きですが、対よりではありません（上の「ケーブル種別の選定」）。
 
 ---
 
@@ -258,6 +332,16 @@ last_verified: 2026-09-18
 - 第3項: **同一の管・線ぴ・ダクト・ボックスに収めない**こと（堅ろうな隔壁＋C種接地等の例外あり）
 
 一次資料でどちらが正しいとは決められないため、**値を推測で入れ替えることはせず**、本ページを段配置の正典として「並び順は設計裁量」と明示し、電路設計側からは方向の指定と出所不明の 200 mm を撤回しました。
+
+### シールドの端末処理とドレン線（2026-12-31 照合）
+
+SNS の図解「計装学習 #計装工事編 シールド線の意味と正しい施工」（投稿者名は画像に写っていない）をきっかけに、メーカーの原本に当たって書きました。
+
+- **ドレン線・静電しゃへい・電磁しゃへい・対より**: JMACS 技術資料「[ケーブルのノイズ対策](https://www.jmacs-j.co.jp/documents/tech/noise.pdf)」。ドレンワイヤは「接地用」。静電しゃへいは1点接地で、アナログ入力信号は「電流信号を電圧信号に変換するコンピュータ側」で接地。電磁しゃへいは両端を接地し、地電位差をなくす必要がある。磁束による誘導には対よりが有効
+- **現場側の切りそろえと絶縁、中継箱でのつなぎ方、電源側での接地**: Emerson「[Rosemount 3051G クイックスタートガイド](https://www.emerson.com/documents/automation/quick-start-guide-rosemount-3051g-pressure-transmitter-en-5433924.pdf)」（英語版 00825-0100-4057 Rev EE）の 2.4 と図 2-8。4-20 mA の伝送器の配線図です
+- **ケースに触れるとグラウンドループができること、接地は電源側の1点、ケースの接地は別に行うこと**: Emerson「[Rosemount 3051 リファレンスマニュアル](https://www.emerson.com/documents/automation/reference-manual-rosemount-3051-pressure-transmitter-en-76002.pdf)」（英語版 00809-0100-4774 Rev DB）の 4.6.2。フィールドバス版の資料です
+
+別の機種では指示が違うことがあります。使う機器の取扱説明書を優先してください。
 
 ### 実務慣行（規格・法令の裏付けなし）
 
